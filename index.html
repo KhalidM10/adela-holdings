@@ -213,7 +213,7 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 .frame__copy p{margin-top:24px;color:var(--mist);max-width:40ch}
 .frame__copy ul{margin-top:32px;display:grid;gap:12px}
 .frame__copy li{display:flex;align-items:center;gap:14px}
-.frame__lines,.frame__labels,.frame__reveal{display:none}
+.frame__lines,.frame__labels{display:none}
 .gl-live .frame__copy{position:absolute;left:var(--g);top:50%;width:min(32vw,460px);padding:0;transform:translateY(-50%);visibility:hidden}
 .gl-live .frame__copy h2{font-size:clamp(2.2rem,4.2vw,4.4rem)}
 .gl-live .frame__copy ul{display:none}
@@ -225,7 +225,7 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 .frame__labels b{display:block;font-size:clamp(1.1rem,1.6vw,1.6rem);font-weight:300;letter-spacing:-.01em;color:var(--ivory)}
 .frame__labels span{display:block;font-size:.75rem;letter-spacing:.14em;color:var(--copper);margin-top:4px}
 .frame__labels li.is-r{text-align:right}
-.gl-live .frame__reveal{display:block;position:absolute;inset:0;z-index:5;background:var(--ivory);color:var(--navy);overflow:hidden;visibility:hidden;padding:var(--g)}
+
 @media (max-width:719px){
   .gl-live .frame__copy{left:var(--g);right:var(--g);width:auto;top:auto;bottom:calc(22px + env(safe-area-inset-bottom));transform:none}
   .gl-live .frame__copy h2{font-size:2.1rem}
@@ -377,7 +377,7 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 
 
 /* inside the A: darkness, then the table */
-.gl-live .frame__reveal{background:#000;color:#fff;padding:0}
+
 .frame__rays,.frame__glow{display:none!important}
 /* the frame's lines alternate sides; 'Come inside' waits at the centre */
 .story--frame{right:var(--g);width:auto}
@@ -388,87 +388,7 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 
 /* who we work for */
 .sectors{position:relative;padding:clamp(110px,16vh,200px) 0 clamp(100px,15vh,180px)}
-.sectors__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(48px,8vh,96px)}
-.sectors__head .kk,.steps__head .kk{grid-column:1/-1;margin:0}
-.sectors__head h2{grid-column:1/span 7;max-width:17ch}
-.sectors__head p{grid-column:9/span 4;color:var(--mist)}
-.mx{width:100%;border-collapse:collapse;--ln:rgba(255,255,255,.16)}
-.mx th,.mx td{text-align:left;font-weight:inherit}
-.mx thead th{padding:0 0 22px;vertical-align:bottom}
-.mx .mx__col{width:clamp(70px,7.4vw,118px);text-align:center;cursor:default}
-.mx__mono{width:30px;margin:0 auto 12px}
-.mx__mono polygon{fill:none;stroke:rgba(255,255,255,.5);stroke-width:12}
-.mx__mono polygon.on{fill:#fff;stroke:#fff}
-.mx__col span{display:block;font-size:.75rem;letter-spacing:.04em;line-height:1.25;color:var(--mist);transition:color .3s}
-.mx tbody tr{border-top:1px solid var(--ln);transition:opacity .45s var(--ease)}
-.mx tbody tr:last-child{border-bottom:1px solid var(--ln)}
-.mx tbody th{padding:clamp(18px,2.6vh,30px) 24px clamp(18px,2.6vh,30px) 0;font-size:clamp(1.15rem,1.85vw,1.8rem);font-weight:350;letter-spacing:-.015em;line-height:1.15;transition:color .3s}
-.mx td{padding:0;vertical-align:middle}
-.mx .mx__dot{text-align:center}
-.mx__dot i{display:inline-block;width:15px;height:13px;background:rgba(255,255,255,.14);clip-path:polygon(50% 0,100% 100%,0 100%);transition:background .3s}
-.mx__dot.is-on i{background:#fff}
-.mx .mx__note{padding:14px 0 14px clamp(24px,3vw,60px);font-family:var(--serif);font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.3;color:var(--mist);max-width:44ch;transition:color .3s}
-@media (hover:hover){
-  .mx tbody tr:hover .mx__note{color:#fff}
-  .mx[data-c] tbody tr{opacity:.28}
-  .mx[data-c="0"] tbody tr.c0,.mx[data-c="1"] tbody tr.c1,.mx[data-c="2"] tbody tr.c2,.mx[data-c="3"] tbody tr.c3{opacity:1}
-  .mx[data-c="0"] .mx__col[data-c="0"] span,.mx[data-c="1"] .mx__col[data-c="1"] span,.mx[data-c="2"] .mx__col[data-c="2"] span,.mx[data-c="3"] .mx__col[data-c="3"] span{color:#fff}
-}
-@media (max-width:900px){
-  .sectors__head h2,.sectors__head p{grid-column:1/-1}
-  .mx thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .mx,.mx tbody{display:block}
-  .mx tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 0;padding:22px 0 20px}
-  .mx tbody th{grid-column:1/-1;padding:0}
-  .mx .mx__dot{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-  .mx__dot::after{content:attr(data-l);font-size:.75rem;color:var(--mist)}
-  .mx__dot:not(.is-on)::after{opacity:.45}
-  .mx .mx__note{grid-column:1/-1;padding:4px 0 0;font-size:1.1rem}
-}
-
-
-/* clients: an index set in type; the panel tells you which fields each one uses */
-.cx{display:none}
-.cx-on .sectors .mx{display:none}
-.cx-on .cx{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,5vw,96px);align-items:start;margin-top:clamp(44px,8vh,90px)}
-.cx__row{position:relative}
-.cx__row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14);transform-origin:0 50%;transform:scaleX(var(--rs,1))}
-.cx__rows{position:relative}
-.cx__rows::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.14);transform-origin:0 50%;transform:scaleX(var(--rs0,1))}
-.cx__btn{display:flex;align-items:baseline;gap:clamp(14px,2vw,30px);width:100%;padding:clamp(16px,2.4vh,24px) 0;text-align:left;color:rgba(255,255,255,.34);transition:color .45s var(--ease)}
-.cx__no{flex:none;min-width:2.2em;font-size:.6875rem;font-weight:500;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.34);transform:translateY(-.4em)}
-.cx__nm{display:block;overflow:visible;clip-path:inset(0 -2em 0 -1em);font-size:clamp(1.6rem,3.1vw,3.2rem);font-weight:500;letter-spacing:-.045em;line-height:1.08;padding-bottom:.04em}
-.cx__rise{display:block}
-.cx__tx{display:inline-block;transition:transform .7s var(--ease)}
-.cx__tri{flex:none;align-self:center;margin-left:auto;width:11px;height:10px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);transform:scale(0);transition:transform .45s var(--ease)}
-.cx__btn:hover,.cx__row.is-on .cx__btn{color:#fff}
-.cx__btn:hover .cx__tx,.cx__row.is-on .cx__tx{transform:translateX(clamp(6px,.8vw,14px))}
-.cx__row.is-on .cx__tri{transform:scale(1)}
-.cx__btn:focus-visible{outline:1px solid #fff;outline-offset:4px}
-.cx__more{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cx__panel{position:sticky;top:calc(var(--nav-h) + 6vh);padding-top:clamp(16px,2.4vh,24px)}
-.cx__pn{font-size:.6875rem;font-weight:500;letter-spacing:.24em;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
-.cx__pn span{color:#fff}
-.cx__pf{margin:clamp(26px,4vh,40px) 0 0}
-.cx__pf li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:clamp(1rem,1.2vw,1.15rem);font-weight:450;letter-spacing:-.015em;color:rgba(255,255,255,.24);transition:color .5s var(--ease)}
-.cx__pf li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
-.cx__pf li::after{content:"";width:8px;height:7px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:0;transition:opacity .5s}
-.cx__pf li.is-on{color:#fff}
-.cx__pf li.is-on::after{opacity:1}
-.cx__pd{margin-top:clamp(24px,3.6vh,36px);overflow:hidden}
-.cx__pd p{font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.55;color:var(--mist);max-width:34ch}
-@media (max-width:900px){
-  .cx-on .cx{grid-template-columns:minmax(0,1fr);margin-top:34px}
-  .cx__panel{display:none}
-  .cx__nm{font-size:1.55rem}
-  .cx__more{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
-  .cx__more > div{overflow:hidden}
-  .cx__row.is-on .cx__more{grid-template-rows:1fr}
-  .cx__mf{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 0 10px 38px;font-size:.625rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.26)}
-  .cx__mf b{font-weight:500;color:#fff}
-  .cx__md{padding:0 0 22px 38px;font-size:1rem;line-height:1.55;color:var(--mist)}
-}
-@media (prefers-reduced-motion:reduce){.cx__tx,.cx__tri,.cx__btn,.cx__pf li,.cx__more{transition:none}}
+.steps__head .kk{grid-column:1/-1;margin:0}
 
 /* enquiry composer */
 .ask{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px clamp(32px,5vw,96px);margin-top:clamp(90px,14vh,170px);padding-top:clamp(28px,4vh,44px);border-top:1px solid rgba(0,0,0,.16);align-items:start}
@@ -807,6 +727,94 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
 .partners__k{letter-spacing:.42em;font-size:.6875rem}
 .pn-perkins{font-family:Georgia,"Times New Roman",serif}
 .sheet{font-family:var(--f)}
+
+/* ===== the opening: a lattice of triangles breaks open into daylight ===== */
+.frame__reveal{display:block;position:relative;background:#fff;color:#000;padding:clamp(96px,14vh,170px) var(--g)}
+.op__gl{display:none}
+.gl-live .op__gl{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;visibility:hidden}
+.gl-live .frame__reveal{position:absolute;inset:0;z-index:8;padding:0;background:#fff;visibility:hidden;overflow:hidden}
+.op__in{position:relative}
+.gl-live .op__in{position:absolute;left:var(--g);right:var(--g);top:calc(var(--nav-h) + 15vh);will-change:transform}
+.op__h{font-size:clamp(2.9rem,7.2vw,8.2rem);font-weight:450;letter-spacing:-.058em;line-height:.97;max-width:11ch;color:#000;text-shadow:calc(var(--ca,0) * -1px) 0 rgba(255,0,72,.42),calc(var(--ca,0) * 1px) 0 rgba(0,150,255,.42)}
+.op__l{display:block}
+.op__l--m{color:#a6a6a6}
+.op__p{margin:clamp(30px,5.5vh,64px) 0 0 auto;max-width:31ch;font-size:clamp(1.12rem,1.65vw,1.6rem);font-weight:450;line-height:1.36;letter-spacing:-.025em;color:#000}
+@media (max-width:719px){
+  .gl-live .op__in{top:calc(var(--nav-h) + 7vh)}
+  .op__h{font-size:clamp(2.7rem,13.4vw,4.4rem)}
+  .op__p{margin-left:0;font-size:1.16rem;max-width:26ch}
+}
+
+/* ===== who we work for: three lines hold still while the list lights up row by row ===== */
+.cl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
+.cl__head{grid-column:1/span 5;position:sticky;top:calc(var(--nav-h) + 8vh)}
+.cl__h{font-size:clamp(2.3rem,4.3vw,4.6rem);font-weight:500;letter-spacing:-.05em;line-height:1.02;color:#fff}
+.cl__l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.cl__l > span{display:block}
+.cl__l--m{color:var(--mist)}
+.cl__lead{margin-top:clamp(22px,3.4vh,34px);max-width:34ch;color:var(--mist);font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.55}
+.cl__list{grid-column:7/-1;position:relative;list-style:none;margin:0;padding:0}
+.cl__list::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.2)}
+.cl__row{--f:1;--e:1;position:relative;display:grid;grid-template-columns:3.6em minmax(0,1fr);padding:clamp(28px,4.4vh,46px) 0}
+.cl__row::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.2);transform-origin:0 50%;transform:scaleX(var(--e))}
+.cl__n{grid-row:1/span 3;padding-top:.85em;font-size:.75rem;font-weight:500;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#fff;opacity:calc(.3 + .7 * var(--f))}
+.cl__t{font-size:clamp(1.55rem,2.5vw,2.6rem);font-weight:500;letter-spacing:-.045em;line-height:1.06;color:#fff;opacity:calc(.24 + .76 * var(--f));transform:translate3d(0,calc((1 - var(--e)) * 36px),0)}
+.cl__d{margin-top:12px;max-width:40ch;color:rgba(255,255,255,.68);font-size:clamp(.98rem,1.1vw,1.06rem);line-height:1.55;opacity:calc(.07 + .93 * var(--f))}
+.cl__tags{display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0 0;padding:0;list-style:none;font-size:.8125rem;font-weight:500;color:#fff;opacity:calc(.07 + .93 * var(--f))}
+.cl__tags li{display:flex;align-items:center;gap:9px}
+.cl__tags li::before{content:"";width:7px;height:6px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@media (max-width:900px){
+  .cl__head{grid-column:1/-1;position:relative;top:auto;margin-bottom:clamp(40px,7vh,72px)}
+  .cl__list{grid-column:1/-1}
+  .cl__row{grid-template-columns:2.8em minmax(0,1fr)}
+}
+
+/* ===== leadership: the portrait, the name across it, the words lighting as you read ===== */
+.leader{position:relative;padding:clamp(110px,16vh,200px) 0}
+.ld{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
+.ld__fig{grid-column:1/span 6;grid-row:1;position:relative;margin:0;aspect-ratio:4/5;max-height:88vh;width:100%;overflow:hidden;background:#0c0c0c;-webkit-mask-image:var(--tri-mask,none);mask-image:var(--tri-mask,none);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.ld__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 46%);pointer-events:none}
+.ld__fig img,.ld__ph{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 35%}
+.ld__fig img{object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.ld__ph{display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(120% 80% at 50% 30%,#1c1c1c,#090909 70%)}
+.ld__ph svg{width:30%;overflow:visible}
+.ld__ph polygon{fill:none;stroke:rgba(255,255,255,.18);stroke-width:5}
+.ld__ph span{font-size:.6875rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.ld__name{grid-column:3/-1;grid-row:1;align-self:end;position:relative;z-index:2;margin:0 0 -.06em;font-size:clamp(3.2rem,8.6vw,10rem);font-weight:450;letter-spacing:-.065em;line-height:.9;color:#fff;pointer-events:none}
+.ld__nl{display:block;clip-path:inset(0 -100vw -.04em -100vw);padding-bottom:.06em}
+.ld__nl > span{display:block;white-space:nowrap}
+.ld__nl--2{padding-left:1.05em}
+.ld__body{grid-column:8/span 5;grid-row:1;align-self:start;padding-top:clamp(4px,1.5vh,20px)}
+.ld__role{margin:0 0 clamp(22px,3.4vh,36px);font-size:1rem;font-weight:500;letter-spacing:-.01em;color:#fff}
+.ld__bio{font-size:clamp(1.3rem,1.95vw,2rem);font-weight:450;line-height:1.28;letter-spacing:-.03em;max-width:24ch;color:#fff}
+@media (max-width:900px){
+  .ld__fig{grid-column:1/-1;max-height:none}
+  .ld__name{grid-column:1/-1;grid-row:2;margin:-1.3em 0 0;font-size:clamp(3rem,14.5vw,5.6rem)}
+  .ld__body{grid-column:1/-1;grid-row:3;padding-top:clamp(30px,5vh,48px)}
+}
+
+/* ===== reviews: each quote reads itself in as it passes ===== */
+.reviews{position:relative;padding:clamp(110px,16vh,200px) 0}
+.rv__head{margin-bottom:clamp(64px,11vh,130px)}
+.rv__head .h2{max-width:16ch}
+.rv__list{display:grid;gap:clamp(84px,15vh,170px)}
+.rv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;margin:0}
+.rv__q,.rv__by{grid-column:2/span 9}
+.rv:nth-child(2) .rv__q,.rv:nth-child(2) .rv__by{grid-column:4/span 9}
+.rv__q{position:relative;margin:0}
+.rv__q p{font-size:clamp(1.6rem,3.1vw,3.2rem);font-weight:450;letter-spacing:-.04em;line-height:1.12;color:#000;text-wrap:pretty}
+.rv__q::before{content:"\201C";position:absolute;right:100%;top:0;margin-right:.14em;font-size:clamp(1.6rem,3.1vw,3.2rem);line-height:1.12;font-weight:450;color:#b4b4b4}
+.rv__by{--e:1;position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-top:clamp(26px,4.4vh,44px);padding-top:18px;font-size:.9375rem;color:#000}
+.rv__by::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,0,0,.16);transform-origin:0 50%;transform:scaleX(var(--e))}
+.rv__by b{font-weight:500}
+.rv__by span{color:#6b6b6b}
+.rv__by em{margin-left:auto;display:flex;align-items:center;gap:9px;font-style:normal;font-size:.8125rem;font-weight:500;color:#6b6b6b}
+.rv__by em::before{content:"";width:7px;height:6px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@media (max-width:900px){
+  .rv__q,.rv__by,.rv:nth-child(2) .rv__q,.rv:nth-child(2) .rv__by{grid-column:1/-1}
+  .rv__q::before{position:static;display:block;margin:0 0 .1em}
+  .rv__by em{margin-left:0;width:100%}
+}
 </style>
 </head>
 <body>
@@ -851,8 +859,9 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
       <a href="#sectors" style="--i:1"><span>Who we work for</span></a>
       <a href="#approach" style="--i:2"><span>How we work</span></a>
       <a href="#partners" style="--i:3"><span>Partners</span></a>
-      <a href="#nairobi" style="--i:4"><span>Find us</span></a>
-      <a href="#contact" style="--i:5"><span>Contact</span></a>
+      <a href="#leadership" style="--i:4"><span>Leadership</span></a>
+      <a href="#nairobi" style="--i:5"><span>Find us</span></a>
+      <a href="#contact" style="--i:6"><span>Contact</span></a>
     </nav>
     <div class="menu__foot">
       <div class="menu__biz" data-biz-links></div>
@@ -878,7 +887,7 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
           <div class="hero__cta"><a class="btn" href="#businesses" data-magnetic><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>What we do</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="#contact" data-roll>Contact us</a></div>
         </div>
       </div>
-      <div class="story story--frame" aria-hidden="true" data-story="An *A* for Adela and an *H* for Holdings, *cut to fit as one.*|Pull it apart and *every piece has a job.*|Each one can *stand on its own.*|Locked together, they *carry far more.*|*Come inside.*"></div>
+      <div class="story story--frame" aria-hidden="true" data-story="An *A* for Adela and an *H* for Holdings, *cut to fit as one.*|Pull it apart and *every piece has a job.*|Each one can *stand on its own.*|Locked together, they *carry far more.*"></div>
       <div class="frame__copy">
         <h2 class="h2">One group, four fields</h2>
         <p>Adela Holdings Limited is the parent company. Each of our four fields has its own specialists, and the group provides the capital and oversight behind them.</p>
@@ -893,8 +902,12 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
         <li data-k="BR"><b>IT consultancy</b><span>Hardware, systems and support</span></li>
       </ul>
       <span class="frame__rays" aria-hidden="true"></span><span class="frame__glow" aria-hidden="true"></span>
-      <div class="frame__reveal" aria-hidden="true">
-
+      <canvas class="op__gl" aria-hidden="true"></canvas>
+      <div class="frame__reveal" data-full="0">
+        <div class="op__in">
+          <h2 class="op__h" id="op-title"><span class="op__l">Every order</span> <span class="op__l">is part of</span> <span class="op__l op__l--m">a bigger job.</span></h2>
+          <p class="op__p">A generator order is usually a building that cannot lose power. A seed order is a season that has to pay. We ask about the whole job first, then bring in the teams it needs, from one field to all four.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -981,33 +994,21 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
   </section>
 
   <section class="sectors" id="sectors" data-theme="dark" data-nomono aria-labelledby="sx-title">
-    <div class="sectors__pin"><div class="wrap">
-      <div class="sectors__head">
-        <p class="kk">Clients</p>
-        <h2 class="h2" id="sx-title" data-split>Who we work for <span class="mute">and the fields they use.</span></h2>
-        <p class="lead">Most clients need more than one of our fields. This is where each one usually comes in.</p>
+    <div class="sectors__pin"><div class="wrap cl">
+      <div class="cl__head">
+        <p class="kk">Who we work for</p>
+        <h2 class="cl__h" id="sx-title"><span class="cl__l"><span>The builders.</span></span> <span class="cl__l"><span>The growers.</span></span> <span class="cl__l cl__l--m"><span>The ones who keep things running.</span></span></h2>
+        <p class="cl__lead">Most clients need more than one of our fields. This is where each one usually comes in.</p>
       </div>
-      <div class="cx">
-        <ol class="cx__rows"></ol>
-        <aside class="cx__panel" aria-hidden="true">
-          <p class="cx__pn"><span data-cx-n>01</span> / 07</p>
-          <ul class="cx__pf"></ul>
-          <div class="cx__pd"><p data-cx-d></p></div>
-        </aside>
-      </div>
-      <table class="mx">
-        <caption class="sr-only">Which of our four fields usually serve each type of client</caption>
-        <thead><tr><th scope="col" class="mx__name"><span class="sr-only">Client</span></th><th scope="col" class="mx__col" data-c="0"><svg class="mx__mono" viewBox="-282 -6 564 533" aria-hidden="true" data-hl="TL"></svg><span>Investment</span></th><th scope="col" class="mx__col" data-c="1"><svg class="mx__mono" viewBox="-282 -6 564 533" aria-hidden="true" data-hl="TR"></svg><span>Agricultural supply</span></th><th scope="col" class="mx__col" data-c="2"><svg class="mx__mono" viewBox="-282 -6 564 533" aria-hidden="true" data-hl="BL"></svg><span>Engineering</span></th><th scope="col" class="mx__col" data-c="3"><svg class="mx__mono" viewBox="-282 -6 564 533" aria-hidden="true" data-hl="BR"></svg><span>IT consultancy</span></th><th scope="col" class="mx__nh"><span class="sr-only">Typical work</span></th></tr></thead>
-        <tbody>
-<tr class="c0 c2 c3"><th scope="row">Commercial property and offices</th><td class="mx__dot is-on" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__note">Lifts, standby power and building networks, with project finance where it is needed.</td></tr>
-<tr class="c2 c3"><th scope="row">Hospitals and clinics</th><td class="mx__dot" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__note">Backup power for theatres and wards, lifts, and the computers behind patient records.</td></tr>
-<tr class="c2 c3"><th scope="row">Schools and universities</th><td class="mx__dot" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__note">Computer labs, campus Wi-Fi and printing, and generators for exam season.</td></tr>
-<tr class="c0 c1 c2"><th scope="row">Farms and co-operatives</th><td class="mx__dot is-on" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__note">Seed, fertiliser and equipment each season, power for stores and pumps, and capital to grow.</td></tr>
-<tr class="c0 c1 c2 c3"><th scope="row">Manufacturers and processors</th><td class="mx__dot is-on" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__note">Produce coming in, power and plant works on the floor, and the systems that track it.</td></tr>
-<tr class="c1 c2 c3"><th scope="row">County and national government</th><td class="mx__dot" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot is-on" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__note">Public buildings, lifts and power, inputs for farm programmes, and office IT.</td></tr>
-<tr class="c0 c2 c3"><th scope="row">Developers and investors</th><td class="mx__dot is-on" data-l="Invest"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot" data-l="Agri"><i aria-hidden="true"></i><span class="sr-only">No</span></td><td class="mx__dot is-on" data-l="Engineering"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__dot is-on" data-l="IT"><i aria-hidden="true"></i><span class="sr-only">Yes</span></td><td class="mx__note">Co-investment and project finance, with our engineers on site through to handover.</td></tr>
-        </tbody>
-      </table>
+      <ol class="cl__list">
+        <li class="cl__row"><span class="cl__n">01</span><h3 class="cl__t">Developers and investors</h3><p class="cl__d">Co-investment and project finance, with our engineers on site through to handover.</p><ul class="cl__tags" aria-label="Fields used"><li>Investment</li><li>Engineering</li><li>IT consultancy</li></ul></li>
+        <li class="cl__row"><span class="cl__n">02</span><h3 class="cl__t">Commercial property and offices</h3><p class="cl__d">Lifts, standby power and building networks, with project finance where it is needed.</p><ul class="cl__tags" aria-label="Fields used"><li>Investment</li><li>Engineering</li><li>IT consultancy</li></ul></li>
+        <li class="cl__row"><span class="cl__n">03</span><h3 class="cl__t">Farms and co-operatives</h3><p class="cl__d">Seed, fertiliser and equipment each season, power for stores and pumps, and capital to grow.</p><ul class="cl__tags" aria-label="Fields used"><li>Investment</li><li>Agricultural supply</li><li>Engineering</li></ul></li>
+        <li class="cl__row"><span class="cl__n">04</span><h3 class="cl__t">Manufacturers and processors</h3><p class="cl__d">Produce coming in, power and plant works on the floor, and the systems that track it.</p><ul class="cl__tags" aria-label="Fields used"><li>Investment</li><li>Agricultural supply</li><li>Engineering</li><li>IT consultancy</li></ul></li>
+        <li class="cl__row"><span class="cl__n">05</span><h3 class="cl__t">Hospitals and clinics</h3><p class="cl__d">Backup power for theatres and wards, lifts, and the computers behind patient records.</p><ul class="cl__tags" aria-label="Fields used"><li>Engineering</li><li>IT consultancy</li></ul></li>
+        <li class="cl__row"><span class="cl__n">06</span><h3 class="cl__t">Schools and universities</h3><p class="cl__d">Computer labs, campus Wi-Fi and printing, and generators for exam season.</p><ul class="cl__tags" aria-label="Fields used"><li>Engineering</li><li>IT consultancy</li></ul></li>
+        <li class="cl__row"><span class="cl__n">07</span><h3 class="cl__t">County and national government</h3><p class="cl__d">Public buildings, lifts and power, inputs for farm programmes, and office IT.</p><ul class="cl__tags" aria-label="Fields used"><li>Agricultural supply</li><li>Engineering</li><li>IT consultancy</li></ul></li>
+      </ol>
     </div></div>
   </section>
 
@@ -1040,6 +1041,32 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
         <li class="ptile"><span class="ptile__name pn-lenovo">Lenovo</span><span class="sr">Computers, servers and storage</span></li>
         <li class="ptile ptile--cta"><a href="mailto:info@adelaholdings.co.ke?subject=Partnership%20enquiry"><span class="ptile__btn" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span><span class="ptile__go">Partner with us</span></a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="leader" id="leadership" data-theme="dark" data-nomono aria-labelledby="ld-title">
+    <div class="wrap ld">
+      <figure class="ld__fig">
+        <div class="ld__ph"><svg viewBox="-282 -6 564 533" aria-hidden="true"></svg><span>Director&rsquo;s photo</span></div>
+      </figure>
+      <h2 class="ld__name" id="ld-title"><span class="ld__nl"><span>[First name]</span></span><span class="ld__nl ld__nl--2"><span>[Surname]</span></span></h2>
+      <div class="ld__body">
+        <p class="kk">Leadership</p>
+        <p class="ld__role">Director, Adela Holdings Limited</p>
+        <p class="ld__bio">[Director&rsquo;s name] leads Adela Holdings Limited. [Two or three sentences from Adela: their background, why the group works across these four fields, and how they like to work with clients.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews: replace each bracketed line with a real client's words, used with their permission -->
+  <section class="reviews light" id="reviews" data-theme="light" data-nomono aria-labelledby="rv-title">
+    <div class="wrap">
+      <div class="rv__head"><p class="kk">Reviews</p><h2 class="h2" id="rv-title" data-split>What clients say <span class="mute">about working with us.</span></h2></div>
+      <div class="rv__list">
+        <figure class="rv"><blockquote class="rv__q"><p>[A sentence or two from an engineering client, in their own words: what Adela installed for them and how it has run since.]</p></blockquote><figcaption class="rv__by"><b>[Client name]</b><span>[Role, organisation]</span><em>Engineering contracting</em></figcaption></figure>
+        <figure class="rv"><blockquote class="rv__q"><p>[A line from a farm or co-operative about a season Adela supplied: what arrived, and when.]</p></blockquote><figcaption class="rv__by"><b>[Client name]</b><span>[Role, organisation]</span><em>Agricultural supply</em></figcaption></figure>
+        <figure class="rv"><blockquote class="rv__q"><p>[A line from an IT or investment client about what it is like to work with the team.]</p></blockquote><figcaption class="rv__by"><b>[Client name]</b><span>[Role, organisation]</span><em>IT consultancy</em></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -1118,7 +1145,7 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
     </div>
     <div class="foot__row">
       <p>© <span data-year>2026</span> Adela Holdings Limited</p>
-      <nav aria-label="Footer"><a href="#businesses">What we do</a><a href="#sectors">Who we work for</a><a href="#approach">How we work</a><a href="#partners">Partners</a><a href="#nairobi">Find us</a><a href="#faq">Questions</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="#businesses">What we do</a><a href="#sectors">Who we work for</a><a href="#approach">How we work</a><a href="#partners">Partners</a><a href="#leadership">Leadership</a><a href="#reviews">Reviews</a><a href="#nairobi">Find us</a><a href="#faq">Questions</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
       <a class="credit" href="https://maskamyll.com" target="_blank" rel="noopener">Site by maskamyll</a>
       <a class="totop" href="#top">Back to top</a>
     </div>
@@ -1705,7 +1732,7 @@ function initDesk(THREE) {
 function splitReveals() {
   if (!live || !Split) return;
   $$('[data-split]').forEach(el => {
-    Split.create(el, { type: 'lines,words,chars', mask: 'lines', charsClass: 'ch', autoSplit: true, onSplit: self => G.fromTo(self.chars, { yPercent: 110, '--w': 72 }, { yPercent: 0, '--w': 125, duration: 1.4, ease: 'expo.out', stagger: 0.016, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) });
+    Split.create(el, { type: 'lines,words,chars', mask: 'lines', charsClass: 'ch', autoSplit: true, onSplit: self => G.fromTo(self.chars, { yPercent: 110, '--w': 72 }, { yPercent: 0, '--w': 125, ease: 'power2.out', stagger: 0.02, scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 58%', scrub: 0.8 } }) });
   });
   const m = $('[data-scrub]'); if (!m) return;
   Split.create(m, { type: 'words', autoSplit: true, onSplit: self => G.fromTo(self.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: m, start: 'top 80%', end: 'bottom 50%', scrub: true } }) });
@@ -1870,7 +1897,7 @@ function findUs() {
   addEventListener('resize', lay);
 }
 
-const CHAPTERS = [['.frame', 'Adela Holdings'], ['.biz', 'What we do'], ['.sectors', 'Who we work for'], ['.steps', 'How we work'], ['.partners', 'Partners'], ['.place', 'Head office'], ['.contact', 'Contact']];
+const CHAPTERS = [['.frame', 'Adela Holdings'], ['.biz', 'What we do'], ['.sectors', 'Who we work for'], ['.steps', 'How we work'], ['.partners', 'Partners'], ['.leader', 'Leadership'], ['.reviews', 'Reviews'], ['.place', 'Head office'], ['.contact', 'Contact']];
 function wayfinder() {
   const wy = $('.way'), rl = $('.rail'); if (!wy || !rl) return;
   const nEl = $('[data-way-n]'), tEl = $('[data-way-t]'), fill = $('i', rl);
@@ -1914,58 +1941,76 @@ function footer() {
 
 
 
-/* clients: an index set in type; the panel tells you which fields each one uses */
+/* who we work for: the lines rise with the scroll, then each row brightens as it crosses the middle */
 function clients() {
-  const sec = $('.sectors'), cx = $('.cx', sec); if (!cx) return;
-  root.classList.add('cx-on');
-  const rows = $$('.mx tbody tr', sec).map(tr => ({ name: $('th', tr).textContent.trim(), on: [0, 1, 2, 3].map(c => tr.classList.contains('c' + c)), note: $('.mx__note', tr).textContent.trim() }));
-  const N = rows.length, FN = ['Investment', 'Agricultural supply', 'Engineering', 'IT consultancy'];
-  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  const list = $('.cx__rows', cx);
-  list.innerHTML = rows.map((r, i) => `<li class="cx__row"><button class="cx__btn" type="button" aria-expanded="false" aria-controls="cx-m-${i}"><span class="cx__no">${String(i + 1).padStart(2, '0')}</span><span class="cx__nm"><span class="cx__rise"><span class="cx__tx">${esc(r.name)}</span></span></span><i class="cx__tri" aria-hidden="true"></i></button>`
-    + `<div class="cx__more" id="cx-m-${i}"><div><p class="cx__mf">${FN.map((n, c) => r.on[c] ? `<b>${n}</b>` : `<span>${n}</span>`).join('')}</p><p class="cx__md">${esc(r.note)}</p></div></div></li>`).join('');
-  const items = $$('.cx__row', list), btns = items.map(li => $('.cx__btn', li));
-  const pf = $('.cx__pf', cx); pf.innerHTML = FN.map(n => `<li>${n}</li>`).join(''); const PF = $$('li', pf);
-  const nEl = $('[data-cx-n]', cx), dEl = $('[data-cx-d]', cx);
-  const mob = () => innerWidth <= 900;
-  let cur = -1, anim = null;
-  const set = (i, user) => {
-    if (i === cur) { if (user && mob()) { items[i].classList.remove('is-on'); btns[i].setAttribute('aria-expanded', 'false'); cur = -1; } return; }
-    const first = cur < 0 && !dEl.textContent; cur = i; const r = rows[i];
-    items.forEach((li, j) => { li.classList.toggle('is-on', j === i); btns[j].setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
-    PF.forEach((li, c) => li.classList.toggle('is-on', r.on[c]));
-    nEl.textContent = String(i + 1).padStart(2, '0');
-    if (first || reduce || !dEl.animate) { dEl.textContent = r.note; return; }
-    if (anim) anim.cancel();
-    anim = dEl.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60%)', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
-    anim.onfinish = () => { dEl.textContent = rows[cur].note; anim = dEl.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2,.75,.15,1)', fill: 'forwards' }); };
-  };
-  btns.forEach((b, i) => { b.addEventListener('click', () => set(i, true)); b.addEventListener('focus', () => { if (!mob()) set(i); }); if (fine) b.addEventListener('pointerenter', () => { if (!mob()) set(i); }); });
-  set(0);
-  // one entrance: the rules draw across, then each name rises out of its line
+  const sec = $('.sectors'); if (!sec) return;
+  const rows = $$('.cl__row', sec);
   if (live) {
-    const tl = G.timeline({ scrollTrigger: { trigger: list, start: 'top 82%', once: true } });
-    items.forEach((li, k) => {
-      tl.fromTo(li, { '--rs': 0 }, { '--rs': 1, duration: 1.1, ease: 'expo.out' }, k * 0.07)
-        .fromTo($('.cx__rise', li), { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'expo.out' }, 0.08 + k * 0.07)
-        .from($('.cx__no', li), { opacity: 0, duration: 0.6, ease: 'power2.out' }, 0.2 + k * 0.07);
-    });
-    tl.fromTo(list, { '--rs0': 0 }, { '--rs0': 1, duration: 1.1, ease: 'expo.out' }, 0)
-      .from($('.cx__panel', cx), { opacity: 0, y: 24, duration: 1, ease: 'power3.out' }, 0.35);
+    G.fromTo($$('.cl__l > span', sec), { yPercent: 108 }, { yPercent: 0, ease: 'none', stagger: 0.18, scrollTrigger: { trigger: $('.cl__h', sec), start: 'top 92%', end: 'top 50%', scrub: 0.8 } });
+    const lead = $('.cl__lead', sec); lead.innerHTML = wrapWords(lead.innerHTML, 'cl__w');
+    G.fromTo($$('.cl__w', lead), { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: lead, start: 'top 90%', end: 'top 55%', scrub: 0.8 } });
   }
+  if (reduce) return;
+  let last = -1, H = innerHeight;
+  const upd = () => {
+    const sy = window.scrollY; if (sy === last) return; last = sy;
+    for (const r of rows) {
+      const b = r.getBoundingClientRect();
+      if (b.bottom < -80 || b.top > H + 80) continue;
+      const c = (b.top + b.height * 0.5) / H, f = 1 - smooth(0.09, 0.34, Math.abs(c - 0.52)), e = smooth(0, 1, (H - b.top) / (H * 0.32));
+      r.style.setProperty('--f', f.toFixed(3)); r.style.setProperty('--e', e.toFixed(3));
+    }
+  };
+  const loop = () => { requestAnimationFrame(loop); upd(); };
+  requestAnimationFrame(loop);
+  addEventListener('resize', () => { H = innerHeight; last = -1; });
 }
 
-/* who we work for: one reveal, then columns answer the pointer */
-function sectors() {
-  const mx = $('.mx'); if (!mx) return;
-  $$('.mx__col', mx).forEach(c => { c.addEventListener('pointerenter', () => { mx.dataset.c = c.dataset.c; }); c.addEventListener('pointerleave', () => { delete mx.dataset.c; }); });
-  if (!live || root.classList.contains('cx-on')) return;
-  const rows = $$('tbody tr', mx), tl = G.timeline({ scrollTrigger: { trigger: mx, start: 'top 78%', once: true } });
-  rows.forEach((r, i) => {
-    tl.from([$('th', r), $('.mx__note', r)], { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out' }, i * 0.08)
-      .fromTo($$('.mx__dot i', r), { scale: 0 }, { scale: 1, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.05 }, i * 0.08 + 0.15);
+/* the portrait's lower edge breaks into triangles, like the opening */
+function triMask() {
+  const r = mulberry(7), S = 5.2, h = S * 0.8660254, y0 = 80, out = [];
+  for (let j = 0; y0 + j * h < 126; j++) {
+    const yt = y0 + j * h, off = (j % 2) * S / 2;
+    for (let x = -S + off; x < 100 + S; x += S / 2) {
+      const up = Math.round((x - off) / (S / 2)) % 2 === 0;
+      const p = up ? [[x, yt + h], [x + S, yt + h], [x + S / 2, yt]] : [[x - S / 2, yt], [x + S / 2, yt], [x, yt + h]];
+      const cx = (p[0][0] + p[1][0] + p[2][0]) / 3, cy = (p[0][1] + p[1][1] + p[2][1]) / 3;
+      const t = clamp((cy - y0) / (125 - y0)), side = clamp(1 - cx / 22) * 0.55 + clamp((cx - 82) / 18) * 0.25;
+      const keep = 1 - Math.pow(t, 0.75) - side * t;
+      if (r() > keep) continue;
+      const sc = clamp(1.04 - t * 0.55 - r() * 0.12, 0.3, 1.04);
+      out.push('M' + p.map(([px, py]) => (cx + (px - cx) * sc).toFixed(2) + ' ' + (cy + (py - cy) * sc).toFixed(2)).join('L') + 'Z');
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125" preserveAspectRatio="none"><rect width="100" height="${y0 + 0.6}" fill="#fff"/><path fill="#fff" d="${out.join('')}"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+function leader() {
+  const sec = $('.leader'); if (!sec) return;
+  const fig = $('.ld__fig', sec); fig.style.setProperty('--tri-mask', triMask());
+  const ph = $('.ld__ph svg', fig); if (ph) ph.innerHTML = monoPolys();
+  if (!live) return;
+  const pic = $('img, .ld__ph', fig), [l1, l2] = $$('.ld__nl > span', sec), bio = $('.ld__bio', sec);
+  G.fromTo(fig, { clipPath: 'inset(16% 14% 16% 14%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: fig, start: 'top 96%', end: 'top 28%', scrub: 0.8 } });
+  G.fromTo(pic, { scale: 1.28 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom 40%', scrub: 0.8 } });
+  const nst = { trigger: $('.ld__name', sec), start: 'top 100%', end: 'top 58%', scrub: 0.8 };
+  G.fromTo(l1, { xPercent: -14, yPercent: 105 }, { xPercent: 0, yPercent: 0, ease: 'none', scrollTrigger: nst });
+  G.fromTo(l2, { xPercent: 14, yPercent: 105 }, { xPercent: 0, yPercent: 0, ease: 'none', scrollTrigger: { ...nst, start: 'top 96%', end: 'top 52%' } });
+  bio.innerHTML = wrapWords(bio.innerHTML, 'ld__w');
+  G.fromTo($$('.ld__w', bio), { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: bio, start: 'top 82%', end: 'bottom 48%', scrub: 0.8 } });
+  G.from([$('.kk', sec), $('.ld__role', sec)], { y: 18, opacity: 0, ease: 'none', stagger: 0.2, scrollTrigger: { trigger: $('.ld__body', sec), start: 'top 92%', end: 'top 70%', scrub: 0.8 } });
+}
+
+function reviews() {
+  if (!live) return;
+  $$('.rv').forEach(f => {
+    const p = $('.rv__q p', f), by = $('.rv__by', f);
+    p.innerHTML = wrapWords(p.innerHTML, 'rv__w');
+    G.fromTo($$('.rv__w', p), { opacity: 0.13 }, { opacity: 1, ease: 'none', stagger: 0.06, scrollTrigger: { trigger: p, start: 'top 84%', end: 'bottom 52%', scrub: 0.8 } });
+    G.fromTo(by, { '--e': 0 }, { '--e': 1, ease: 'none', scrollTrigger: { trigger: by, start: 'top 96%', end: 'top 72%', scrub: 0.8 } });
+    G.from($$(':scope > *', by), { y: 14, opacity: 0, ease: 'none', stagger: 0.15, scrollTrigger: { trigger: by, start: 'top 94%', end: 'top 74%', scrub: 0.8 } });
   });
-  tl.from($$('.mx__col', mx), { y: 16, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.06 }, 0);
 }
 
 /* the enquiry composer writes the email as you type */
@@ -2024,18 +2069,22 @@ function chapters() {
   root.classList.add('wash-on');
   const wash = $('.wash'), wcols = $('.wash .cols'), [wa, wb, wc, wd] = ['.wa', '.wb', '.wc', '.wd'].map(c => $(c, wash));
   const frameEl = $('.frame');
-  const LIGHT = [{ s: $('.steps'), to: $('.partners') }, { s: $('.contact') }];
+  const LIGHT = [{ s: $('.steps'), to: $('.partners') }, { s: $('.reviews') }, { s: $('.contact') }];
+  const framePin = $('.frame__pin'), frameBody = () => framePin.parentElement.classList.contains('pin-spacer') ? framePin.parentElement : framePin;
   const dim = $('.sheet-dim'), band = $('.sheet-band'), edge = $('.sheet-edge'); let tone = null, WH = 0, bandH = 0;
   const bizBody = () => { const p = $('.biz__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; };
   /* [outgoing section, what recedes in it, incoming section, what settles in it] */
   const SHEETS = [
+    ['.frame', frameBody, '.biz', bizBody, true],
     ['.biz', bizBody, '.sectors', () => { const p = $('.sectors__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; }],
     ['.sectors', () => { const p = $('.sectors__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; }, '.steps', () => $('.steps > .wrap')],
     ['.steps', () => $('.stack'), '.partners', () => $('.partners > .wrap')],
-    ['.partners', () => $('.partners > .wrap'), '.place', () => $('.place__sticky')],
+    ['.partners', () => $('.partners > .wrap'), '.leader', () => $('.leader > .wrap')],
+    ['.leader', () => $('.leader > .wrap'), '.reviews', () => $('.reviews > .wrap')],
+    ['.reviews', () => $('.reviews > .wrap'), '.place', () => $('.place__sticky')],
     ['.place', () => $('.place__sticky'), '.contact', () => $('.contact > .wrap')],
     ['.contact', () => $('.contact > .wrap'), '.foot', () => $('.foot > .wrap')]
-  ].map(([o, ob, i, ib]) => ({ out: $(o), ob, inn: $(i), ib, light: $(o).classList.contains('light') }));
+  ].map(([o, ob, i, ib, lt]) => ({ out: $(o), ob, inn: $(i), ib, light: lt || $(o).classList.contains('light') }));
   const touched = new Set(), clipped = new Set();
   const clearSheets = () => { touched.forEach(el => { el.style.transform = ''; el.style.willChange = ''; }); clipped.forEach(el => { el.style.clipPath = ''; }); touched.clear(); clipped.clear(); };
   ST.addEventListener('refreshInit', () => { clearSheets(); last = -1; WH = 0; });
@@ -2061,6 +2110,7 @@ function chapters() {
       wc.style.transform = `translate3d(0,${(Bb - WH).toFixed(1)}px,0)`; wd.style.transform = `translate3d(0,${(WH - Bb).toFixed(1)}px,0)`;
       washV = t <= 40 && b > 40 ? 1 : 0;
     } else { washV = 0; if (wash.style.visibility !== 'hidden') wash.style.visibility = 'hidden'; }
+    if (washV < 0.5 && window.__GLS && window.__GLS.open > 0.7) { const fr = framePin.getBoundingClientRect(); if (fr.top <= 40 && fr.bottom > 40) washV = 1; }
     if ((washV > 0.5) !== nav.classList.contains('is-light')) navTheme();
     wcols.style.transform = `translate3d(${(-(sy * 0.06) % 340).toFixed(1)}px,0,0)`;
     /* the sheet transition: one boundary is ever in play at a time */
@@ -2226,7 +2276,7 @@ async function initGL() {
   const EXP = { A: [0.05, 0.62, 0.9], X: [-0.18, -0.12, 0.45], TL: [-1.05, 0.38, -0.35], TR: [1.6, 0.42, 0.25], BL: [-0.78, -0.8, -0.7], BR: [1.1, -0.82, -0.2] };
   const rnd = mulberry(21), INTRO = {};
   ORDER.forEach(k => { INTRO[k] = { p: new THREE.Vector3((rnd() - 0.5) * 9, (rnd() - 0.5) * 7, (rnd() - 0.2) * 6), r: new THREE.Vector3((rnd() - 0.5) * 3, (rnd() - 0.5) * 3, (rnd() - 0.5) * 2) }; });
-  const S = { intro: 1, center: 0, axo: 0, explode: 0, labels: 0, mid: 0, zoom: 0 };
+  const S = { intro: 1, center: 0, axo: 0, explode: 0, labels: 0, mid: 0, zoom: 0, open: 0 };
 
   // counter triangle (local coords) for the fly-through
   const K = 0.532, yA = 162, yB = 289, hw = K * (yB - 153) - 6;
@@ -2264,7 +2314,7 @@ async function initGL() {
     const P1 = mob ? { cx: W / 2, cy: H * 0.35, h: Math.min(W * 0.36, H * 0.2) } : { cx: W * 0.7, cy: H * 0.53, h: Math.min(H * 0.4, W * 0.24) };
     const P2 = { cx: W / 2, cy: H / 2, h: Math.min(H * 0.56, W * 0.6) };
     const a = { cx: lerp(P0.cx, P1.cx, S.center), cy: lerp(P0.cy, P1.cy, S.center), h: lerp(P0.h, P1.h, S.center) };
-    return { cx: lerp(a.cx, P2.cx, S.mid), cy: lerp(a.cy, P2.cy, S.mid), h: lerp(a.h, P2.h, S.mid) };
+    return { cx: lerp(a.cx, P2.cx, S.mid), cy: lerp(a.cy, P2.cy, S.mid), h: lerp(a.h, P2.h, S.mid) * (1 + 0.38 * smooth(0.04, 0.42, S.open)) };
   };
   let t0 = performance.now();
   /* ---- the journey: after the fly-through, the mark travels at the centre, behind the content ---- */
@@ -2307,7 +2357,7 @@ async function initGL() {
       bgR.render(bgScene, bgCam);
     }
     // --- the copper mark only redraws when something about it changed ---
-    const sig = S.intro + S.center * 3 + S.axo * 7 + S.explode * 13 + S.labels * 17 + S.mid * 19 + S.zoom * 23;
+    const sig = S.intro + S.center * 3 + S.axo * 7 + S.explode * 13 + S.labels * 17 + S.mid * 19 + S.zoom * 23 + S.open * 29;
     const busy = forceFG > 0 || sy !== fgSY || Math.abs(sVel) > 2 || Math.abs(sig - fgSig) > 1e-6 || (CB > 0.0005 && CB < 0.9995) || glint >= 0 || Math.abs(dimV - (CB > 0.5 ? dimT : 1)) > 0.002;
     if (!busy) return;
     if (forceFG > 0) forceFG--;
@@ -2333,16 +2383,6 @@ async function initGL() {
     camera.updateMatrixWorld();
     if (frameVisible) {
       grid.style.opacity = (S.axo * (1 - S.mid)).toFixed(3);
-      if (S.zoom > 0.0005) {
-        const pts = TRI.map(p => toScreen(group.localToWorld(v3.copy(p))));
-        reveal.style.visibility = 'visible';
-        reveal.style.clipPath = `polygon(${pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`;
-        reveal.dataset.full = S.zoom > 0.97 ? '1' : '0';
-        const ic = toScreen(group.localToWorld(v3.copy(INC))), ra = smooth(0.08, 0.45, S.zoom) * (1 - smooth(0.8, 0.97, S.zoom));
-        rays.style.opacity = (ra * 0.95).toFixed(3); glow.style.opacity = (ra * 0.9).toFixed(3);
-        rays.style.transform = `translate(${ic[0].toFixed(1)}px,${ic[1].toFixed(1)}px) rotate(${(sy * 0.012).toFixed(2)}deg)`;
-        glow.style.transform = `translate(${ic[0].toFixed(1)}px,${ic[1].toFixed(1)}px) scale(${(0.25 + S.zoom * 2.2).toFixed(3)})`;
-      } else { reveal.style.visibility = 'hidden'; reveal.dataset.full = '0'; if (rays.style.opacity !== '0') { rays.style.opacity = 0; glow.style.opacity = 0; } }
       if (S.labels > 0.001) {
         const c = toScreen(v3b.copy(group.position)), mob = W < 720, L = mob ? 34 : 80;
         labels.forEach((li, i) => {
@@ -2363,7 +2403,7 @@ async function initGL() {
     const fend = api.frameEnd ? api.frameEnd() : Infinity, on = sy > fend - H * 0.28;
     CB += ((on ? 1 : 0) - CB) * (1 - Math.exp(-dt * 2.6));
     dimV = lerp(dimV, CB > 0.5 ? dimT : 1, 1 - Math.exp(-dt * 3.5));
-    fg.style.opacity = dimV.toFixed(3);
+    fg.style.opacity = (dimV * (dockF > 0.72 ? 1 : 1 - smooth(0.06, 0.28, S.open))).toFixed(3);
     let visible = frameVisible && CB < 0.999;
     if (CB > 0.001) {
       const e = CB * CB * (3 - 2 * CB), maxS = document.documentElement.scrollHeight - H;
@@ -2418,14 +2458,119 @@ async function initGL() {
   return api;
 }
 
+
+/* ---------- the opening: triangles break out of the mark and open into a light page ---------- */
+const OP_FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uR, uPre, uDk, uT, uCell, uK, uCA, uZ;
+const float BAND = .34, J = .16;
+float h21(vec2 p){ p = fract(p * vec2(233.34, 851.73)); p += dot(p, p + 23.45); return fract(p.x * p.y); }
+vec2 field(vec2 p, float aa){
+  vec2 L = p / (1. + uK * dot(p, p)) / uZ;
+  float h = uCell, a2 = h * .57735027;
+  float Y = L.y / h, X = L.x / a2, j = floor(Y), fy = Y - j, Xs = X - j, k = floor(Xs), fx = Xs - k, m = floor(k * .5);
+  bool kev = (k - 2. * m) < .5;
+  bool up = kev ? (fx > fy) : (fx + fy < 1.);
+  float t = up ? 2. * m : (kev ? 2. * m - 1. : 2. * m + 1.);
+  vec2 c = vec2((t + 1. + j) * a2, (j + (up ? .3333333 : .6666667)) * h), q = (L - c) / h;
+  float sg = up ? 1. : -1.;
+  float s = 3. * min(.3333333 + sg * q.y, min(.3333333 - sg * (.8660254 * q.x + .5 * q.y), .3333333 - sg * (-.8660254 * q.x + .5 * q.y)));
+  vec2 id = vec2(t, j);
+  float r1 = h21(id), r2 = h21(id + 17.31), r3 = h21(id + 41.77);
+  float v = (uR - length(c) + (r1 - .5) * J) / BAND;
+  float tw = .72 + .28 * sin(uT * 2.3 + r2 * 40.);
+  float veil = uPre * .62 + uDk * .38, line = (1. - smoothstep(0., .05 + aa, s)) * .17 * uPre * tw;
+  float pm = line, a = veil + line * (1. - veil);
+  if (v < 0.) {
+    float pr = smoothstep(-1.6, 0., v);
+    if (r2 < pr * .55) {
+      float f = mix(.22, .72, pr) * (.55 + .45 * r3), ins = smoothstep(1. - f - aa, 1. - f + aa, s);
+      pm = mix(pm, mix(.45, 1., r3) * tw, ins); a = mix(a, 1., ins);
+    }
+    return vec2(pm, a);
+  }
+  if (v < 1.) {
+    float f = mix(.6, 1.03, smoothstep(0., .9, v)), ins = smoothstep(1. - f - aa, 1. - f + aa, s);
+    float lum = mix(mix(.16, .94, r3), 1., smoothstep(.45, .95, v));
+    lum *= mix(.55, 1., max(smoothstep(1. - f + .05, 1. - f + .11, s), smoothstep(.6, .95, v)));
+    float gA = mix(veil, 1., smoothstep(0., .25, v)), gL = smoothstep(.72, 1., v);
+    return vec2(mix(gL * gA, lum, ins), mix(gA, 1., ins));
+  }
+  return vec2(0.);
+}
+void main(){
+  vec2 p = (gl_FragCoord.xy - .5 * uRes) / uRes.y;
+  float aa = 3.6 / (uRes.y * uCell * uZ), ca = uCA * (.35 + length(p));
+  vec2 R = field(p * (1. + ca), aa), G = field(p, aa), B = field(p * (1. - ca), aa);
+  float A = max(R.y, max(G.y, B.y));
+  gl_FragColor = vec4(R.x + A - R.y, G.x + A - G.y, B.x + A - B.y, A);
+}`;
+function opening(S) {
+  const pin = $('.frame__pin'), cv = $('.op__gl'), rev = $('.frame__reveal'), inn = $('.op__in');
+  if (!cv || !rev || !inn) return;
+  let g = null; const U = {};
+  try {
+    g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    if (g) {
+      const sh = (t, src) => { const o = g.createShader(t); g.shaderSource(o, src); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; };
+      const pr = g.createProgram();
+      g.attachShader(pr, sh(g.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }'));
+      g.attachShader(pr, sh(g.FRAGMENT_SHADER, OP_FRAG));
+      g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error('link'); g.useProgram(pr);
+      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+      const loc = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+      ['uRes', 'uR', 'uPre', 'uDk', 'uT', 'uCell', 'uK', 'uCA', 'uZ'].forEach(n => { U[n] = g.getUniformLocation(pr, n); });
+    }
+  } catch (e) { console.warn('opening', e); g = null; }
+  const K = 0.42, BAND = 0.34, J = 0.16, ZM = 0.35;
+  let W = 1, H = 1, cell = 0.06, Rmax = 1, diag = 1, mob = false, state = '';
+  const size = () => {
+    W = pin.clientWidth || innerWidth; H = pin.clientHeight || innerHeight; mob = W < 720; diag = Math.hypot(W, H);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (g) g.viewport(0, 0, cv.width, cv.height);
+    cell = (mob ? 44 : 62) / H;
+    const rc = Math.hypot(W / 2 / H, 0.5), wc = rc / (1 + K * rc * rc);
+    Rmax = wc / (1 + ZM) + BAND + J / 2 + cell * 0.67 + 0.04;
+    inn.style.transformOrigin = `${(W / 2 - inn.offsetLeft).toFixed(0)}px ${(H / 2 - inn.offsetTop).toFixed(0)}px`;
+    state = '';
+  };
+  const unwarp = w => { if (w <= 0) return 0; const d = 1 - 4 * K * w * w; return d <= 0 ? 9 : (1 - Math.sqrt(d)) / (2 * K * w); };
+  const t0 = performance.now();
+  const loop = now => {
+    requestAnimationFrame(loop);
+    const o = S.open;
+    if (o <= 0.0005) { if (state !== 'off') { state = 'off'; cv.style.visibility = 'hidden'; rev.style.visibility = 'hidden'; rev.dataset.full = '0'; } return; }
+    if (o >= 0.9995) {
+      if (state !== 'full') { state = 'full'; cv.style.visibility = 'hidden'; rev.style.visibility = 'visible'; rev.dataset.full = '1'; rev.style.opacity = ''; inn.style.transform = ''; inn.style.filter = ''; inn.style.setProperty('--ca', '0'); }
+      return;
+    }
+    state = 'mid';
+    const P = clamp((o - 0.08) / 0.92), e = P * P * (3 - 2 * P), Z = 1 + ZM * e, R = lerp(-0.3, Rmax, e);
+    if (!g) { rev.style.visibility = 'visible'; rev.dataset.full = '1'; rev.style.opacity = smooth(0.15, 0.75, o).toFixed(3); return; }
+    if (cv.style.visibility !== 'visible') cv.style.visibility = 'visible';
+    g.uniform2f(U.uRes, cv.width, cv.height); g.uniform1f(U.uR, R); g.uniform1f(U.uPre, smooth(0, 0.2, o)); g.uniform1f(U.uDk, smooth(0.2, 0.3, o)); g.uniform1f(U.uT, (now - t0) / 1000);
+    g.uniform1f(U.uCell, cell); g.uniform1f(U.uK, K); g.uniform1f(U.uCA, (mob ? 0.022 : 0.03) * Math.sin(Math.PI * e)); g.uniform1f(U.uZ, Z);
+    g.drawArrays(g.TRIANGLES, 0, 3);
+    if (o < 0.3) { if (rev.style.visibility !== 'hidden') rev.style.visibility = 'hidden'; return; }
+    rev.style.visibility = 'visible'; rev.dataset.full = '0';
+    const k = 1 - smooth(0.3, 1, e), bl = mob ? 0 : 5 * (1 - smooth(0.35, 0.85, e));
+    inn.style.transform = `scale(${(1 + 0.1 * k).toFixed(4)})`;
+    inn.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : '';
+    inn.style.setProperty('--ca', (7 * (1 - smooth(0.35, 0.95, e))).toFixed(2));
+  };
+  size(); addEventListener('resize', size); if (live) ST.addEventListener('refresh', size);
+  requestAnimationFrame(loop);
+}
+
 function buildFrame(gl) {
   const S = gl.S;
   root.classList.add('gl-live');
   const ws = $$('.hero__w'), copy = $('.frame__copy'), revEl = $('.frame__reveal'), fs = makeStory($('.story--frame'));
-  const FL = [[0.38, 0.66, 0.92, 1.0], [1.0, 1.3, 1.7, 1.8], [1.86, 2.2, 2.52, 2.6], [2.62, 2.9, 3.12, 3.22], [3.0, 3.18, 3.5, 3.66]];
+  const FL = [[0.38, 0.66, 0.92, 1.0], [1.0, 1.3, 1.7, 1.8], [1.86, 2.2, 2.52, 2.6], [2.62, 2.9, 3.12, 3.22]];
+  const opP = $('.op__p'); opP.innerHTML = wrapWords(opP.innerHTML, 'op__w'); const opWords = $$('.op__w', opP);
 
   const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-    trigger: '.frame', start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.5), pin: '.frame__pin', scrub: 1, invalidateOnRefresh: true,
+    trigger: '.frame', start: 'top top', end: () => '+=' + Math.round(innerHeight * 5), pin: '.frame__pin', scrub: 1, invalidateOnRefresh: true,
     onRefresh: () => gl.measure(),
     onToggle: s => { navLock = s.isActive && s.progress > 0.05; }
   } });
@@ -2439,8 +2584,10 @@ function buildFrame(gl) {
     .to(S, { labels: 0, duration: 0.2 }, 1.75)
     .to(copy, { autoAlpha: 0, y: -30, duration: 0.25 }, 1.75)
     .to(S, { explode: 0, axo: 0, mid: 1, duration: 0.75, ease: 'power2.inOut' }, 1.85)
-    .to(S, { zoom: 1, duration: 1.2, ease: 'power1.in' }, 2.65)
-    .to({}, { duration: 0.2 });
+    .to(S, { open: 1, duration: 1.3, ease: 'none' }, 3.0)
+    .fromTo(opWords, { opacity: 0.14 }, { opacity: 1, duration: 0.14, ease: 'none', stagger: 1 / opWords.length }, 4.3)
+    .to({}, { duration: 0.35 });
+  opening(S);
   if (fs) { const upF = () => fs(FL.map(([a, b, c, d]) => lineAt(tl.time(), a, b, c, d))); tl.eventCallback('onUpdate', upF); upF(); }
   anchorTargets.top = () => 0;
   gl.frameEnd = () => tl.scrollTrigger.end;
@@ -2469,7 +2616,7 @@ const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 900));
   splitReveals();
   stories();
   bizSection();
-  clients(); sectors();
+  clients(); leader(); reviews();
   if (live) { stack(); }
   partners();
   ask(); faq();
