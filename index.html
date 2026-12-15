@@ -106,7 +106,9 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 .js .loader{display:grid;position:fixed;inset:0;z-index:100;background:var(--navy);color:var(--ivory);place-items:center;transition:clip-path 1.1s var(--io);clip-path:inset(0 0 0 0);animation:loaderAuto .01s 9s forwards}
 .loader.is-out{clip-path:inset(0 0 100% 0)}
 @keyframes loaderAuto{to{visibility:hidden}}
-.loader__logo{position:relative;width:clamp(130px,15vw,190px)}
+.loader__logo{position:relative;width:clamp(110px,11vw,150px);animation:lgIn .6s var(--ease) both}
+@keyframes lgIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.loader.is-done .loader__logo{opacity:0;transition:opacity .3s}
 .loader__logo i{width:100%}
 .loader__logo .lg-base{opacity:.14}
 .loader__logo .lg-fill{position:absolute;left:0;top:0;clip-path:inset(calc(100% - var(--lp,0%)) 0 0 0)}
@@ -602,7 +604,7 @@ html{scrollbar-width:thin;scrollbar-color:#8a8a8a #000}
 /* find us: map stage */
 .place{position:relative;background:#000}
 .place__sticky{position:relative;height:100vh;height:100svh;overflow:hidden}
-.place.is-live{height:390vh}
+.place.is-live{height:290vh}
 .place.is-live .place__sticky{position:sticky;top:0}
 .pl-map{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pl-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.94) 0,rgba(0,0,0,.82) 26%,rgba(0,0,0,.35) 42%,rgba(0,0,0,0) 56%),linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 22%),linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 18%)}
@@ -829,13 +831,10 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
 
 <div class="loader" aria-hidden="true">
   <div class="loader__logo"><i class="lgm lg-base" aria-hidden="true"></i><i class="lgm lg-fill" aria-hidden="true"></i></div>
-  <div class="loader__row"><span>ADELA HOLDINGS LIMITED</span><span class="loader__count">000</span></div>
 </div>
 
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="curtain__label"><i class="lgm" aria-hidden="true"></i><p><span></span></p></div></div>
 
-<div class="way" aria-hidden="true"><em data-way-n>01</em><i></i><span data-way-t>Adela Holdings</span></div>
-<div class="rail" aria-hidden="true"><i></i></div>
 
 <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span></span></div><div class="cursor__dot"></div></div>
 
@@ -991,11 +990,6 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
     </div>
   </section>
 
-  <section class="marq" data-theme="dark" aria-hidden="true">
-    <div class="marq__in"><div class="marq__row" data-dir="1"></div>
-    <div class="marq__row marq__row--o" data-dir="-1"></div></div>
-  </section>
-
   <section class="sectors" id="sectors" data-theme="dark" data-nomono aria-labelledby="sx-title">
     <div class="sectors__pin"><div class="wrap">
       <div class="sectors__head">
@@ -1089,10 +1083,6 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
       <p class="lead" style="margin-top:24px;color:var(--slate)">For enquiries in any of our fields, email or call our head office and we will direct you to the right team.</p>
       <a class="contact__mail" href="mailto:info@adelaholdings.co.ke" data-roll data-cursor="Write">info@adelaholdings.co.ke</a>
       <div class="contact__phones"><a href="tel:+254715111116" data-roll>+254 715 111 116</a><a href="tel:+254722470949" data-roll>+254 722 470 949</a></div>
-      <a class="badge" href="mailto:info@adelaholdings.co.ke" aria-label="Email Adela Holdings" data-magnetic>
-        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">EMAIL OUR HEAD OFFICE · ADELA HOLDINGS · </textPath></text></svg>
-        <i class="lgm core" aria-hidden="true"></i>
-      </a>
       <div class="ask" id="enquiry" data-nomono>
         <div class="ask__head"><div><p class="kk">Enquiry</p><h3 class="ask__h">Start an enquiry <span class="mute">in one minute.</span></h3></div><p class="ask__lead">Fill in what you know. We write the email; you send it from your own inbox.</p></div>
         <div class="ask__form">
@@ -1177,7 +1167,6 @@ $$('.card__mono,.mx__mono').forEach(el => { el.innerHTML = monoPolys(el.dataset.
 $('[data-biz-links]').innerHTML = BIZ.map((b, i) => `<a href="#${b.id}"><em class="ix">0${i + 1}</em>${b.name}</a>`).join('');
 $('[data-pillar-list]').innerHTML = BIZ.map((b, i) => `<li><em class="ix">0${i + 1}</em>${b.name}</li>`).join('');
 const marqItem = (w) => `<span>${w}<svg viewBox="-282 -6 564 533" aria-hidden="true">${monoPolys()}</svg></span>`;
-$$('.marq__row').forEach(r => { const words = ['Investment', 'Agriculture', 'Engineering', 'Technology']; let h = ''; for (let i = 0; i < 3; i++) h += words.map(marqItem).join(''); r.innerHTML = h; });
 $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
 /* char roll on links */
@@ -1435,7 +1424,7 @@ function bizSection() {
     DK.dirty = true;
   };
   sizeSheets();
-  const tw = G.to(DK, { u: DK.T, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + Math.round(pin.clientHeight * DK.T * 0.46), pin, scrub: 1, invalidateOnRefresh: true, onRefresh: sizeSheets } });
+  const tw = G.to(DK, { u: DK.T, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + Math.round(pin.clientHeight * DK.T * 0.31), pin, scrub: 1, invalidateOnRefresh: true, onRefresh: sizeSheets } });
   bizST = tw.scrollTrigger;
   const at = t => () => bizST.start + (t / DK.T) * (bizST.end - bizST.start);
   anchorTargets.businesses = () => bizST.start;
@@ -1776,24 +1765,6 @@ function stack() {
   });
 }
 
-function marquee() {
-  const rows = $$('.marq__row');
-  if (reduce) return;
-  const st = rows.map(r => ({ el: r, x: 0, dir: +r.dataset.dir, w: 0 }));
-  const measure = () => st.forEach(s => { s.w = s.el.scrollWidth / 3; });
-  measure(); addEventListener('resize', measure);
-  let vel = 0, sdir = 1;
-  if (live) ST.create({ trigger: '.marq', start: 'top bottom', end: 'bottom top', onUpdate: s => { vel = s.getVelocity(); sdir = s.direction; } });
-  let onScreen = false;
-  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe($('.marq'));
-  const loop = () => {
-    requestAnimationFrame(loop);
-    if (!onScreen) return;
-    const boost = 1 + Math.min(Math.abs(vel) / 400, 6); vel *= 0.92;
-    st.forEach(s => { s.x -= 0.6 * boost * s.dir * sdir; if (s.x < -s.w) s.x += s.w; if (s.x > 0) s.x -= s.w; s.el.style.transform = `translate3d(${s.x}px,0,0)`; });
-  };
-  loop();
-}
 
 function findUs() {
   const sec = $('.place'), cv = $('.pl-map'); if (!cv) return;
@@ -1946,7 +1917,6 @@ function footer() {
   if (!live) return;
   G.fromTo('.foot__word img', { clipPath: 'inset(100% 0% 0% 0%)', y: 50 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, ease: 'none', scrollTrigger: { trigger: '.foot__word', start: 'top bottom', end: 'bottom 88%', scrub: 1 } });
   G.from('.careers__roles li', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: '.careers__roles', start: 'top 88%', once: true } });
-  G.to('.badge .ring', { rotate: 360, repeat: -1, duration: 22, ease: 'none' });
 }
 
 
@@ -1986,7 +1956,7 @@ function clients() {
     if (!reduce) $$('.cx__w', tEl).forEach((w, k) => w.animate([{ opacity: 0, transform: `translateY(${0.4 * dir}em)` }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 140 + k * 16, easing: 'cubic-bezier(.2,.75,.15,1)', fill: 'both' }));
   };
   const pin = $('.sectors__pin', sec);
-  const st = ST.create({ trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.5 * N), pin, scrub: true, onUpdate: s => set(Math.min(N - 1, Math.floor(s.progress * N))) });
+  const st = ST.create({ trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.34 * N), pin, scrub: true, onUpdate: s => set(Math.min(N - 1, Math.floor(s.progress * N))) });
   const stepY = i => st.start + (i + 0.5) / N * (st.end - st.start);
   settlers.push(() => [st.start, ...rows.map((_, i) => stepY(i)), st.end]);
   anchorTargets.sectors = () => st.start;
@@ -2069,8 +2039,7 @@ function chapters() {
   const bizBody = () => { const p = $('.biz__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; };
   /* [outgoing section, what recedes in it, incoming section, what settles in it] */
   const SHEETS = [
-    ['.biz', bizBody, '.marq', () => $('.marq__in')],
-    ['.marq', () => $('.marq__in'), '.sectors', () => { const p = $('.sectors__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; }],
+    ['.biz', bizBody, '.sectors', () => { const p = $('.sectors__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; }],
     ['.sectors', () => { const p = $('.sectors__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; }, '.steps', () => $('.steps > .wrap')],
     ['.steps', () => $('.stack'), '.partners', () => $('.partners > .wrap')],
     ['.partners', () => $('.partners > .wrap'), '.place', () => $('.place__sticky')],
@@ -2317,12 +2286,13 @@ async function initGL() {
   const compH = () => W < 720 ? Math.min(W * 0.66, H * 0.34) : Math.min(H * 0.5, W * 0.38);
   let curX = 0, curY = 0, curH = 200, dockF = 0, glint = -1, lastBg = 0, forceFG = 20, fgSY = -1, fgSig = -1;
   const TEXT = 'h1,h2,h3,p,li,address,dd,.contact__mail,.marq__row span,.foot__word,.btn';
-  let dimY = -1; const bizEl = $('.biz'), ptEl = $('.partners'), noMono = $$('[data-nomono]');
+  let dimY = -1; const bizEl = $('.biz'), ptEl = $('.partners'), frEl = $('.frame'), noMono = $$('[data-nomono]');
   function measureDim() {
     if (CB < 0.5) { dimT = 1; return; }
     if (window.scrollY === dimY) return; dimY = window.scrollY;
     if (!texts) texts = $$(TEXT).filter(el => !el.closest('.nav,.menu,.curtain,.loader,.cursor,.frame__labels,.card,.face,.stage,.panel__window'));
     if (dockF > 0.72) { dimT = 1; return; }
+    { const fr = frEl.getBoundingClientRect(); if (fr.bottom < H * 0.5) { dimT = 0; return; } }
     { const br = bizEl.getBoundingClientRect(); if (br.top < H * 0.35 && br.bottom > H * 0.65) { dimT = 0; return; } }
     { const pr = ptEl.getBoundingClientRect(); if (pr.top < H * 0.6 && pr.bottom > H * 0.4) { dimT = 0; return; } }
     for (const el of noMono) { const r = el.getBoundingClientRect(); if (r.top < H * 0.62 && r.bottom > H * 0.38) { dimT = 0; return; } }
@@ -2465,7 +2435,7 @@ function buildFrame(gl) {
   const FL = [[0.38, 0.66, 0.92, 1.0], [1.0, 1.3, 1.7, 1.8], [1.86, 2.2, 2.52, 2.6], [2.62, 2.9, 3.12, 3.22], [3.0, 3.18, 3.5, 3.66]];
 
   const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-    trigger: '.frame', start: 'top top', end: () => '+=' + Math.round(innerHeight * 4.05), pin: '.frame__pin', scrub: 1, invalidateOnRefresh: true,
+    trigger: '.frame', start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.5), pin: '.frame__pin', scrub: 1, invalidateOnRefresh: true,
     onRefresh: () => gl.measure(),
     onToggle: s => { navLock = s.isActive && s.progress > 0.05; }
   } });
@@ -2487,13 +2457,13 @@ function buildFrame(gl) {
 }
 
 /* ---------- boot ---------- */
-const loader = $('.loader'), count = $('.loader__count');
+const loader = $('.loader');
 let shown = 0, target = 30;
 const lgFill = $('.loader__logo');
-const counter = () => { shown = lerp(shown, target, 0.08); count.textContent = String(Math.round(shown)).padStart(3, '0'); if (lgFill) lgFill.style.setProperty('--lp', shown.toFixed(1) + '%'); if (shown < 99.5) requestAnimationFrame(counter); else count.textContent = '100'; };
+const counter = () => { shown = lerp(shown, target, 0.12); if (lgFill) lgFill.style.setProperty('--lp', shown.toFixed(1) + '%'); if (shown < 99.5) requestAnimationFrame(counter); };
 if (loader && !reduce) requestAnimationFrame(counter);
 const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
-const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 1600));
+const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 900));
 
 (async () => {
   await fontsReady; target = 70;
@@ -2514,7 +2484,6 @@ const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 1600));
   partners();
   ask(); faq();
   chapters();
-  marquee();
   findUs();
   footer();
   proximity(heroChars, { w0: 420, w1: 700, radius: 240, active: () => window.scrollY < innerHeight * 0.5 });
@@ -2531,9 +2500,9 @@ const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 1600));
     if (lenis) lenis.start();
   };
   if (!loader || reduce) { if (loader) loader.remove(); go(); return; }
-  await new Promise(r => setTimeout(r, 350));
+  await new Promise(r => setTimeout(r, 200));
   loader.classList.add('is-done');
-  await new Promise(r => setTimeout(r, 500));
+  await new Promise(r => setTimeout(r, 250));
   loader.classList.add('is-out');
   setTimeout(go, 250);
   setTimeout(() => loader.remove(), 1200);
