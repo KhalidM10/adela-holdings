@@ -427,43 +427,48 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 }
 
 
-/* clients: choose a client and the mark lights the fields it uses */
+/* clients: an index set in type; the panel tells you which fields each one uses */
 .cx{display:none}
-.cx-on .sectors .mx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cx-on .cx{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,4.8fr) minmax(0,4fr);gap:clamp(28px,4vw,72px);align-items:center;margin-top:clamp(40px,7vh,80px)}
-.cx__list{display:grid;border-top:1px solid rgba(255,255,255,.12)}
-.cx__list li{border-bottom:1px solid rgba(255,255,255,.12)}
-.cx__list button{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;text-align:left;font-size:clamp(.95rem,1.05vw,1.05rem);font-weight:450;letter-spacing:-.015em;color:rgba(255,255,255,.4);transition:color .35s}
-.cx__list em{font-style:normal;font-size:.6875rem;letter-spacing:.18em;font-variant-numeric:tabular-nums;min-width:2em;color:rgba(255,255,255,.32)}
-.cx__list button::after{content:"";margin-left:auto;flex:none;width:9px;height:8px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:0;transition:opacity .35s}
-.cx__list button:hover,.cx__list button.is-on{color:#fff}
-.cx__list button.is-on::after{opacity:1}
-.cx__list button:focus-visible{outline:1px solid #fff;outline-offset:4px}
-.cx__stage{display:grid;justify-items:center;gap:clamp(18px,3vh,30px)}
-.cx__mono{width:min(100%,420px);height:auto;overflow:visible}
-.cx__p .f{transition:opacity .7s var(--ease)}
-.cx__p .dim{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.16);stroke-width:1.5}
-.cx__p .f{opacity:0}
-.cx__p.is-on .f,.cx__p.is-g .f{opacity:1}
-.cx__fields{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:.6875rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.28)}
-.cx__fields li{display:flex;align-items:center;gap:8px;transition:color .5s}
-.cx__fields li::before{content:"";width:7px;height:6px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.cx__fields li.is-on{color:#fff}
-.cx__n{font-size:.6875rem;font-weight:500;letter-spacing:.24em;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
-.cx__n span{color:#fff}
-.cx__name{margin-top:16px;font-size:clamp(1.6rem,2.4vw,2.5rem);font-weight:500;letter-spacing:-.04em;line-height:1.05}
-.cx__d{margin-top:16px;font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.55;color:var(--mist);max-width:34ch}
-.cx__f{margin-top:22px;font-size:.6875rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.4)}
-.cx__f b{color:#fff;font-weight:500}
-.cx__copy > *{transition:opacity .35s}
-.cx__copy.is-swap > :not(.cx__n){opacity:0}
+.cx-on .sectors .mx{display:none}
+.cx-on .cx{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,5vw,96px);align-items:start;margin-top:clamp(44px,8vh,90px)}
+.cx__row{position:relative}
+.cx__row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14);transform-origin:0 50%;transform:scaleX(var(--rs,1))}
+.cx__rows{position:relative}
+.cx__rows::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.14);transform-origin:0 50%;transform:scaleX(var(--rs0,1))}
+.cx__btn{display:flex;align-items:baseline;gap:clamp(14px,2vw,30px);width:100%;padding:clamp(16px,2.4vh,24px) 0;text-align:left;color:rgba(255,255,255,.34);transition:color .45s var(--ease)}
+.cx__no{flex:none;min-width:2.2em;font-size:.6875rem;font-weight:500;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.34);transform:translateY(-.4em)}
+.cx__nm{display:block;overflow:visible;clip-path:inset(0 -2em 0 -1em);font-size:clamp(1.6rem,3.1vw,3.2rem);font-weight:500;letter-spacing:-.045em;line-height:1.08;padding-bottom:.04em}
+.cx__rise{display:block}
+.cx__tx{display:inline-block;transition:transform .7s var(--ease)}
+.cx__tri{flex:none;align-self:center;margin-left:auto;width:11px;height:10px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);transform:scale(0);transition:transform .45s var(--ease)}
+.cx__btn:hover,.cx__row.is-on .cx__btn{color:#fff}
+.cx__btn:hover .cx__tx,.cx__row.is-on .cx__tx{transform:translateX(clamp(6px,.8vw,14px))}
+.cx__row.is-on .cx__tri{transform:scale(1)}
+.cx__btn:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.cx__more{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cx__panel{position:sticky;top:calc(var(--nav-h) + 6vh);padding-top:clamp(16px,2.4vh,24px)}
+.cx__pn{font-size:.6875rem;font-weight:500;letter-spacing:.24em;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+.cx__pn span{color:#fff}
+.cx__pf{margin:clamp(26px,4vh,40px) 0 0}
+.cx__pf li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:clamp(1rem,1.2vw,1.15rem);font-weight:450;letter-spacing:-.015em;color:rgba(255,255,255,.24);transition:color .5s var(--ease)}
+.cx__pf li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.cx__pf li::after{content:"";width:8px;height:7px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:0;transition:opacity .5s}
+.cx__pf li.is-on{color:#fff}
+.cx__pf li.is-on::after{opacity:1}
+.cx__pd{margin-top:clamp(24px,3.6vh,36px);overflow:hidden}
+.cx__pd p{font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.55;color:var(--mist);max-width:34ch}
 @media (max-width:900px){
-  .cx-on .cx{grid-template-columns:minmax(0,1fr);gap:30px}
-  .cx__stage{order:1}.cx__copy{order:2}.cx__list{order:3}
-  .cx__mono{width:min(64vw,300px)}
-  .cx__fields{gap:6px 14px;font-size:.5625rem;letter-spacing:.2em}
+  .cx-on .cx{grid-template-columns:minmax(0,1fr);margin-top:34px}
+  .cx__panel{display:none}
+  .cx__nm{font-size:1.55rem}
+  .cx__more{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+  .cx__more > div{overflow:hidden}
+  .cx__row.is-on .cx__more{grid-template-rows:1fr}
+  .cx__mf{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 0 10px 38px;font-size:.625rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.26)}
+  .cx__mf b{font-weight:500;color:#fff}
+  .cx__md{padding:0 0 22px 38px;font-size:1rem;line-height:1.55;color:var(--mist)}
 }
-@media (prefers-reduced-motion:reduce){.cx__p .f,.cx__copy > *,.cx__fields li,.cx__list button{transition:none}}
+@media (prefers-reduced-motion:reduce){.cx__tx,.cx__tri,.cx__btn,.cx__pf li,.cx__more{transition:none}}
 
 /* enquiry composer */
 .ask{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px clamp(32px,5vw,96px);margin-top:clamp(90px,14vh,170px);padding-top:clamp(28px,4vh,44px);border-top:1px solid rgba(0,0,0,.16);align-items:start}
@@ -983,9 +988,12 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
         <p class="lead">Most clients need more than one of our fields. This is where each one usually comes in.</p>
       </div>
       <div class="cx">
-        <ol class="cx__list"></ol>
-        <div class="cx__stage"><svg class="cx__mono" viewBox="-300 -20 600 560" aria-hidden="true"></svg><ul class="cx__fields" aria-hidden="true"></ul></div>
-        <div class="cx__copy" aria-live="polite"><p class="cx__n"><span data-cx-n>01</span> / 07</p><h3 class="cx__name" data-cx-name></h3><p class="cx__d" data-cx-d></p><p class="cx__f" data-cx-f></p></div>
+        <ol class="cx__rows"></ol>
+        <aside class="cx__panel" aria-hidden="true">
+          <p class="cx__pn"><span data-cx-n>01</span> / 07</p>
+          <ul class="cx__pf"></ul>
+          <div class="cx__pd"><p data-cx-d></p></div>
+        </aside>
       </div>
       <table class="mx">
         <caption class="sr-only">Which of our four fields usually serve each type of client</caption>
@@ -1906,35 +1914,45 @@ function footer() {
 
 
 
-/* clients: choose a client and the mark lights the fields it uses */
+/* clients: an index set in type; the panel tells you which fields each one uses */
 function clients() {
   const sec = $('.sectors'), cx = $('.cx', sec); if (!cx) return;
   root.classList.add('cx-on');
   const rows = $$('.mx tbody tr', sec).map(tr => ({ name: $('th', tr).textContent.trim(), on: [0, 1, 2, 3].map(c => tr.classList.contains('c' + c)), note: $('.mx__note', tr).textContent.trim() }));
-  const N = rows.length, FK = ['TL', 'TR', 'BL', 'BR'], FN = ['Investment', 'Agricultural supply', 'Engineering', 'IT consultancy'];
-  const pts = k => GEOM[k].map(p => p.join(',')).join(' ');
-  const svg = $('.cx__mono', cx);
-  svg.innerHTML = `<defs><linearGradient id="cxC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#d4d4d4"/><stop offset=".5" stop-color="#f6f6f6"/><stop offset=".62" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8e8e8e"/></linearGradient><linearGradient id="cxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".5" stop-color="#2a2a2a"/><stop offset="1" stop-color="#1a1a1a"/></linearGradient></defs>`
-    + ORDER.map(k => { const g = k === 'A' || k === 'X'; return `<g class="cx__p${g ? ' is-g' : ''}" data-k="${k}"><polygon class="dim" points="${pts(k)}"/><polygon class="f" points="${pts(k)}" fill="url(#${g ? 'cxG' : 'cxC'})"/></g>`; }).join('');
-  const P = {}; $$('.cx__p', svg).forEach(g => { P[g.dataset.k] = g; });
-  const fl = $('.cx__fields', cx); fl.innerHTML = FN.map(n => `<li>${n}</li>`).join(''); const FL = $$('li', fl);
-  const list = $('.cx__list', cx);
-  list.innerHTML = rows.map((r, i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><em>${String(i + 1).padStart(2, '0')}</em><span>${r.name}</span></button></li>`).join('');
-  const btns = $$('button', list), copy = $('.cx__copy', cx), nEl = $('[data-cx-n]', cx), nmEl = $('[data-cx-name]', cx), dEl = $('[data-cx-d]', cx), fEl = $('[data-cx-f]', cx);
-  $('.cx__n', cx).lastChild.textContent = ' / ' + String(N).padStart(2, '0');
-  let cur = -1, swapT = 0;
-  const fill = r => { nmEl.textContent = r.name; dEl.textContent = r.note; const used = FN.filter((_, c) => r.on[c]); fEl.innerHTML = `<b>${used.length} of 4 fields</b>`; };
-  const set = i => {
-    if (i === cur) return; const first = cur < 0; cur = i; const r = rows[i];
-    FK.forEach((k, c) => { P[k].classList.toggle('is-on', r.on[c]); FL[c].classList.toggle('is-on', r.on[c]); });
-    btns.forEach((b, j) => { b.classList.toggle('is-on', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  const N = rows.length, FN = ['Investment', 'Agricultural supply', 'Engineering', 'IT consultancy'];
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const list = $('.cx__rows', cx);
+  list.innerHTML = rows.map((r, i) => `<li class="cx__row"><button class="cx__btn" type="button" aria-expanded="false" aria-controls="cx-m-${i}"><span class="cx__no">${String(i + 1).padStart(2, '0')}</span><span class="cx__nm"><span class="cx__rise"><span class="cx__tx">${esc(r.name)}</span></span></span><i class="cx__tri" aria-hidden="true"></i></button>`
+    + `<div class="cx__more" id="cx-m-${i}"><div><p class="cx__mf">${FN.map((n, c) => r.on[c] ? `<b>${n}</b>` : `<span>${n}</span>`).join('')}</p><p class="cx__md">${esc(r.note)}</p></div></div></li>`).join('');
+  const items = $$('.cx__row', list), btns = items.map(li => $('.cx__btn', li));
+  const pf = $('.cx__pf', cx); pf.innerHTML = FN.map(n => `<li>${n}</li>`).join(''); const PF = $$('li', pf);
+  const nEl = $('[data-cx-n]', cx), dEl = $('[data-cx-d]', cx);
+  const mob = () => innerWidth <= 900;
+  let cur = -1, anim = null;
+  const set = (i, user) => {
+    if (i === cur) { if (user && mob()) { items[i].classList.remove('is-on'); btns[i].setAttribute('aria-expanded', 'false'); cur = -1; } return; }
+    const first = cur < 0 && !dEl.textContent; cur = i; const r = rows[i];
+    items.forEach((li, j) => { li.classList.toggle('is-on', j === i); btns[j].setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
+    PF.forEach((li, c) => li.classList.toggle('is-on', r.on[c]));
     nEl.textContent = String(i + 1).padStart(2, '0');
-    if (first || reduce) { fill(r); return; }
-    copy.classList.add('is-swap'); clearTimeout(swapT); swapT = setTimeout(() => { fill(rows[cur]); copy.classList.remove('is-swap'); }, 260);
+    if (first || reduce || !dEl.animate) { dEl.textContent = r.note; return; }
+    if (anim) anim.cancel();
+    anim = dEl.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60%)', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    anim.onfinish = () => { dEl.textContent = rows[cur].note; anim = dEl.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2,.75,.15,1)', fill: 'forwards' }); };
   };
-  btns.forEach((b, i) => { b.addEventListener('click', () => set(i)); b.addEventListener('focus', () => set(i)); if (fine) b.addEventListener('pointerenter', () => set(i)); });
+  btns.forEach((b, i) => { b.addEventListener('click', () => set(i, true)); b.addEventListener('focus', () => { if (!mob()) set(i); }); if (fine) b.addEventListener('pointerenter', () => { if (!mob()) set(i); }); });
   set(0);
-  if (live) G.from([list, $('.cx__stage', cx), copy], { y: 30, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: cx, start: 'top 80%', once: true } });
+  // one entrance: the rules draw across, then each name rises out of its line
+  if (live) {
+    const tl = G.timeline({ scrollTrigger: { trigger: list, start: 'top 82%', once: true } });
+    items.forEach((li, k) => {
+      tl.fromTo(li, { '--rs': 0 }, { '--rs': 1, duration: 1.1, ease: 'expo.out' }, k * 0.07)
+        .fromTo($('.cx__rise', li), { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'expo.out' }, 0.08 + k * 0.07)
+        .from($('.cx__no', li), { opacity: 0, duration: 0.6, ease: 'power2.out' }, 0.2 + k * 0.07);
+    });
+    tl.fromTo(list, { '--rs0': 0 }, { '--rs0': 1, duration: 1.1, ease: 'expo.out' }, 0)
+      .from($('.cx__panel', cx), { opacity: 0, y: 24, duration: 1, ease: 'power3.out' }, 0.35);
+  }
 }
 
 /* who we work for: one reveal, then columns answer the pointer */
