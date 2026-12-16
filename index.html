@@ -622,8 +622,12 @@ html{scrollbar-width:thin;scrollbar-color:#8a8a8a #000}
 .sheet-dim,.sheet-band,.sheet-edge{position:fixed;left:0;top:0;width:100%;z-index:4;pointer-events:none;visibility:hidden;will-change:transform,opacity}
 .sheet-dim{height:100vh;height:100lvh;background:#000;opacity:0}
 .sheet-band{height:30vh;background:linear-gradient(rgba(0,0,0,0),#000);opacity:0}
-.sheet-dim.is-l{background:rgb(6,10,35)}
-.sheet-band.is-l{background:linear-gradient(rgba(0,0,0,0),rgb(6,10,35))}
+.sheet-dim.is-l{background:#000}
+.sheet-band.is-l{background:linear-gradient(rgba(0,0,0,0),#000)}
+/* the incoming page's top corners are rounded: two small fillets in the colour of the page it is covering */
+.sheet-corner{position:fixed;left:0;top:0;width:var(--R,48px);height:var(--R,48px);z-index:4;pointer-events:none;visibility:hidden;will-change:transform}
+.sheet-corner.is-l{transform-origin:0 0;background:radial-gradient(circle at 100% 100%,transparent calc(var(--R,48px) - .75px),var(--c,#000) var(--R,48px))}
+.sheet-corner.is-r{transform-origin:100% 0;background:radial-gradient(circle at 0 100%,transparent calc(var(--R,48px) - .75px),var(--c,#000) var(--R,48px))}
 .sheet-edge{height:1px;background:linear-gradient(90deg,rgba(150,150,150,0),rgba(150,150,150,.8) 30%,rgba(170,170,170,1) 50%,rgba(150,150,150,.8) 70%,rgba(150,150,150,0))}
 
 /* page curtain (in-page navigation) */
@@ -932,7 +936,7 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="wash" aria-hidden="true"><div class="wl wa"><div class="wl wb"><div class="wl wc"><div class="wl wd"><i class="sun"></i><i class="cols"></i></div></div></div></div></div>
-<i class="sheet-dim" aria-hidden="true"></i><i class="sheet-band" aria-hidden="true"></i><i class="sheet-edge" aria-hidden="true"></i>
+<i class="sheet-dim" aria-hidden="true"></i><i class="sheet-band" aria-hidden="true"></i><i class="sheet-edge" aria-hidden="true"></i><i class="sheet-corner is-l" aria-hidden="true"></i><i class="sheet-corner is-r" aria-hidden="true"></i>
 <span class="mono-halo" aria-hidden="true"></span>
 <span class="mono-shadow" aria-hidden="true"></span>
 <canvas id="glfg" aria-hidden="true"></canvas>
@@ -2222,7 +2226,9 @@ function chapters() {
   const frameEl = $('.frame');
   const LIGHT = [{ s: $('.steps'), to: $('.partners') }, { s: $('.reviews') }, { s: $('.contact') }, { s: $('.questions') }];
   const framePin = $('.frame__pin'), frameBody = () => framePin.parentElement.classList.contains('pin-spacer') ? framePin.parentElement : framePin;
-  const dim = $('.sheet-dim'), band = $('.sheet-band'), edge = $('.sheet-edge'); let tone = null, WH = 0, bandH = 0;
+  const dim = $('.sheet-dim'), band = $('.sheet-band'), edge = $('.sheet-edge'), [cnL, cnR] = $$('.sheet-corner'); let tone = null, WH = 0, bandH = 0, R0 = 48, cW = 0, lastC = '';
+  const sizeCorners = () => { cW = innerWidth; R0 = Math.round(clamp(cW * 0.04, 26, 68)); root.style.setProperty('--R', R0 + 'px'); lastC = ''; };
+  sizeCorners(); addEventListener('resize', sizeCorners);
   const bizBody = () => { const p = $('.biz__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; };
   /* [outgoing section, what recedes in it, incoming section, what settles in it] */
   const SHEETS = [
@@ -2237,7 +2243,7 @@ function chapters() {
     ['.contact', () => $('.contact > .wrap'), '.enquiry', () => $('.enquiry > .wrap')],
     ['.enquiry', () => $('.enquiry > .wrap'), '.questions', () => $('.questions > .wrap')],
     ['.questions', () => $('.questions > .wrap'), '.foot', () => $('.foot > .wrap')]
-  ].map(([o, ob, i, ib, lt]) => ({ out: $(o), ob, inn: $(i), ib, light: lt || $(o).classList.contains('light') }));
+  ].map(([o, ob, i, ib, lt]) => { const light = lt || $(o).classList.contains('light'); return { out: $(o), ob, inn: $(i), ib, light, base: o === '.reviews' ? [230, 230, 228] : light ? [255, 255, 255] : [9, 9, 9] }; });
   const touched = new Set(), clipped = new Set();
   const clearSheets = () => { touched.forEach(el => { el.style.transform = ''; el.style.willChange = ''; }); clipped.forEach(el => { el.style.clipPath = ''; }); touched.clear(); clipped.clear(); };
   ST.addEventListener('refreshInit', () => { clearSheets(); last = -1; WH = 0; });
@@ -2280,7 +2286,7 @@ function chapters() {
       if (o) tf.set(o, `translate3d(0,${(p * H * 0.42).toFixed(1)}px,0) scale(${(1 - 0.045 * e).toFixed(4)})`);
       if (n && !tf.has(n)) tf.set(n, `translate3d(0,${((1 - e) * H * 0.14).toFixed(1)}px,0)`);
       clips.add(sh.out);
-      act = { y, p, light: sh.light };
+      act = { y, p, light: sh.light, base: sh.base };
       break;
     }
     touched.forEach(el => { if (!tf.has(el)) { el.style.transform = ''; el.style.willChange = ''; touched.delete(el); } });
@@ -2288,14 +2294,20 @@ function chapters() {
     clipped.forEach(el => { if (!clips.has(el)) { el.style.clipPath = ''; clipped.delete(el); } });
     clips.forEach(el => { if (!clipped.has(el)) { el.style.clipPath = 'inset(-200vh 0 0 0)'; clipped.add(el); } });
     if (act) {
-      const { y, p, light } = act;
-      if (dim.style.visibility !== 'visible') { dim.style.visibility = band.style.visibility = edge.style.visibility = 'visible'; }
+      const { y, p, light, base } = act;
+      if (dim.style.visibility !== 'visible') { dim.style.visibility = band.style.visibility = edge.style.visibility = cnL.style.visibility = cnR.style.visibility = 'visible'; }
+      // the fillets carry the covered page's colour, dimmed exactly as the dim layer dims it; the curve eases flat as the page arrives
+      const dk = 1 - (light ? 0.13 : 0.55) * p, cs = `rgb(${base.map(v => Math.round(v * dk)).join(',')})`;
+      if (cs !== lastC) { cnL.style.setProperty('--c', cs); cnR.style.setProperty('--c', cs); lastC = cs; }
+      const ck = (1 - smooth(0.8, 0.99, p)).toFixed(3);
+      cnL.style.transform = `translate3d(0,${y.toFixed(1)}px,0) scale(${ck})`;
+      cnR.style.transform = `translate3d(${(cW - R0).toFixed(1)}px,${y.toFixed(1)}px,0) scale(${ck})`;
       if (tone !== light) { tone = light; dim.classList.toggle('is-l', light); band.classList.toggle('is-l', light); }
       dim.style.transform = `translate3d(0,${(y - WH).toFixed(1)}px,0)`; dim.style.opacity = (p * (light ? 0.13 : 0.55)).toFixed(3);
       band.style.transform = `translate3d(0,${(y - bandH).toFixed(1)}px,0)`; band.style.opacity = ((light ? 0.12 : 0.4) * smooth(0, 0.06, p)).toFixed(3);
       edge.style.transform = `translate3d(0,${y.toFixed(1)}px,0) scaleX(${smooth(0.01, 0.4, p).toFixed(4)})`;
       edge.style.opacity = ((1 - smooth(0.72, 0.97, p)) * 0.75).toFixed(3);
-    } else if (dim.style.visibility !== 'hidden') { dim.style.visibility = band.style.visibility = edge.style.visibility = 'hidden'; }
+    } else if (dim.style.visibility !== 'hidden') { dim.style.visibility = band.style.visibility = edge.style.visibility = cnL.style.visibility = cnR.style.visibility = 'hidden'; }
   };
   requestAnimationFrame(tick);
   addEventListener('resize', () => { last = -1; WH = 0; });
