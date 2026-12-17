@@ -27,3 +27,8 @@
 .film__note{font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:#9a9a9a}
 @media (max-width:719px){.film__note,.film__time{display:none}.film__bar{gap:8px}.film__btn span{display:none}}
 .film__top{gap:18px}.film__top .film__k{flex:1}.film__go{text-decoration:none}.film__go[hidden]{display:none}
+/* the aperture glimpse */
+.film-glimpse{position:fixed;z-index:120;width:150px;height:130px;margin-left:-75px;transform:translateY(-100%) scale(.2);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#000 center/cover no-repeat;clip-path:polygon(50% 0,100% 100%,0 100%);transition:transform .55s cubic-bezier(.2,.75,.15,1),opacity .3s}
+.film-glimpse.is-below{transform:scale(.2);transform-origin:50% 0}
+.film-glimpse.is-on{opacity:1;transform:translateY(-100%) scale(1)}
+.film-glimpse.is-below.is-on{transform:scale(1)}

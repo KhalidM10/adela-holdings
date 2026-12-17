@@ -4,6 +4,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MEDIA, STATUS } from './media-manifest.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const M = '../assets/media';
@@ -58,7 +59,7 @@ const FIELDS = [
     subject: 'Supply quote request', cta: 'Request a quote',
     hero: 'agr-rows', inf: 'agr-maize', infWords: 'In the ground before the rains.', infCap: 'From the field to the store',
     macro: { img: 'maize', origin: '50% 46%', q: 'A seed order is a season that has to pay.', small: 'agr-field' },
-    shut: [['rows', 'Rows set for the season'], ['agr-field', 'Planting to harvest'], ['maize', 'Bulk produce']],
+    shut: [['maize', 'In the hand'], ['agr-rows', 'Rows set for the season'], ['agr-maize', 'Bulk produce']],
     intro: 'Orders planned around the seasons.'
   },
   {
@@ -79,8 +80,8 @@ const FIELDS = [
     faq: ['Do you take on work outside Nairobi?', 'Our head office is in Nairobi. Tell us where your site is and we will confirm how we would staff and supply it before you commit to anything.'],
     subject: 'Engineering project', cta: 'Discuss a project',
     hero: 'eng-frame', inf: 'eng-beam', infWords: 'Measured twice.', infCap: 'Steel, set to the line',
-    macro: { img: 'panels', origin: '40% 40%', q: 'A generator order is usually a building that cannot lose power.', small: 'eng-hall' },
-    shut: [['colonnade', 'Structure first'], ['crane', 'On site, to programme'], ['eng-hall', 'Handed over working']],
+    macro: { img: 'eng-hall', origin: '50% 50%', q: 'A generator order is usually a building that cannot lose power.', small: 'eng-beam' },
+    shut: [['colonnade', 'Structure first'], ['eng-frame', 'On site, to programme'], ['crane', 'Handed over working']],
     intro: 'Works carried out on site, to programme and budget.'
   },
   {
@@ -107,7 +108,7 @@ const FIELDS = [
   }
 ];
 
-const VIDEOS = new Set(['inv-elevation', 'inv-boardroom', 'inv-city', 'agr-rows', 'agr-maize', 'agr-field', 'eng-frame', 'eng-beam', 'eng-hall', 'it-corridor', 'it-cables', 'it-racks']);
+const VIDEOS = new Set(Object.values(MEDIA).filter(m => m.type === 'video').map(m => m.id));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ICON = '<svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg>';
 const btn = (href, label, attrs = '') => `<a class="btn" href="${href}"${attrs}><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>${esc(label)}</span><span class="btn__icon" aria-hidden="true">${ICON}</span></a>`;
@@ -121,24 +122,7 @@ function media(name, alt, { cls = 'm', eager = false } = {}) {
 }
 const still = name => VIDEOS.has(name) ? `${M}/v/${name}.webp` : `${M}/i/${name}-1600.webp`;
 
-const ALT = {
-  'inv-elevation': 'A camera rising along the glass and concrete face of an office tower',
-  'inv-boardroom': 'Two people in an office above the city, one reading a printed plan',
-  'inv-city': 'Nairobi at dusk, seen from above',
-  'agr-rows': 'Curved crop rows across hillside farmland, from the air',
-  'agr-maize': 'Maize grain poured into an open hand',
-  'agr-field': 'Farmland in rows, seen from a low aerial pass',
-  'eng-frame': 'Workers inspecting a steel-framed building under construction',
-  'eng-beam': 'A crane lifting a structural steel beam into place',
-  'eng-hall': 'A steel-framed hall on a construction site',
-  'it-corridor': 'A corridor between racks of servers',
-  'it-cables': 'Network cables and a technician at a laptop beside server racks',
-  'it-racks': 'Server racks with network cabling',
-  towers: 'Glass office towers among trees', corridor: 'A server room corridor', crane: 'A building frame with a tower crane',
-  boardroom: 'Three people in a meeting room', rows: 'Aerial view of crop rows and a red earth road', tower: 'A glass tower seen from below',
-  maize: 'Hands holding maize over a field', plans: 'A hand resting on building plans on a desk', colonnade: 'A row of steel columns in perspective',
-  technician: 'A technician working at a laptop in a server room', panels: 'An engineer in a hard hat at electrical panels'
-};
+const ALT = Object.fromEntries(Object.values(MEDIA).map(m => [m.id, m.alt]));
 
 function nav(f) {
   return `<a class="skip" href="#main">Skip to content</a>
@@ -146,7 +130,7 @@ function nav(f) {
 <header class="nav" id="nav">
   <a class="brand" href="../" aria-label="Adela Holdings Limited, home"><i class="lgm brand__mark" aria-hidden="true"></i><i class="lgw brand__word" aria-hidden="true"></i></a>
   <div class="nav__right">
-    <a class="nav__crumb" href="../#businesses"><i aria-hidden="true"></i><span>${f ? `${f.n} · ${esc(f.name)}` : 'Capabilities'}</span></a>
+    <a class="nav__crumb" href="../#businesses"><i aria-hidden="true"></i><span>${f && f.key ? `${f.n} · ${esc(f.name)}` : f === 'ap' ? 'The Anatomy of Progress' : 'Capabilities'}</span></a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
   </div>
 </header>
@@ -159,8 +143,9 @@ function nav(f) {
     </div>
     <nav class="menu__nav" aria-label="Main">
       <a href="../" style="--i:0"><span>Home</span></a>
-${FIELDS.map((g, i) => `      <a href="../${g.slug}/" style="--i:${i + 1}"${f && g.key === f.key ? ' aria-current="page"' : ''}><span>${esc(g.name)}</span></a>`).join('\n')}
-      <a href="../capabilities/" style="--i:5"${f ? '' : ' aria-current="page"'}><span>Capabilities</span></a>
+${FIELDS.map((g, i) => `      <a href="../${g.slug}/" style="--i:${i + 1}"${f && f.key && g.key === f.key ? ' aria-current="page"' : ''}><span>${esc(g.name)}</span></a>`).join('\n')}
+      <a href="../capabilities/" style="--i:5"${f === 'cap' ? ' aria-current="page"' : ''}><span>Capabilities</span></a>
+      <a href="../anatomy-of-progress/" style="--i:6"${f === 'ap' ? ' aria-current="page"' : ''}><span>The Anatomy of Progress</span></a>
     </nav>
     <div class="menu__foot">
       <div><button class="film-open" type="button" data-film><i aria-hidden="true"></i>Watch the film</button></div>
@@ -175,7 +160,7 @@ function foot() {
   <div class="wrap">
     <div class="foot__top">
       <a class="foot__mark" href="../" aria-label="Adela Holdings Limited, home"><img src="../assets/logo-word.webp" alt="" width="810" height="180" loading="lazy"></a>
-      <nav class="foot__links" aria-label="Footer">${FIELDS.map(g => `<a href="../${g.slug}/">${esc(g.name)}</a>`).join('')}<a href="../capabilities/">Capabilities</a><a href="../#contact">Contact</a></nav>
+      <nav class="foot__links" aria-label="Footer">${FIELDS.map(g => `<a href="../${g.slug}/">${esc(g.name)}</a>`).join('')}<a href="../capabilities/">Capabilities</a><a href="../anatomy-of-progress/">The Anatomy of Progress</a><a href="../#contact">Contact</a></nav>
     </div>
     <div class="foot__row">
       <p>© <span data-year>2026</span> Adela Holdings Limited</p>
@@ -206,7 +191,7 @@ function head({ title, desc, path, image }) {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <link rel="stylesheet" href="../assets/adela-pages.css">
 <link rel="stylesheet" href="../assets/adela-film.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-motion');</script>`;
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))document.documentElement.classList.add('no-motion');</script>`;
 }
 
 const scripts = (extra = '') => `<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
@@ -214,6 +199,141 @@ const scripts = (extra = '') => `<script src="https://cdn.jsdelivr.net/npm/gsap@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 <script type="module" src="../assets/adela-pages.js"></script>
 <script type="module" src="../assets/adela-film.js"></script>${extra}`;
+
+const imgTag = (name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) => VIDEOS.has(name)
+  ? `<img${cls ? ` class="${cls}"` : ''} src="${M}/v/${name}.webp" alt="${esc(alt)}" width="1280" height="720" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+  : `<img${cls ? ` class="${cls}"` : ''} src="${M}/i/${name}-1600.webp" srcset="${M}/i/${name}-800.webp 800w, ${M}/i/${name}-1600.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" width="${MEDIA[name].w}" height="${MEDIA[name].h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+// a film scrubbed by the scroll: its first frame is the still, so nothing flashes when it takes over
+const scrubFilm = (name, cls = 'scrub') => `<div class="${cls}" data-scrub="${M}/v/${name}"><img src="${M}/v/${name}.webp" alt="${esc(ALT[name])}" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>`;
+const bars = (f, extra = '') => `<div class="op__top"><p class="op__k">${f.n} · What we do</p><p class="op__name">${esc(f.name)}</p></div>
+      <h1 class="op__title" id="pg-title"><span class="sr-only">${esc(f.name)}: </span><span><b>${esc(f.title[0])}</b></span><span><b>${esc(f.title[1])}</b></span></h1>
+      <div class="op__low"><p class="op__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">${esc(f.label)}</p></div>${extra}`;
+
+/* ---- openers: each field enters through its own interaction ---- */
+const OPENERS = {
+  // 01 the typographic portal: the field's piece of the A is the doorway
+  inv: f => `<section class="portal" data-portal data-piece="${f.piece}" aria-labelledby="pg-title">
+    <div class="portal__pin">
+      <div class="portal__media">${media(f.hero, ALT[f.hero], { cls: 'm portal__m', eager: true }).replace('class="m portal__m"', 'class="m portal__m" style="position:absolute;inset:0"')}</div>
+      <div class="portal__shade" aria-hidden="true"></div>
+      <svg class="portal__mask" aria-hidden="true"></svg>
+      <div class="portal__top"><p class="portal__k">${f.n} · What we do</p><p class="portal__name">${esc(f.name)}</p></div>
+      <h1 class="portal__title" id="pg-title"><span class="sr-only">${esc(f.name)}: </span><span><b>${esc(f.title[0])}</b></span><span><b>${esc(f.title[1])}</b></span></h1>
+      <div class="portal__low"><p class="portal__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">${esc(f.label)}</p></div>
+    </div>
+  </section>`,
+  // 02 the colour awakening: colour comes up out of the road and runs along the rows
+  agr: f => `<section class="awake op" data-awake aria-labelledby="pg-title">
+    <div class="awake__pin op__pin">
+      <svg class="awake__svg" viewBox="0 0 1600 899" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(ALT.rows)}">
+        <defs>
+          <filter id="aw-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.06" intercept="-0.02"/><feFuncG type="linear" slope="1.06" intercept="-0.02"/><feFuncB type="linear" slope="1.06" intercept="-0.02"/></feComponentTransfer></filter>
+          <mask id="aw-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="899"><rect width="1600" height="899" fill="#000"/><g class="aw-g" fill="none" stroke="#fff" stroke-linecap="round"></g><circle class="aw-spot" cx="1100" cy="236" r="0" fill="#fff"/><rect class="aw-all" width="1600" height="899" fill="#fff" opacity="0"/></mask>
+        </defs>
+        <image href="${M}/i/rows-1600.webp" width="1600" height="899" filter="url(#aw-mono)"/>
+        <image class="aw-col" href="${M}/i/rows-1600.webp" width="1600" height="899" mask="url(#aw-mask)"/>
+      </svg>
+      <div class="awake__shade" aria-hidden="true"></div>
+      ${bars(f, `<p class="awake__meter" aria-hidden="true"><span>Colour</span><i><b></b></i><em data-aw-n>0</em></p>`)}
+    </div>
+  </section>`,
+  // 04 the architectural shutter: the steel columns part to show the site
+  eng: f => `<section class="shut op" data-shut data-mode="columns" data-opener aria-labelledby="pg-title">
+    <div class="shut__pin op__pin">
+${f.shut.map(([m, t], k) => `      <figure class="shut__layer" data-cap="${esc(t)}" style="z-index:${f.shut.length - k}">${media(m, ALT[m], { eager: k === 0 })}</figure>`).join('\n')}
+      <div class="op__veil" aria-hidden="true"></div>
+      ${bars(f)}
+      <div class="shut__hud" aria-hidden="true"><p class="shut__t" data-shut-cap>${esc(f.shut[0][1])}</p><p class="shut__count"><b data-shut-n>1</b><span>/ ${f.shut.length}</span></p></div>
+    </div>
+  </section>`,
+  // 07 the photographic tunnel: into the corridor, through the door, down to the cable
+  it: f => `<section class="tun op" data-tunnel aria-labelledby="pg-title">
+    <div class="tun__pin op__pin">
+      <div class="tun__photo" aria-hidden="true">${[0, 1, 2].map(k => `<div class="tun__l" data-z="${k}">${imgTag('corridor', '', { eager: k === 0 })}</div>`).join('')}</div>
+      ${scrubFilm('tun-corridor', 'scrub tun__film')}
+      <i class="tun__iris" aria-hidden="true"></i>
+      <div class="tun__end">${media('it-cables', ALT['it-cables'])}</div>
+      <p class="sr-only">${esc(ALT.corridor)}. ${esc(ALT['tun-corridor'])}. ${esc(ALT['it-cables'])}.</p>
+      ${bars(f, `<p class="tun__depth" aria-hidden="true"><span>Depth</span><b data-tun-m>0</b></p><p class="tun__line" aria-hidden="true">${esc(f.line)}</p>`)}
+    </div>
+  </section>`
+};
+
+/* ---- 03 the infinite frame (investment) ---- */
+const infSection = f => `<section class="inf" data-inf aria-label="${esc(f.infCap)}">
+    <div class="inf__pin">
+      <div class="inf__copy"><p class="kk">In motion</p><p class="h2">${esc(f.verb)}.</p><p class="lead" style="margin-top:18px">${esc(f.step)}</p></div>
+      <i class="inf__plate" aria-hidden="true"></i>
+      <div class="inf__media">${media(f.inf, ALT[f.inf])}</div>
+      <div class="inf__words" aria-hidden="true"><p>${esc(f.infWords)}</p></div>
+      <p class="inf__cap"><b>${esc(f.infCap)}</b><span>Illustrative film</span></p>
+    </div>
+  </section>`;
+
+/* ---- 06 macro to monumental (agriculture) ---- */
+const journey = f => `<section class="jrny" data-journey aria-labelledby="jr-title">
+    <div class="jrny__pin">
+      <div class="jrny__land">${media('agr-field', ALT['agr-field'])}</div>
+      ${scrubFilm('mac-grain', 'scrub jrny__film')}
+      <ol class="jrny__scale" aria-hidden="true">${['The grain', 'The hand', 'The store', 'The land'].map((t, k) => `<li data-k="${k}"><i></i><span>${t}</span></li>`).join('')}</ol>
+      <div class="jrny__meaning"><p class="kk">From one grain to the land</p><h2 class="h2" id="jr-title">${esc(f.macro.q)}</h2><p class="lead">${esc(f.p)}</p><p class="note">Illustrative film</p></div>
+    </div>
+  </section>`;
+
+/* ---- 10 the perspective fold (engineering) ---- */
+const fold = f => `<section class="fold" data-fold aria-labelledby="fd-title">
+    <div class="fold__pin">
+      <div class="fold__copy"><p class="kk">Behind the structure</p><h2 class="h2" id="fd-title">The frame goes up first. <span class="mute">Then the power and plant inside it.</span></h2><p class="fold__step" data-fold-step>Structure</p></div>
+      <div class="fold__stage">
+        <figure class="fold__back">${imgTag('panels', ALT.panels, { sizes: '80vw' })}<i class="fold__cast" aria-hidden="true"></i></figure>
+        <div class="fold__fixed">${imgTag('colonnade', '', { sizes: '80vw' })}</div>
+        <div class="fold__door"><div class="fold__face">${imgTag('colonnade', ALT.colonnade, { sizes: '80vw' })}</div><i class="fold__shade" aria-hidden="true"></i></div>
+        <i class="fold__hinge" aria-hidden="true"></i>
+      </div>
+      <p class="fold__cap"><b data-fold-cap>Civil and structural</b><span>Illustrative</span></p>
+    </div>
+  </section>`;
+
+/* ---- a quiet composition: the detail, read slowly, nothing moving ---- */
+const quiet = f => `<section class="macro light" data-theme="light" aria-label="Detail">
+    <div class="wrap macro__grid">
+      <figure class="macro__fig" style="--mo:${f.macro.origin}">${media(f.macro.img, ALT[f.macro.img])}</figure>
+      <div class="macro__side">
+        <p class="macro__q">${esc(f.macro.q)}</p>
+        <figure class="macro__small">${media(f.macro.small, ALT[f.macro.small])}</figure>
+      </div>
+    </div>
+  </section>`;
+const plates = f => `<section class="plates" aria-label="Gallery">
+    <div class="wrap">
+      <div class="plates__head"><p class="kk">${f.n} · Gallery</p><p class="note">Illustrative</p></div>
+      <div class="plates__grid">
+${f.shut.map(([m, t], k) => `        <figure class="plate plate--${k}">${media(m, ALT[m])}<figcaption><span>${String(k + 1).padStart(2, '0')}</span>${esc(t)}</figcaption></figure>`).join('\n')}
+      </div>
+    </div>
+  </section>`;
+
+const LAYOUT = {
+  inv: f => [infSection(f), caps(f), quiet(f), plates(f)],
+  agr: f => [caps(f), journey(f), plates(f)],
+  eng: f => [caps(f), fold(f), quiet(f)],
+  it: f => [caps(f), quiet(f)]
+};
+
+function caps(f) {
+  return `<section class="caps light" data-theme="light" aria-labelledby="cp-title">
+    <div class="wrap">
+      <div class="caps__head">
+        <div><p class="kk">Capabilities</p><h2 class="h2" id="cp-title">What we do <span class="mute">in ${esc(f.name.toLowerCase())}.</span></h2></div>
+        <p class="lead">Each field has its own specialists. Clients deal with one group whether they need one field or several.</p>
+      </div>
+      <ol class="caps__list">
+${f.services.map((s, k) => `        <li class="cap"><span class="cap__n">${f.n}.${k + 1}</span><h3 class="cap__t">${esc(s[0])}</h3><p class="cap__d">${esc(s[1])}</p><span class="cap__f">${esc(f.name)}</span></li>`).join('\n')}
+      </ol>
+      <div class="caps__foot"><p><b>Services:</b> ${f.services.map(s => esc(s[0].toLowerCase())).join(', ')}.</p><a class="tlink" href="../capabilities/#${f.slug}" data-roll>See all capabilities</a></div>
+    </div>
+  </section>`;
+}
 
 function page(f, i) {
   const nx = FIELDS[(i + 1) % FIELDS.length];
@@ -226,16 +346,7 @@ function page(f, i) {
 ${nav(f)}
 <main id="main">
 
-  <section class="portal" data-portal data-piece="${f.piece}" aria-labelledby="pg-title">
-    <div class="portal__pin">
-      <div class="portal__media">${media(f.hero, ALT[f.hero], { cls: 'm portal__m', eager: true }).replace('class="m portal__m"', 'class="m portal__m" style="position:absolute;inset:0"')}</div>
-      <div class="portal__shade" aria-hidden="true"></div>
-      <svg class="portal__mask" aria-hidden="true"></svg>
-      <div class="portal__top"><p class="portal__k">${f.n} · What we do</p><p class="portal__name">${esc(f.name)}</p></div>
-      <h1 class="portal__title" id="pg-title"><span class="sr-only">${esc(f.name)}: </span><span><b>${esc(f.title[0])}</b></span><span><b>${esc(f.title[1])}</b></span></h1>
-      <div class="portal__low"><p class="portal__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">${esc(f.label)}</p></div>
-    </div>
-  </section>
+  ${OPENERS[f.key](f)}
 
   <section class="intro" aria-labelledby="in-title">
     <div class="wrap">
@@ -252,46 +363,7 @@ ${nav(f)}
     </div>
   </section>
 
-  <section class="inf" data-inf aria-label="${esc(f.infCap)}">
-    <div class="inf__pin">
-      <div class="inf__copy"><p class="kk">In motion</p><p class="h2">${esc(f.verb)}.</p><p class="lead" style="margin-top:18px">${esc(f.step)}</p></div>
-      <i class="inf__plate" aria-hidden="true"></i>
-      <div class="inf__media">${media(f.inf, ALT[f.inf])}</div>
-      <div class="inf__words" aria-hidden="true"><p>${esc(f.infWords)}</p></div>
-      <p class="inf__cap"><b>${esc(f.infCap)}</b><span>Illustrative film</span></p>
-    </div>
-  </section>
-
-  <section class="caps light" data-theme="light" aria-labelledby="cp-title">
-    <div class="wrap">
-      <div class="caps__head">
-        <div><p class="kk">Capabilities</p><h2 class="h2" id="cp-title">What we do <span class="mute">in ${esc(f.name.toLowerCase())}.</span></h2></div>
-        <p class="lead">Each field has its own specialists. Clients deal with one group whether they need one field or several.</p>
-      </div>
-      <ol class="caps__list">
-${f.services.map((s, k) => `        <li class="cap"><span class="cap__n">${f.n}.${k + 1}</span><h3 class="cap__t">${esc(s[0])}</h3><p class="cap__d">${esc(s[1])}</p><span class="cap__f">${esc(f.name)}</span></li>`).join('\n')}
-      </ol>
-      <div class="caps__foot"><p><b>Services:</b> ${f.services.map(s => esc(s[0].toLowerCase())).join(', ')}.</p><a class="tlink" href="../capabilities/#${f.slug}" data-roll>See all capabilities</a></div>
-    </div>
-  </section>
-
-  <section class="macro light" data-theme="light" aria-label="Detail">
-    <div class="wrap macro__grid">
-      <figure class="macro__fig" data-macro style="--mo:${f.macro.origin}">${media(f.macro.img, ALT[f.macro.img])}</figure>
-      <div class="macro__side">
-        <p class="macro__q">${esc(f.macro.q)}</p>
-        <figure class="macro__small">${media(f.macro.small, ALT[f.macro.small])}</figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="shut" data-shut data-mode="${f.mode}" aria-label="Gallery">
-    <div class="shut__pin">
-${f.shut.map(([m, t], k) => `      <figure class="shut__layer" data-cap="${esc(t)}" style="z-index:${f.mode === 'columns' ? f.shut.length - k : k + 1}">${media(m, ALT[m])}</figure>`).join('\n')}
-      <div class="shut__top" aria-hidden="true"><p class="shut__k">${f.n} · Gallery</p><p class="note">Illustrative</p></div>
-      <div class="shut__hud" aria-hidden="true"><p class="shut__t" data-shut-cap>${esc(f.shut[0][1])}</p><p class="shut__count"><b data-shut-n>1</b><span>/ ${f.shut.length}</span></p></div>
-    </div>
-  </section>
+  ${LAYOUT[f.key](f).join('\n\n  ')}
 
   <section class="who" aria-labelledby="wh-title">
     <div class="wrap who__grid">
@@ -335,47 +407,70 @@ for (const [i, f] of FIELDS.entries()) {
   console.log('wrote', f.slug);
 }
 
-// ---------- the Capabilities archive ----------
+// ---------- the Capabilities archive: a contact sheet, then an exhibition that walks sideways ----------
 const CAP_MEDIA = {
   inv: ['boardroom', 'inv-boardroom', 'plans', 'towers'],
-  agr: ['maize', 'rows', 'agr-field', 'agr-maize'],
-  eng: ['eng-frame', 'panels', 'eng-hall', 'tower'],
-  it: ['technician', 'corridor', 'it-racks', 'it-cables']
+  agr: ['agr-maize', 'rows', 'agr-field', 'maize'],
+  eng: ['eng-frame', 'panels', 'eng-beam', 'crane'],
+  it: ['it-racks', 'corridor', 'technician', 'it-cables']
 };
+// frame proportions on the sheet, in grid columns (of 12) and aspect: an edited sheet, not a uniform grid
+const SHEET = [[5, '4/3'], [3, '3/4'], [4, '1/1'], [7, '16/9'], [5, '4/5'], [4, '3/4'], [4, '4/3'], [4, '1/1'], [6, '16/10'], [6, '4/3'], [3, '4/5'], [5, '16/9'], [4, '1/1'], [4, '4/3'], [4, '3/4'], [4, '16/10']];
 const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function archive() {
   const items = FIELDS.flatMap(f => f.services.map((s, k) => ({ f, k, id: slugify(s[0]), t: s[0], d: s[1], m: CAP_MEDIA[f.key][k] })));
   const filters = [['all', 'All fields', items.length], ...FIELDS.map(f => [f.slug, f.name, f.services.length])];
+  const conveyor = FIELDS.map(f => {
+    const [a, b, c, d] = CAP_MEDIA[f.key];
+    const film = [a, b, c, d].find(m => VIDEOS.has(m)), photo = [a, b, c, d].find(m => !VIDEOS.has(m));
+    return `<div class="cv-group" data-cv-field="${f.slug}">
+          <p class="cv-num" aria-hidden="true">${f.n}</p>
+          <figure class="cv-item cv-wide" data-cv-film>${media(film, ALT[film])}<figcaption>${esc(f.name)} · Illustrative film</figcaption></figure>
+          <div class="cv-say"><p class="kk">${f.n} · ${esc(f.name)}</p><p class="cv-st">${esc(f.intro)}</p><a class="tlink" href="../${f.slug}/" data-roll>Explore ${esc(f.name.toLowerCase())}</a></div>
+          <figure class="cv-item cv-tall">${imgTag(photo, ALT[photo], { sizes: '30vw' })}<figcaption>${esc(f.label)}</figcaption></figure>
+          <i class="cv-gap" aria-hidden="true"></i>
+        </div>`;
+  }).join('\n        ');
   return `${head({ title: 'Capabilities | Adela Holdings Limited', desc: 'What Adela Holdings Limited does across investment, agricultural supply, engineering contracting and IT consultancy.', path: 'capabilities/', image: '../assets/media/i/towers-1600.webp' })}
 </head>
 <body data-page="archive">
-${nav(null)}
+${nav('cap')}
 <main id="main">
   <section class="arc-head" aria-labelledby="ar-title">
     <div class="wrap">
       <p class="kk">Capabilities in focus</p>
       <h1 class="arc-h" id="ar-title">Sixteen things <span class="mute">we do, in four fields.</span></h1>
       <div class="arc-sub">
-        <p class="lead">Every line here is a service listed by our teams. Choose a field, or open one to see where it fits.</p>
+        <p class="lead">Every frame on this sheet is a service listed by our teams. Point at one to see it in colour; open it to read where it fits.</p>
         <div class="arc-filter" role="group" aria-label="Filter by field">
 ${filters.map(([k, n, c], i) => `          <button type="button" data-filter="${k}" aria-pressed="${i ? 'false' : 'true'}"><span>${esc(n)}</span><em>${c}</em></button>`).join('\n')}
         </div>
       </div>
     </div>
   </section>
-  <section class="arc" aria-label="Capabilities">
+  <section class="arc" aria-label="Contact sheet of capabilities">
     <div class="wrap">
-      <ol class="arc-list">
-${items.map(it => `        <li class="arc-item" id="${it.id}" data-field="${it.f.slug}">
+      <p class="cs-edge" aria-hidden="true"><span>Adela Holdings · Capabilities in focus</span><span>Illustrative frames</span></p>
+      <ol class="arc-list cs">
+${items.map((it, n) => `        <li class="arc-item cs-cell" id="${it.id}" data-field="${it.f.slug}" style="--span:${SHEET[n][0]};--ar:${SHEET[n][1]}"${VIDEOS.has(it.m) ? ` data-preview="${M}/v/${it.m}"` : ''}>
           <a class="arc-link" href="#${it.id}" data-open="${it.id}" data-cursor="Open">
-            <span class="arc-n">${it.f.n}.${it.k + 1}</span>
-            <span class="arc-plate"><img src="${still(it.m)}" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">${esc(it.t)}</span>
-            <span class="arc-f">${esc(it.f.name)}</span>
+            <span class="cs-no" aria-hidden="true">${String(n + 1).padStart(2, '0')}A <i>▸</i> ${it.f.n}.${it.k + 1}</span>
+            <span class="arc-plate">${imgTag(it.m, '', { sizes: '(max-width: 720px) 100vw, 40vw' })}</span>
+            <span class="cs-info"><span class="arc-t">${esc(it.t)}</span><span class="arc-f">${esc(it.f.name)}</span><span class="cs-d">${esc(it.d)}</span></span>
           </a>
           <template><p class="kk">${it.f.n} · ${esc(it.f.name)}</p><h2 class="arc-dt">${esc(it.t)}</h2><p class="arc-dd">${esc(it.d)}</p><p class="arc-ctx">${esc(it.f.p)}</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>${esc(it.f.who)}</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts">${btn(`../${it.f.slug}/`, `Explore ${it.f.name.toLowerCase()}`)}<a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=${encodeURIComponent(it.f.subject + ': ' + it.t)}" data-roll>Ask about this</a></div></template>
         </li>`).join('\n')}
       </ol>
+    </div>
+  </section>
+  <section class="cv" data-conveyor aria-labelledby="cv-title">
+    <div class="cv__pin">
+      <div class="cv__head wrap"><p class="kk">The exhibition</p><h2 class="h2" id="cv-title">Four fields, <span class="mute">one walk through.</span></h2></div>
+      <div class="cv__track">
+        ${conveyor}
+        <div class="cv-end"><p class="cv-st">Capital. Land. Structure. Intelligence.</p><a class="tlink" href="../anatomy-of-progress/" data-roll>Enter The Anatomy of Progress</a></div>
+      </div>
+      <ol class="cv__rail" aria-hidden="true">${FIELDS.map(f => `<li data-cv-to="${f.slug}"><span>${f.n}</span>${esc(f.name)}</li>`).join('')}<li class="cv__bar"><i></i></li></ol>
     </div>
   </section>
   <section class="cases light" data-theme="light" aria-labelledby="cs-title">
@@ -400,5 +495,78 @@ ${scripts('\n<script type="module" src="../assets/adela-archive.js"></script>')}
 mkdirSync(join(ROOT, 'capabilities'), { recursive: true });
 writeFileSync(join(ROOT, 'capabilities', 'index.html'), archive());
 console.log('wrote capabilities');
+
+// ---------- 12 The Anatomy of Progress: one continuous exhibition, joined by the cuts in the footage itself ----------
+const CHAPTERS = [
+  { id: 'capital', n: '01', word: 'Capital', f: FIELDS[0], film: 'inv-elevation', a: 'towers', b: 'tower',
+    cut: { clip: 'mc-capital-land', from: 'Capital', to: 'Land', say: 'A report on the boardroom table becomes the grain it describes.' } },
+  { id: 'land', n: '02', word: 'Land', f: FIELDS[1], film: 'agr-rows', a: 'maize', b: 'rows',
+    cut: { clip: 'mc-land-structure', from: 'Land', to: 'Structure', say: 'Rows seen from the air become the grid of a steel frame.' } },
+  { id: 'structure', n: '03', word: 'Structure', f: FIELDS[2], film: 'eng-beam', a: 'colonnade', b: 'crane',
+    cut: { clip: 'mc-structure-intel', from: 'Structure', to: 'Intelligence', say: 'The dark doorway of a hall on site opens onto a server corridor.' } },
+  { id: 'intelligence', n: '04', word: 'Intelligence', f: FIELDS[3], film: 'it-cables', a: 'technician', b: 'corridor',
+    cut: { clip: 'mc-intel-capital', from: 'Intelligence', to: 'Capital', say: 'The racks give way to an office above the city, and the circle closes.' } }
+];
+function anatomy() {
+  const ch = CHAPTERS.map(c => `
+  <section class="ap-ch" id="${c.id}" data-ap-ch aria-labelledby="${c.id}-t">
+    <div class="ap-stage">${media(c.film, ALT[c.film])}<div class="ap-stage__word" aria-hidden="true"><span>${c.n}</span>${c.word}</div></div>
+    <div class="wrap ap-read">
+      <div class="ap-read__txt"><p class="kk">${c.n} · ${c.word} · ${esc(c.f.name)}</p><h2 class="h2" id="${c.id}-t">${esc(c.f.intro)} <span class="mute">${esc(c.f.line)}</span></h2><p class="lead">${esc(c.f.p)}</p><a class="tlink" href="../${c.f.slug}/" data-roll>Explore ${esc(c.f.name.toLowerCase())}</a></div>
+      <figure class="ap-read__a">${imgTag(c.a, ALT[c.a], { sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
+      <figure class="ap-read__b">${imgTag(c.b, ALT[c.b], { sizes: '(max-width: 900px) 60vw, 25vw' })}</figure>
+    </div>
+  </section>
+  <section class="ap-cut" data-ap-cut aria-label="${esc(c.cut.from)} to ${esc(c.cut.to)}">
+    <div class="ap-cut__pin">
+      ${scrubFilm(c.cut.clip, 'scrub ap-cut__film')}
+      <div class="ap-cut__end" aria-hidden="true"><img src="${M}/v/${c.cut.clip}-end.webp" alt="" loading="lazy" decoding="async"></div>
+      <p class="ap-cut__say">${esc(c.cut.say)}</p>
+      <div class="ap-cut__tl" aria-hidden="true"><span>${esc(c.cut.from)}</span><i><b></b><em></em></i><span>${esc(c.cut.to)}</span></div>
+      <figure class="ap-cut__static"><img src="${M}/v/${c.cut.clip}.webp" alt="" loading="lazy"><img src="${M}/v/${c.cut.clip}-end.webp" alt="" loading="lazy"><figcaption>${esc(c.cut.say)}</figcaption></figure>
+    </div>
+  </section>`).join('\n');
+  return `${head({ title: 'The Anatomy of Progress | Adela Holdings Limited', desc: 'Capital, land, structure and intelligence: the four fields of Adela Holdings Limited, in one continuous film exhibition.', path: 'anatomy-of-progress/', image: '../assets/media/v/mc-land-structure.webp' })}
+</head>
+<body data-page="anatomy">
+${nav('ap')}
+<nav class="ap-rail" aria-label="Chapters"><ol>${[['open', '00', 'Opening'], ...CHAPTERS.map(c => [c.id, c.n, c.word]), ['vision', '05', 'One vision']].map(([id, n, w]) => `<li><a href="#${id}" data-ap-to="${id}"><span>${n}</span><b>${w}</b></a></li>`).join('')}</ol><a class="ap-static" href="?static" data-ap-static>Read without motion</a></nav>
+<main id="main">
+  <section class="ap-open" id="open" data-ap-open aria-labelledby="ap-title">
+    <div class="ap-open__pin">
+      <div class="ap-open__film">${media('inv-city', ALT['inv-city'], { eager: true })}</div>
+      <h1 class="ap-open__h" id="ap-title"><span class="sr-only">The Anatomy of Progress: </span>${['Capital.', 'Land.', 'Structure.', 'Intelligence.'].map((w, k) => `<span class="ap-open__w" data-k="${k}"><b>${w}</b></span>`).join('')}</h1>
+      <p class="ap-open__k"><span>Adela Holdings Limited</span><span>The Anatomy of Progress</span></p>
+      <p class="ap-open__hint" aria-hidden="true"><i></i>Scroll to enter</p>
+    </div>
+  </section>
+${ch}
+  <section class="ap-vision" id="vision" aria-labelledby="vs-title">
+    <div class="ap-vision__film">${media('sky-night', ALT['sky-night'])}</div>
+    <div class="wrap ap-vision__in">
+      <img class="ap-vision__word" src="../assets/logo-word.webp" alt="Adela Holdings Limited" width="810" height="180" loading="lazy">
+      <h2 class="ap-vision__h" id="vs-title">Progress is never built alone.</h2>
+      <p class="ap-vision__four">Capital. Land. Structure. Intelligence.</p>
+      <nav class="ap-vision__nav" aria-label="Continue">${FIELDS.map(f => `<a href="../${f.slug}/"><span>${f.n}</span>${esc(f.name)}</a>`).join('')}<a href="../capabilities/"><span>—</span>Capabilities</a><a href="../"><span>—</span>Homepage</a><button class="film-open" type="button" data-film><i aria-hidden="true"></i>Watch the film</button></nav>
+    </div>
+  </section>
+</main>
+${foot()}
+${scripts('\n<script type="module" src="../assets/adela-anatomy.js"></script>')}
+</body>
+</html>
+`;
+}
+mkdirSync(join(ROOT, 'anatomy-of-progress'), { recursive: true });
+writeFileSync(join(ROOT, 'anatomy-of-progress', 'index.html'), anatomy());
+console.log('wrote anatomy-of-progress');
+
+// ---------- the manifest, for the browser ----------
+writeFileSync(join(ROOT, 'assets', 'media', 'manifest.js'), `// Generated by tools/build-pages.mjs from tools/media-manifest.mjs. Paths are relative to assets/media/.
+// status 'illustrative' = generated imagery. Replace with real project media and mark it 'verified' only when approved.
+export const STATUS = ${JSON.stringify(STATUS)};
+export const MEDIA = ${JSON.stringify(MEDIA, null, 1)};
+`);
+console.log('wrote manifest');
 
 export { FIELDS, SECTORS, nav, foot, head, scripts, media, still, ALT, esc, btn };

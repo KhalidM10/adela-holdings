@@ -26,3 +26,12 @@ The homepage design is unchanged. Additions:
 - `assets/media/`: compressed colour media. `v/` holds trimmed H.264 clips (`-m` versions are 720p for phones) with WebP stills; `i/` holds WebP images at 800 and 1600 px. Video loads only near the screen and plays only while visible.
 
 All imagery and film are illustrative, and the pages say so.
+
+### The Anatomy of Progress
+
+- `anatomy-of-progress/`: one continuous exhibition: Capital, Land, Structure, Intelligence, then "Progress is never built alone". The fields are joined by match cuts already inside the footage, played by the scroll (`media/v/mc-*.mp4`). `?static` gives the same page without pinning or scrubbing (also automatic with reduced motion).
+- Field openers: Investment (typographic portal), Agriculture (colour awakening along the road and rows), Engineering (architectural shutter), IT (photographic tunnel into the corridor film). In the pages: the infinite frame (Investment), macro-to-monumental (Agriculture), the perspective fold on the steel column (Engineering).
+- Capabilities: a contact sheet whose frames come alive (colour plus one preview film), and a media conveyor driven by vertical scroll (stacked on phones and with reduced motion).
+- Film: opens through an A-shaped aperture from the button you press and closes back into it. Pointing at a film button shows a small A glimpse.
+- `tools/media-manifest.mjs`: the single list of media (src, mobile, poster, size, alt, sector, focal point, playback, status). The build writes it to `assets/media/manifest.js`. Every entry is `illustrative`. Genuine project media belongs in `assets/capabilities.js` (`mediaAuthenticity: 'verified'`, `publicationStatus: 'published'`).
+- Scroll-scrubbed clips are encoded with a keyframe every 6 frames. They need a host that answers HTTP range requests (GitHub Pages does). For local preview use a range-capable server, not `python -m http.server`.

@@ -7,7 +7,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const eio = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('no-motion');
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const G = window.gsap, ST = window.ScrollTrigger;
 const live = !reduce && !!(G && ST);
@@ -255,6 +255,11 @@ function shutters(sec) {
       const q = clamp((u - (k - 1)) / 0.82);
       if (mode === 'columns') apply(layers[k - 1], q); else apply(layers[k], q);
     }
+    if (sec.dataset.opener) {
+      opBars(sec, p, 0.02, 0.1);
+      const hud = $('.shut__hud', sec); if (hud) hud.style.opacity = smooth(0.08, 0.14, p).toFixed(3);
+      for (let k = 1; k < layers.length; k++) { const q = clamp((u - (k - 1)) / 0.82); layers[k].style.transform = `scale(${(1.08 - 0.08 * eio(q)).toFixed(4)})`; }
+    }
     seams.forEach((s, i) => { const f = u % 1, a = Math.sin(Math.PI * clamp(f / 0.82)); s.style.opacity = (a * 0.9).toFixed(3); s.style.transform = `scaleY(${a.toFixed(3)})`; });
     const cur = clamp(Math.floor(u + 0.6), 0, layers.length - 1);
     if (cur !== shown) {
@@ -266,6 +271,195 @@ function shutters(sec) {
   draw(0);
   ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
   if (mode !== 'columns') layers.slice(1).forEach(l => apply(l, 0));
+}
+
+/* ---------- a film scrubbed by the scroll ----------
+   Encoded with a keyframe every few frames so seeking is cheap. Its first frame is also the still underneath,
+   so nothing flashes when the film takes over. Loads only when the section is close. */
+export function scrubber(box) {
+  const v = $('video', box), base = box.dataset.scrub;
+  let target = 0, cur = 0, raf = 0, ready = false, asked = false;
+  const load = () => { if (asked || reduce) return; asked = true; v.preload = 'auto'; v.src = base + (small() ? '-m' : '') + '.mp4'; v.load(); };
+  const tick = () => {
+    raf = 0; if (!ready || !v.duration) return;
+    cur += (target - cur) * 0.2; if (Math.abs(target - cur) < 0.0006) cur = target;
+    const t = cur * (v.duration - 0.05);
+    if (!v.seeking && Math.abs(v.currentTime - t) > 0.015) v.currentTime = t;
+    if (cur !== target || v.seeking) raf = requestAnimationFrame(tick);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  v.addEventListener('loadeddata', () => { ready = true; box.classList.add('is-ready'); kick(); });
+  v.addEventListener('seeked', kick);
+  if (!reduce) new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(box);
+  return { set(p) { target = clamp(p); kick(); }, load };
+}
+
+/* the openers of the field pages share their title and bars */
+function opBars(sec, p, a = 0.03, b = 0.14) {
+  const o = (1 - smooth(a, b, p)).toFixed(3);
+  $$('.op__top,.op__title,.op__low', sec).forEach(el => { el.style.opacity = o; });
+}
+
+/* ---------- 02 colour awakening: colour comes up out of the road, then runs along the rows ---------- */
+function awake(sec) {
+  const svg = $('.awake__svg', sec), g = $('.aw-g', svg), spot = $('.aw-spot', svg), all = $('.aw-all', svg), col = $('.aw-col', svg);
+  const meter = $('.awake__meter b', sec), num = $('[data-aw-n]', sec);
+  const NS = 'http://www.w3.org/2000/svg';
+  // the road with the tractor on it, as it runs across this photograph (1600 x 899)
+  const ROAD = 'M-80 676 C 250 560, 640 418, 930 304 S 1420 92, 1700 18';
+  const C = 0.66;                                   // where along the road the tractor sits: colour starts there
+  // the rows lie along the road; each band is the road moved across the slope, nearest first
+  const ks = [0]; for (let k = 1; k <= 11; k++) ks.push(k, -k);
+  const perp = [0.35, 0.94];
+  const bands = ks.map((k, rank) => {
+    const d = k * 64, gg = document.createElementNS(NS, 'g');
+    gg.setAttribute('transform', `translate(${(d * perp[0]).toFixed(1)} ${(d * perp[1]).toFixed(1)})`);
+    // a soft edge without a blur filter: three strokes, the outer ones faint
+    const strokes = [[52, 0.3], [26, 0.6], [0, 1]].map(([extra, op]) => {
+      const pa = document.createElementNS(NS, 'path');
+      pa.setAttribute('d', ROAD); pa.setAttribute('pathLength', '1'); pa.setAttribute('stroke-opacity', op); pa._extra = extra;
+      gg.appendChild(pa); return pa;
+    });
+    g.appendChild(gg);
+    return { rank, strokes, start: k === 0 ? 0.1 : 0.2 + (Math.abs(k) - 1) * 0.034 + (k < 0 ? 0.012 : 0) };
+  });
+  const draw = p => {
+    // stage 2: a first light at the tractor
+    spot.setAttribute('r', (smooth(0.07, 0.2, p) * 120 * (1 - smooth(0.6, 0.7, p))).toFixed(1));
+    bands.forEach(b => {
+      const t = eio(smooth(b.start, b.start + 0.2, p));
+      const w = b.rank === 0 ? 14 + t * 90 : 8 + t * 104;
+      const dash = `0 ${(C * (1 - t)).toFixed(4)} ${t.toFixed(4)} 2`;
+      b.strokes.forEach(s => { s.setAttribute('stroke-width', t > 0 ? (w + s._extra).toFixed(1) : 0); s.setAttribute('stroke-dasharray', dash); });
+    });
+    all.setAttribute('opacity', smooth(0.62, 0.74, p).toFixed(3));
+    // stage 5: leaving, the picture returns to the group's black and white
+    col.style.opacity = (1 - smooth(0.9, 1, p)).toFixed(3);
+    const c = Math.round(100 * smooth(0.08, 0.74, p) * (1 - smooth(0.9, 1, p)));
+    if (meter) meter.style.transform = `scaleX(${(c / 100).toFixed(3)})`;
+    if (num) num.textContent = c;
+    opBars(sec, p, 0.05, 0.16);
+  };
+  if (!live) { draw(0.8); return; }
+  draw(0);
+  ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
+}
+
+/* ---------- 06 macro to monumental: the grain, the hand, the store, then the land ---------- */
+function journey(sec) {
+  const film = $('.jrny__film', sec), land = $('.jrny__land', sec), ticks = $$('.jrny__scale li', sec), mean = $('.jrny__meaning', sec);
+  const lm = $('[data-media]', land);
+  if (!live) return;
+  const S = scrubber(film);
+  if (lm) lm.dataset.hold = '1';
+  let on = false, idx = -1;
+  const draw = p => {
+    S.set(smooth(0.03, 0.6, p));
+    // the camera keeps withdrawing: the film closes to a frame inside the landscape it came from
+    const w = eio(smooth(0.6, 0.84, p));
+    film.style.clipPath = `inset(${(w * 34).toFixed(2)}% ${(w * 37).toFixed(2)}% ${(w * 40).toFixed(2)}% ${(w * 37).toFixed(2)}%)`;
+    film.style.opacity = (1 - smooth(0.84, 0.92, p)).toFixed(3);
+    land.style.opacity = smooth(0.58, 0.68, p).toFixed(3);
+    land.style.transform = `scale(${(1.32 - 0.32 * w).toFixed(4)})`;
+    const want = p > 0.56 && p < 0.999;
+    if (lm && lm._play && want !== on) { on = want; on ? lm._play() : lm._stop(); }
+    const m = smooth(0.86, 0.95, p);
+    mean.style.opacity = m.toFixed(3); mean.style.transform = `translateY(${((1 - m) * 40).toFixed(1)}px)`;
+    const k = p < 0.2 ? 0 : p < 0.38 ? 1 : p < 0.62 ? 2 : 3;
+    if (k !== idx) { idx = k; ticks.forEach((t, i) => t.classList.toggle('is-on', i === k)); }
+  };
+  draw(0);
+  ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
+}
+
+/* ---------- 10 perspective fold: the photograph turns on its own steel column ---------- */
+function fold(sec) {
+  const door = $('.fold__door', sec), shade = $('.fold__shade', sec), hinge = $('.fold__hinge', sec), cast = $('.fold__cast', sec);
+  const fixed = $('.fold__fixed', sec), back = $('.fold__back img', sec), step = $('[data-fold-step]', sec), cap = $('[data-fold-cap]', sec);
+  if (!live) { sec.classList.add('is-open'); return; }
+  let s0 = -1;
+  const draw = p => {
+    const h = eio(smooth(0.06, 0.2, p)), r = eio(smooth(0.2, 0.7, p)), out = eio(smooth(0.7, 0.88, p));
+    hinge.style.transform = `scaleY(${h.toFixed(3)})`; hinge.style.opacity = (1 - out).toFixed(3);
+    door.style.transform = `rotateY(${(-r * 96).toFixed(2)}deg)`;
+    door.style.opacity = (1 - smooth(0.62, 0.72, p)).toFixed(3);
+    shade.style.opacity = (r * 0.75).toFixed(3);
+    cast.style.opacity = (Math.sin(Math.PI * clamp(r * 1.2)) * 0.7).toFixed(3);
+    fixed.style.clipPath = `inset(0 ${(out * 100).toFixed(2)}% 0 0)`;
+    back.style.transform = `scale(${(1.08 - 0.08 * r).toFixed(4)})`;
+    const s = p < 0.2 ? 0 : p < 0.66 ? 1 : 2;
+    if (s !== s0) { s0 = s; step.textContent = ['Structure', 'The frame turns on its column', 'Power and plant'][s]; cap.textContent = s < 2 ? 'Civil and structural' : 'Electrical and mechanical'; }
+  };
+  draw(0);
+  ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
+}
+
+/* ---------- 07 photographic tunnel: three depths of one photograph, then the corridor on film, then the cable ---------- */
+function tunnel(sec) {
+  const layers = $$('.tun__l', sec), film = $('.tun__film', sec), iris = $('.tun__iris', sec), end = $('.tun__end', sec);
+  const em = $('[data-media]', end), depth = $('[data-tun-m]', sec), line = $('.tun__line', sec);
+  if (!live) { sec.classList.add('is-static'); return; }
+  const S = scrubber(film);
+  if (em) em.dataset.hold = '1';
+  const RATE = [1.15, 0.7, 0.38];                    // near racks travel fastest, the far door slowest
+  let on = false;
+  const draw = p => {
+    const a = eio(smooth(0, 0.34, p));
+    layers.forEach((l, k) => { l.style.transform = `scale(${(1 + RATE[k] * a).toFixed(4)})`; });
+    const x = smooth(0.27, 0.36, p);
+    $('.tun__photo', sec).style.opacity = (1 - x).toFixed(3);
+    film.style.opacity = x.toFixed(3);
+    film.style.transform = `scale(${(1.12 - 0.12 * x).toFixed(4)})`;
+    S.set(smooth(0.3, 0.8, p));
+    // the far end of the corridor is dark: the camera goes into it
+    const i = smooth(0.76, 0.87, p);
+    iris.style.transform = `translate(-50%,-50%) scale(${(i * 40).toFixed(3)})`;
+    iris.style.opacity = (i > 0 ? 1 : 0) * (1 - smooth(0.93, 0.99, p));
+    const e = eio(smooth(0.85, 0.98, p));
+    end.style.clipPath = `circle(${(e * 75).toFixed(2)}% at 50% 54%)`;
+    const want = p > 0.82 && p < 0.999;
+    if (em && em._play && want !== on) { on = want; on ? em._play() : em._stop(); }
+    if (depth) depth.textContent = String(Math.round(smooth(0, 0.87, p) * 100)).padStart(3, '0');
+    if (line) line.style.opacity = smooth(0.92, 0.99, p).toFixed(3);
+    opBars(sec, p);
+  };
+  draw(0);
+  ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
+}
+
+/* ---------- 09 media conveyor: vertical scroll walks the exhibition sideways ---------- */
+function conveyor(sec) {
+  const track = $('.cv__track', sec), bar = $('.cv__bar i', sec), rail = $$('[data-cv-to]', sec), groups = $$('.cv-group', sec);
+  const films = $$('[data-cv-film]', sec), nums = $$('.cv-num', sec);
+  const boxes = films.map(f => $('[data-media]', f)).filter(Boolean);
+  const stack = () => !live || innerWidth < 900;
+  if (stack()) { sec.classList.add('cv--stack'); return; }
+  boxes.forEach(b => { b.dataset.hold = '1'; });
+  let dist = 0, playing = null, idx = -1;
+  const size = () => { dist = Math.max(0, track.scrollWidth - innerWidth); sec.style.height = (dist * 0.9 + innerHeight) + 'px'; };
+  size();
+  const draw = p => {
+    track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    const W = innerWidth; let best = null, bd = 1e9;
+    films.forEach((f, k) => {
+      const r = f.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - W / 2) / W;
+      f.style.setProperty('--dom', (1 - smooth(0, 0.42, d)).toFixed(3));
+      if (d < bd) { bd = d; best = k; }
+    });
+    nums.forEach(n => { const r = n.parentElement.getBoundingClientRect(); n.style.transform = `translate3d(${((r.left - W * 0.2) * -0.22).toFixed(1)}px,0,0)`; });
+    const pick = bd < 0.3 ? boxes[best] : null;
+    if (pick !== playing) { if (playing && playing._stop) playing._stop(); playing = pick; if (pick && pick._play) pick._play(); }
+    let g = 0; groups.forEach((gr, k) => { if (gr.getBoundingClientRect().left < W * 0.5) g = k; });
+    if (g !== idx) { idx = g; rail.forEach((r, k) => r.classList.toggle('is-on', k === g)); }
+  };
+  ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress), onRefreshInit: size });
+  rail.forEach((r, k) => r.addEventListener('click', () => {
+    const gr = groups[k], top = sec.getBoundingClientRect().top + scrollY, p = clamp((gr.offsetLeft - innerWidth * 0.1) / dist);
+    const y = top + p * (sec.offsetHeight - innerHeight);
+    lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
+  }));
+  addEventListener('resize', () => { if (stack()) location.reload(); });
 }
 
 /* ---------- 5. shared element: the plate grows into the next page, the next page starts from it ---------- */
@@ -310,7 +504,12 @@ $$('[data-portal]').forEach(portal);
 $$('[data-inf]').forEach(infinite);
 $$('[data-macro]').forEach(macro);
 $$('[data-shut]').forEach(shutters);
+$$('[data-awake]').forEach(awake);
+$$('[data-journey]').forEach(journey);
+$$('[data-fold]').forEach(fold);
+$$('[data-tunnel]').forEach(tunnel);
+$$('[data-conveyor]').forEach(conveyor);
 if (live) {
-  $$('.cap,.who__list li,.fact').forEach(el => G.from(el, { y: 36, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+  $$('.cap,.who__list li,.fact,.plate').forEach(el => G.from(el, { y: 36, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
   addEventListener('load', () => ST.refresh());
 }

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <link rel="stylesheet" href="../assets/adela-pages.css">
 <link rel="stylesheet" href="../assets/adela-film.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-motion');</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))document.documentElement.classList.add('no-motion');</script>
 </head>
 <body data-field="agr">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
       <a href="../engineering-contracting/" style="--i:3"><span>Engineering contracting</span></a>
       <a href="../it-consultancy/" style="--i:4"><span>IT consultancy</span></a>
       <a href="../capabilities/" style="--i:5"><span>Capabilities</span></a>
+      <a href="../anatomy-of-progress/" style="--i:6"><span>The Anatomy of Progress</span></a>
     </nav>
     <div class="menu__foot">
       <div><button class="film-open" type="button" data-film><i aria-hidden="true"></i>Watch the film</button></div>
@@ -52,14 +53,20 @@
 </div>
 <main id="main">
 
-  <section class="portal" data-portal data-piece="TR" aria-labelledby="pg-title">
-    <div class="portal__pin">
-      <div class="portal__media"><div class="m portal__m" style="position:absolute;inset:0" data-media><img src="../assets/media/v/agr-rows.webp" alt="Curved crop rows across hillside farmland, from the air" width="1280" height="720" fetchpriority="high" decoding="async"><video data-v="../assets/media/v/agr-rows" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-      <div class="portal__shade" aria-hidden="true"></div>
-      <svg class="portal__mask" aria-hidden="true"></svg>
-      <div class="portal__top"><p class="portal__k">02 · What we do</p><p class="portal__name">Agricultural supply</p></div>
-      <h1 class="portal__title" id="pg-title"><span class="sr-only">Agricultural supply: </span><span><b>The geometry</b></span><span><b>of growth</b></span></h1>
-      <div class="portal__low"><p class="portal__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">Inputs, equipment and produce</p></div>
+  <section class="awake op" data-awake aria-labelledby="pg-title">
+    <div class="awake__pin op__pin">
+      <svg class="awake__svg" viewBox="0 0 1600 899" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aerial view of crop rows and a red earth road">
+        <defs>
+          <filter id="aw-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.06" intercept="-0.02"/><feFuncG type="linear" slope="1.06" intercept="-0.02"/><feFuncB type="linear" slope="1.06" intercept="-0.02"/></feComponentTransfer></filter>
+          <mask id="aw-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="899"><rect width="1600" height="899" fill="#000"/><g class="aw-g" fill="none" stroke="#fff" stroke-linecap="round"></g><circle class="aw-spot" cx="1100" cy="236" r="0" fill="#fff"/><rect class="aw-all" width="1600" height="899" fill="#fff" opacity="0"/></mask>
+        </defs>
+        <image href="../assets/media/i/rows-1600.webp" width="1600" height="899" filter="url(#aw-mono)"/>
+        <image class="aw-col" href="../assets/media/i/rows-1600.webp" width="1600" height="899" mask="url(#aw-mask)"/>
+      </svg>
+      <div class="awake__shade" aria-hidden="true"></div>
+      <div class="op__top"><p class="op__k">02 · What we do</p><p class="op__name">Agricultural supply</p></div>
+      <h1 class="op__title" id="pg-title"><span class="sr-only">Agricultural supply: </span><span><b>The geometry</b></span><span><b>of growth</b></span></h1>
+      <div class="op__low"><p class="op__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">Inputs, equipment and produce</p></div><p class="awake__meter" aria-hidden="true"><span>Colour</span><i><b></b></i><em data-aw-n>0</em></p>
     </div>
   </section>
 
@@ -75,16 +82,6 @@
         <div class="fact"><dt>Our part in a joint job</dt><dd><b>Supply.</b> We source the inputs, materials and equipment for the project.</dd></div>
         <div class="fact"><dt>Part of the group</dt><dd>Adela Holdings Limited is the parent company. The group provides the capital and oversight behind each field.</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="inf" data-inf aria-label="From the field to the store">
-    <div class="inf__pin">
-      <div class="inf__copy"><p class="kk">In motion</p><p class="h2">Supply.</p><p class="lead" style="margin-top:18px">We source the inputs, materials and equipment for the project.</p></div>
-      <i class="inf__plate" aria-hidden="true"></i>
-      <div class="inf__media"><div class="m" data-media><img src="../assets/media/v/agr-maize.webp" alt="Maize grain poured into an open hand" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-maize" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-      <div class="inf__words" aria-hidden="true"><p>In the ground before the rains.</p></div>
-      <p class="inf__cap"><b>From the field to the store</b><span>Illustrative film</span></p>
     </div>
   </section>
 
@@ -104,23 +101,23 @@
     </div>
   </section>
 
-  <section class="macro light" data-theme="light" aria-label="Detail">
-    <div class="wrap macro__grid">
-      <figure class="macro__fig" data-macro style="--mo:50% 46%"><div class="m"><img src="../assets/media/i/maize-1600.webp" srcset="../assets/media/i/maize-800.webp 800w, ../assets/media/i/maize-1600.webp 1600w" sizes="100vw" alt="Hands holding maize over a field" loading="lazy" decoding="async"></div></figure>
-      <div class="macro__side">
-        <p class="macro__q">A seed order is a season that has to pay.</p>
-        <figure class="macro__small"><div class="m" data-media><img src="../assets/media/v/agr-field.webp" alt="Farmland in rows, seen from a low aerial pass" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-field" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
-      </div>
+  <section class="jrny" data-journey aria-labelledby="jr-title">
+    <div class="jrny__pin">
+      <div class="jrny__land"><div class="m" data-media><img src="../assets/media/v/agr-field.webp" alt="Farmland in rows, seen from a low aerial pass" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-field" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+      <div class="scrub jrny__film" data-scrub="../assets/media/v/mac-grain"><img src="../assets/media/v/mac-grain.webp" alt="Maize grain pouring from a scoop, held in a hand, then a processing hall" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <ol class="jrny__scale" aria-hidden="true"><li data-k="0"><i></i><span>The grain</span></li><li data-k="1"><i></i><span>The hand</span></li><li data-k="2"><i></i><span>The store</span></li><li data-k="3"><i></i><span>The land</span></li></ol>
+      <div class="jrny__meaning"><p class="kk">From one grain to the land</p><h2 class="h2" id="jr-title">A seed order is a season that has to pay.</h2><p class="lead">We supply seed, fertiliser, crop protection products and farm equipment, and buy and sell bulk produce, planning orders around the planting and harvest seasons.</p><p class="note">Illustrative film</p></div>
     </div>
   </section>
 
-  <section class="shut" data-shut data-mode="rows" aria-label="Gallery">
-    <div class="shut__pin">
-      <figure class="shut__layer" data-cap="Rows set for the season" style="z-index:1"><div class="m"><img src="../assets/media/i/rows-1600.webp" srcset="../assets/media/i/rows-800.webp 800w, ../assets/media/i/rows-1600.webp 1600w" sizes="100vw" alt="Aerial view of crop rows and a red earth road" loading="lazy" decoding="async"></div></figure>
-      <figure class="shut__layer" data-cap="Planting to harvest" style="z-index:2"><div class="m" data-media><img src="../assets/media/v/agr-field.webp" alt="Farmland in rows, seen from a low aerial pass" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-field" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
-      <figure class="shut__layer" data-cap="Bulk produce" style="z-index:3"><div class="m"><img src="../assets/media/i/maize-1600.webp" srcset="../assets/media/i/maize-800.webp 800w, ../assets/media/i/maize-1600.webp 1600w" sizes="100vw" alt="Hands holding maize over a field" loading="lazy" decoding="async"></div></figure>
-      <div class="shut__top" aria-hidden="true"><p class="shut__k">02 · Gallery</p><p class="note">Illustrative</p></div>
-      <div class="shut__hud" aria-hidden="true"><p class="shut__t" data-shut-cap>Rows set for the season</p><p class="shut__count"><b data-shut-n>1</b><span>/ 3</span></p></div>
+  <section class="plates" aria-label="Gallery">
+    <div class="wrap">
+      <div class="plates__head"><p class="kk">02 · Gallery</p><p class="note">Illustrative</p></div>
+      <div class="plates__grid">
+        <figure class="plate plate--0"><div class="m"><img src="../assets/media/i/maize-1600.webp" srcset="../assets/media/i/maize-800.webp 800w, ../assets/media/i/maize-1600.webp 1600w" sizes="100vw" alt="Hands holding maize over a field" loading="lazy" decoding="async"></div><figcaption><span>01</span>In the hand</figcaption></figure>
+        <figure class="plate plate--1"><div class="m" data-media><img src="../assets/media/v/agr-rows.webp" alt="Curved crop rows across hillside farmland, from the air" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-rows" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption><span>02</span>Rows set for the season</figcaption></figure>
+        <figure class="plate plate--2"><div class="m" data-media><img src="../assets/media/v/agr-maize.webp" alt="Maize grain poured into an open hand" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-maize" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption><span>03</span>Bulk produce</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -158,7 +155,7 @@
   <div class="wrap">
     <div class="foot__top">
       <a class="foot__mark" href="../" aria-label="Adela Holdings Limited, home"><img src="../assets/logo-word.webp" alt="" width="810" height="180" loading="lazy"></a>
-      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../#contact">Contact</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../anatomy-of-progress/">The Anatomy of Progress</a><a href="../#contact">Contact</a></nav>
     </div>
     <div class="foot__row">
       <p>© <span data-year>2026</span> Adela Holdings Limited</p>

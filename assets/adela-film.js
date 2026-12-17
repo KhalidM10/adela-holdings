@@ -14,6 +14,10 @@ const ICON = {
   close: '<svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.8"/></svg>'
 };
 
+/* the aperture is the A of the mark: a triangle that opens out of the button you pressed and closes back into it */
+const aOf = (cx, cy, s) => `polygon(${cx}px ${cy - s}px, ${cx + s * 0.92}px ${cy + s * 0.62}px, ${cx - s * 0.92}px ${cy + s * 0.62}px)`;
+const centre = b => { const r = b && b.getBoundingClientRect && b.getBoundingClientRect(); return r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, innerHeight / 2]; };
+const cover = (cx, cy) => aOf(cx, cy, Math.hypot(innerWidth, innerHeight) * 2.4);
 let el = null, v = null, opener = null, scrollY0 = 0, idleT = 0, busy = false;
 
 function build() {
@@ -75,7 +79,9 @@ function open(from) {
   if (busy || (el && el.classList.contains('is-on'))) return;
   if (!el) build();
   busy = true; opener = from || document.activeElement; scrollY0 = window.scrollY;
+  const sbw = innerWidth - document.documentElement.clientWidth;   // measured before anything hides the scrollbar: keep the page's width, so nothing reflows underneath
   const lenis = window.__adelaLenis; if (lenis) lenis.stop();
+  if (sbw > 0) document.documentElement.style.paddingRight = sbw + 'px';
   document.documentElement.style.overflow = 'hidden';
   const small = innerWidth < 720 || (navigator.connection && navigator.connection.saveData);
   // [data-film] alone is the brand film; [data-film="investment"] etc. is that field's short film
@@ -93,12 +99,14 @@ function open(from) {
   const stage = el.querySelector('.film__stage'), line = el.querySelector('.film__line');
   const start = () => { v.play().catch(() => {}); el.classList.add('is-ready'); busy = false; el.querySelector('[data-play]').focus({ preventScroll: true }); };
   if (!G || reduce) { stage.style.clipPath = 'inset(0)'; start(); return; }
+  const [cx, cy] = centre(opener); glimpseOff();
   G.timeline()
-    .set(stage, { clipPath: 'inset(50% 0% 50% 0%)' })
-    .fromTo(line, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.7, ease: 'expo.inOut' })
+    .set(line, { opacity: 0 })
+    .set(stage, { clipPath: aOf(cx, cy, 2) })
+    .to(stage, { clipPath: aOf(cx, cy, 70), duration: 0.45, ease: 'power3.out' })
     .call(() => { v.play().catch(() => {}); })
-    .to(stage, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' }, '-=.05')
-    .to(line, { opacity: 0, duration: 0.3 }, '<.2')
+    .to(stage, { clipPath: cover(cx, cy), duration: 1.15, ease: 'expo.inOut' }, '+=.08')
+    .set(stage, { clipPath: 'none' })
     .call(start);
 }
 
@@ -109,17 +117,20 @@ function close() {
   const stage = el.querySelector('.film__stage'), line = el.querySelector('.film__line');
   const done = () => {
     v.pause(); el.classList.remove('is-on', 'is-ready', 'is-idle');
-    document.documentElement.style.overflow = '';
-    if (Math.abs(window.scrollY - scrollY0) > 2) window.scrollTo(0, scrollY0);
-    const lenis = window.__adelaLenis; if (lenis) { lenis.scrollTo(scrollY0, { immediate: true, force: true }); lenis.start(); }
+    const lenis = window.__adelaLenis; if (lenis) lenis.start();          // the scrollbar comes back in the same frame as the padding goes
+    document.documentElement.style.overflow = ''; document.documentElement.style.paddingRight = '';
+    window.scrollTo(0, scrollY0);
+    if (lenis) lenis.scrollTo(scrollY0, { immediate: true, force: true });
     if (opener && opener.focus) opener.focus({ preventScroll: true });
     busy = false;
   };
   if (!G || reduce) { done(); return; }
   el.classList.remove('is-ready');
-  G.timeline({ onComplete: done })
-    .to(stage, { clipPath: 'inset(50% 0% 50% 0%)', duration: 0.8, ease: 'expo.inOut' })
-    .fromTo(line, { opacity: 1, scaleX: 1 }, { scaleX: 0, duration: 0.5, ease: 'expo.in' }, '-=.15');
+  const [cx, cy] = centre(opener);
+  G.timeline({ onComplete: () => { stage.style.clipPath = ''; done(); } })
+    .set(stage, { clipPath: cover(cx, cy) })
+    .to(stage, { clipPath: aOf(cx, cy, 70), duration: 0.95, ease: 'expo.inOut' })
+    .to(stage, { clipPath: aOf(cx, cy, 0), duration: 0.3, ease: 'power3.in' });
 }
 
 /* Esc closes from anywhere while the film is open, before the page's own Esc handlers see it */
@@ -136,3 +147,20 @@ document.addEventListener('click', e => {
 /* deep link: #film opens it, but only when someone asked for it by URL */
 if (location.hash === '#film') addEventListener('load', () => setTimeout(() => open(null), 600));
 export { open as openFilm, close as closeFilm };
+
+/* a glimpse: pointing at a film button shows a small A of its picture, so you know what will open */
+let gl = null;
+function glimpseOff() { if (gl) gl.classList.remove('is-on'); }
+if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const POSTER = { investment: 'inv-elevation', 'agricultural-supply': 'agr-rows', 'engineering-contracting': 'eng-frame', 'it-consultancy': 'it-corridor' };
+  document.addEventListener('pointerover', e => {
+    const b = e.target.closest && e.target.closest('[data-film]'); if (!b || b.closest('.film')) return;
+    if (!gl) { gl = document.createElement('i'); gl.className = 'film-glimpse'; gl.setAttribute('aria-hidden', 'true'); document.body.appendChild(gl); }
+    const r = b.getBoundingClientRect(), up = r.top > 200;
+    gl.style.backgroundImage = `url(${BASE}${POSTER[b.dataset.film] || 'film'}.webp)`;
+    gl.style.left = (r.left + r.width / 2) + 'px'; gl.style.top = (up ? r.top - 14 : r.bottom + 14) + 'px';
+    gl.classList.toggle('is-below', !up);
+    gl.classList.add('is-on');
+    b.addEventListener('pointerleave', glimpseOff, { once: true });
+  });
+}

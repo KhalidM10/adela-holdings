@@ -109,3 +109,6 @@
 .reach__acts svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4}
 .reach__acts a:focus-visible,.reach__v:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .reach .kk{font-size:.75rem}
+/* menu: the two further destinations sit as a quieter second row, so the original seven keep their scale */
+.menu__more{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.menu__nav .menu__more a{font-size:clamp(1.25rem,2.2vw,2rem);font-weight:400;letter-spacing:-.02em}

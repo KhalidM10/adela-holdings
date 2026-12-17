@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <link rel="stylesheet" href="../assets/adela-pages.css">
 <link rel="stylesheet" href="../assets/adela-film.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-motion');</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))document.documentElement.classList.add('no-motion');</script>
 </head>
 <body data-field="eng">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
       <a href="../engineering-contracting/" style="--i:3" aria-current="page"><span>Engineering contracting</span></a>
       <a href="../it-consultancy/" style="--i:4"><span>IT consultancy</span></a>
       <a href="../capabilities/" style="--i:5"><span>Capabilities</span></a>
+      <a href="../anatomy-of-progress/" style="--i:6"><span>The Anatomy of Progress</span></a>
     </nav>
     <div class="menu__foot">
       <div><button class="film-open" type="button" data-film><i aria-hidden="true"></i>Watch the film</button></div>
@@ -52,14 +53,16 @@
 </div>
 <main id="main">
 
-  <section class="portal" data-portal data-piece="BL" aria-labelledby="pg-title">
-    <div class="portal__pin">
-      <div class="portal__media"><div class="m portal__m" style="position:absolute;inset:0" data-media><img src="../assets/media/v/eng-frame.webp" alt="Workers inspecting a steel-framed building under construction" width="1280" height="720" fetchpriority="high" decoding="async"><video data-v="../assets/media/v/eng-frame" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-      <div class="portal__shade" aria-hidden="true"></div>
-      <svg class="portal__mask" aria-hidden="true"></svg>
-      <div class="portal__top"><p class="portal__k">03 · What we do</p><p class="portal__name">Engineering contracting</p></div>
-      <h1 class="portal__title" id="pg-title"><span class="sr-only">Engineering contracting: </span><span><b>The weight</b></span><span><b>of precision</b></span></h1>
-      <div class="portal__low"><p class="portal__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">Building, power and lifts</p></div>
+  <section class="shut op" data-shut data-mode="columns" data-opener aria-labelledby="pg-title">
+    <div class="shut__pin op__pin">
+      <figure class="shut__layer" data-cap="Structure first" style="z-index:3"><div class="m"><img src="../assets/media/i/colonnade-1600.webp" srcset="../assets/media/i/colonnade-800.webp 800w, ../assets/media/i/colonnade-1600.webp 1600w" sizes="100vw" alt="A row of steel columns in perspective" fetchpriority="high" decoding="async"></div></figure>
+      <figure class="shut__layer" data-cap="On site, to programme" style="z-index:2"><div class="m" data-media><img src="../assets/media/v/eng-frame.webp" alt="Workers inspecting a steel-framed building under construction" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-frame" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
+      <figure class="shut__layer" data-cap="Handed over working" style="z-index:1"><div class="m"><img src="../assets/media/i/crane-1600.webp" srcset="../assets/media/i/crane-800.webp 800w, ../assets/media/i/crane-1600.webp 1600w" sizes="100vw" alt="A building frame with a tower crane" loading="lazy" decoding="async"></div></figure>
+      <div class="op__veil" aria-hidden="true"></div>
+      <div class="op__top"><p class="op__k">03 · What we do</p><p class="op__name">Engineering contracting</p></div>
+      <h1 class="op__title" id="pg-title"><span class="sr-only">Engineering contracting: </span><span><b>The weight</b></span><span><b>of precision</b></span></h1>
+      <div class="op__low"><p class="op__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">Building, power and lifts</p></div>
+      <div class="shut__hud" aria-hidden="true"><p class="shut__t" data-shut-cap>Structure first</p><p class="shut__count"><b data-shut-n>1</b><span>/ 3</span></p></div>
     </div>
   </section>
 
@@ -75,16 +78,6 @@
         <div class="fact"><dt>Our part in a joint job</dt><dd><b>Build.</b> We carry out the works on site, to programme and budget.</dd></div>
         <div class="fact"><dt>Part of the group</dt><dd>Adela Holdings Limited is the parent company. The group provides the capital and oversight behind each field.</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="inf" data-inf aria-label="Steel, set to the line">
-    <div class="inf__pin">
-      <div class="inf__copy"><p class="kk">In motion</p><p class="h2">Build.</p><p class="lead" style="margin-top:18px">We carry out the works on site, to programme and budget.</p></div>
-      <i class="inf__plate" aria-hidden="true"></i>
-      <div class="inf__media"><div class="m" data-media><img src="../assets/media/v/eng-beam.webp" alt="A crane lifting a structural steel beam into place" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-beam" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-      <div class="inf__words" aria-hidden="true"><p>Measured twice.</p></div>
-      <p class="inf__cap"><b>Steel, set to the line</b><span>Illustrative film</span></p>
     </div>
   </section>
 
@@ -104,23 +97,26 @@
     </div>
   </section>
 
-  <section class="macro light" data-theme="light" aria-label="Detail">
-    <div class="wrap macro__grid">
-      <figure class="macro__fig" data-macro style="--mo:40% 40%"><div class="m"><img src="../assets/media/i/panels-1600.webp" srcset="../assets/media/i/panels-800.webp 800w, ../assets/media/i/panels-1600.webp 1600w" sizes="100vw" alt="An engineer in a hard hat at electrical panels" loading="lazy" decoding="async"></div></figure>
-      <div class="macro__side">
-        <p class="macro__q">A generator order is usually a building that cannot lose power.</p>
-        <figure class="macro__small"><div class="m" data-media><img src="../assets/media/v/eng-hall.webp" alt="A steel-framed hall on a construction site" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-hall" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
+  <section class="fold" data-fold aria-labelledby="fd-title">
+    <div class="fold__pin">
+      <div class="fold__copy"><p class="kk">Behind the structure</p><h2 class="h2" id="fd-title">The frame goes up first. <span class="mute">Then the power and plant inside it.</span></h2><p class="fold__step" data-fold-step>Structure</p></div>
+      <div class="fold__stage">
+        <figure class="fold__back"><img src="../assets/media/i/panels-1600.webp" srcset="../assets/media/i/panels-800.webp 800w, ../assets/media/i/panels-1600.webp 1600w" sizes="80vw" alt="An engineer in a hard hat at electrical panels" width="1600" height="1196" loading="lazy" decoding="async"><i class="fold__cast" aria-hidden="true"></i></figure>
+        <div class="fold__fixed"><img src="../assets/media/i/colonnade-1600.webp" srcset="../assets/media/i/colonnade-800.webp 800w, ../assets/media/i/colonnade-1600.webp 1600w" sizes="80vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+        <div class="fold__door"><div class="fold__face"><img src="../assets/media/i/colonnade-1600.webp" srcset="../assets/media/i/colonnade-800.webp 800w, ../assets/media/i/colonnade-1600.webp 1600w" sizes="80vw" alt="A row of steel columns in perspective" width="1600" height="900" loading="lazy" decoding="async"></div><i class="fold__shade" aria-hidden="true"></i></div>
+        <i class="fold__hinge" aria-hidden="true"></i>
       </div>
+      <p class="fold__cap"><b data-fold-cap>Civil and structural</b><span>Illustrative</span></p>
     </div>
   </section>
 
-  <section class="shut" data-shut data-mode="columns" aria-label="Gallery">
-    <div class="shut__pin">
-      <figure class="shut__layer" data-cap="Structure first" style="z-index:3"><div class="m"><img src="../assets/media/i/colonnade-1600.webp" srcset="../assets/media/i/colonnade-800.webp 800w, ../assets/media/i/colonnade-1600.webp 1600w" sizes="100vw" alt="A row of steel columns in perspective" loading="lazy" decoding="async"></div></figure>
-      <figure class="shut__layer" data-cap="On site, to programme" style="z-index:2"><div class="m"><img src="../assets/media/i/crane-1600.webp" srcset="../assets/media/i/crane-800.webp 800w, ../assets/media/i/crane-1600.webp 1600w" sizes="100vw" alt="A building frame with a tower crane" loading="lazy" decoding="async"></div></figure>
-      <figure class="shut__layer" data-cap="Handed over working" style="z-index:1"><div class="m" data-media><img src="../assets/media/v/eng-hall.webp" alt="A steel-framed hall on a construction site" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-hall" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
-      <div class="shut__top" aria-hidden="true"><p class="shut__k">03 · Gallery</p><p class="note">Illustrative</p></div>
-      <div class="shut__hud" aria-hidden="true"><p class="shut__t" data-shut-cap>Structure first</p><p class="shut__count"><b data-shut-n>1</b><span>/ 3</span></p></div>
+  <section class="macro light" data-theme="light" aria-label="Detail">
+    <div class="wrap macro__grid">
+      <figure class="macro__fig" style="--mo:50% 50%"><div class="m" data-media><img src="../assets/media/v/eng-hall.webp" alt="A steel-framed hall on a construction site" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-hall" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
+      <div class="macro__side">
+        <p class="macro__q">A generator order is usually a building that cannot lose power.</p>
+        <figure class="macro__small"><div class="m" data-media><img src="../assets/media/v/eng-beam.webp" alt="A crane lifting a structural steel beam into place" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-beam" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
+      </div>
     </div>
   </section>
 
@@ -162,7 +158,7 @@
   <div class="wrap">
     <div class="foot__top">
       <a class="foot__mark" href="../" aria-label="Adela Holdings Limited, home"><img src="../assets/logo-word.webp" alt="" width="810" height="180" loading="lazy"></a>
-      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../#contact">Contact</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../anatomy-of-progress/">The Anatomy of Progress</a><a href="../#contact">Contact</a></nav>
     </div>
     <div class="foot__row">
       <p>© <span data-year>2026</span> Adela Holdings Limited</p>

@@ -1,5 +1,6 @@
 /* Capabilities archive: filter by field, open a capability from its plate (shared element), deep links, back button. */
-import { CASE_STUDIES } from './capabilities.js';
+import { publishedCaseStudies } from './capabilities.js';
+const CASE_STUDIES = publishedCaseStudies();
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const G = window.gsap;
@@ -22,6 +23,47 @@ btns.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter, tru
 list.addEventListener('pointerover', e => list.classList.toggle('is-hovering', !!e.target.closest('.arc-link')));
 list.addEventListener('pointerleave', () => list.classList.remove('is-hovering'));
 
+/* contact sheet: a frame comes alive when you point at it (or tap it once on a phone).
+   Only one film ever plays: the frame you are on. */
+const coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
+const small = () => innerWidth < 720 || (navigator.connection && navigator.connection.saveData);
+let live = null;
+function wake(cell) {
+  if (live === cell) return;
+  sleep();
+  live = cell; cell.classList.add('is-sel');
+  const src = cell.dataset.preview; if (!src || reduce) return;
+  const plate = $('.arc-plate', cell);
+  let v = $('video', plate);
+  if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; v.src = src + (small() ? '-m' : '') + '.mp4'; plate.appendChild(v); }
+  v.addEventListener('playing', () => cell.classList.add('is-live'), { once: true });
+  v.play().catch(() => {});
+}
+function sleep() {
+  if (!live) return;
+  const v = $('video', live); if (v) v.pause();
+  live.classList.remove('is-sel', 'is-live'); live = null;
+}
+items.forEach(it => {
+  if (!coarse) { it.addEventListener('pointerenter', () => wake(it)); it.addEventListener('pointerleave', () => { if (live === it) sleep(); }); }
+  it.addEventListener('focusin', () => wake(it));
+});
+// phones: the first tap selects the frame, the second opens it
+if (coarse) items.forEach(it => $('.arc-link', it).addEventListener('click', e => { if (live !== it) { e.preventDefault(); e.stopImmediatePropagation(); wake(it); } }, true));
+
+/* the other frames move aside for the one that opens, and come back when it closes */
+function part(it, on) {
+  const r0 = it.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+  list.classList.toggle('is-parting', on);
+  items.forEach(o => {
+    if (o === it || o.hidden) return;
+    if (!on) { o.style.transform = ''; return; }
+    const r = o.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, d = Math.hypot(dx, dy) || 1;
+    const push = Math.max(0, 260 - d * 0.25);
+    o.style.transform = `translate(${(dx / d * push).toFixed(1)}px,${(dy / d * push).toFixed(1)}px) scale(.94)`;
+  });
+}
+
 /* detail: the plate grows into the picture on the left, the text settles on the right */
 const dlg = $('.arc-detail'), fig = $('.arc-detail__fig'), img = $('img', fig), body = $('.arc-detail__in'), bg = $('.arc-detail__bg'), xBtn = $('.arc-detail__x');
 let current = null, from = null;
@@ -31,7 +73,7 @@ const rectOf = el => { const r = el.getBoundingClientRect(); return { left: r.le
 function open(id, push) {
   const it = document.getElementById(id); if (!it || !it.classList.contains('arc-item')) return;
   if (it.hidden) filter('all', false);
-  current = id; from = $('.arc-plate', it);
+  current = id; from = $('.arc-plate', it); sleep(); if (!reduce) part(it, true);
   img.src = $('img', from).currentSrc || $('img', from).src;
   body.innerHTML = $('template', it).innerHTML;
   body.querySelector('.arc-dt').id = 'dt-title';
@@ -53,6 +95,7 @@ function open(id, push) {
 
 function close(fromPop) {
   if (dlg.hidden) return;
+  const leaving = from && from.closest('.arc-item'); if (leaving && !reduce) part(leaving, false);
   const done = () => { dlg.hidden = true; if (from) from.style.visibility = ''; document.documentElement.style.overflow = ''; if (lenis()) lenis().start(); const l = from && from.closest('.arc-link'); if (l) l.focus({ preventScroll: true }); current = null; };
   if (!fromPop && history.state && history.state.cap) { history.back(); return; }   // popstate will call us back
   if (!fromPop) history.replaceState(null, '', location.pathname);

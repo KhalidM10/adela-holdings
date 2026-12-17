@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <link rel="stylesheet" href="../assets/adela-pages.css">
 <link rel="stylesheet" href="../assets/adela-film.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-motion');</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))document.documentElement.classList.add('no-motion');</script>
 </head>
 <body data-page="archive">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
       <a href="../engineering-contracting/" style="--i:3"><span>Engineering contracting</span></a>
       <a href="../it-consultancy/" style="--i:4"><span>IT consultancy</span></a>
       <a href="../capabilities/" style="--i:5" aria-current="page"><span>Capabilities</span></a>
+      <a href="../anatomy-of-progress/" style="--i:6"><span>The Anatomy of Progress</span></a>
     </nav>
     <div class="menu__foot">
       <div><button class="film-open" type="button" data-film><i aria-hidden="true"></i>Watch the film</button></div>
@@ -56,7 +57,7 @@
       <p class="kk">Capabilities in focus</p>
       <h1 class="arc-h" id="ar-title">Sixteen things <span class="mute">we do, in four fields.</span></h1>
       <div class="arc-sub">
-        <p class="lead">Every line here is a service listed by our teams. Choose a field, or open one to see where it fits.</p>
+        <p class="lead">Every frame on this sheet is a service listed by our teams. Point at one to see it in colour; open it to read where it fits.</p>
         <div class="arc-filter" role="group" aria-label="Filter by field">
           <button type="button" data-filter="all" aria-pressed="true"><span>All fields</span><em>16</em></button>
           <button type="button" data-filter="investment" aria-pressed="false"><span>Investment</span><em>4</em></button>
@@ -67,154 +68,176 @@
       </div>
     </div>
   </section>
-  <section class="arc" aria-label="Capabilities">
+  <section class="arc" aria-label="Contact sheet of capabilities">
     <div class="wrap">
-      <ol class="arc-list">
-        <li class="arc-item" id="equity-investment" data-field="investment">
+      <p class="cs-edge" aria-hidden="true"><span>Adela Holdings · Capabilities in focus</span><span>Illustrative frames</span></p>
+      <ol class="arc-list cs">
+        <li class="arc-item cs-cell" id="equity-investment" data-field="investment" style="--span:5;--ar:4/3">
           <a class="arc-link" href="#equity-investment" data-open="equity-investment" data-cursor="Open">
-            <span class="arc-n">01.1</span>
-            <span class="arc-plate"><img src="../assets/media/i/boardroom-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Equity investment</span>
-            <span class="arc-f">Investment</span>
+            <span class="cs-no" aria-hidden="true">01A <i>▸</i> 01.1</span>
+            <span class="arc-plate"><img src="../assets/media/i/boardroom-1600.webp" srcset="../assets/media/i/boardroom-800.webp 800w, ../assets/media/i/boardroom-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="1196" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Equity investment</span><span class="arc-f">Investment</span><span class="cs-d">We take equity stakes and work with management after we invest.</span></span>
           </a>
           <template><p class="kk">01 · Investment</p><h2 class="arc-dt">Equity investment</h2><p class="arc-dd">We take equity stakes and work with management after we invest.</p><p class="arc-ctx">We take equity stakes, form joint ventures and arrange project finance, mainly in agriculture, infrastructure and technology, and work with management after we invest.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Growing companies, project developers, co-investors and lenders.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../investment/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore investment</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Investment%20enquiry%3A%20Equity%20investment" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="joint-ventures" data-field="investment">
+        <li class="arc-item cs-cell" id="joint-ventures" data-field="investment" style="--span:3;--ar:3/4" data-preview="../assets/media/v/inv-boardroom">
           <a class="arc-link" href="#joint-ventures" data-open="joint-ventures" data-cursor="Open">
-            <span class="arc-n">01.2</span>
-            <span class="arc-plate"><img src="../assets/media/v/inv-boardroom.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Joint ventures</span>
-            <span class="arc-f">Investment</span>
+            <span class="cs-no" aria-hidden="true">02A <i>▸</i> 01.2</span>
+            <span class="arc-plate"><img src="../assets/media/v/inv-boardroom.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Joint ventures</span><span class="arc-f">Investment</span><span class="cs-d">We form joint ventures, mainly in agriculture, infrastructure and technology.</span></span>
           </a>
           <template><p class="kk">01 · Investment</p><h2 class="arc-dt">Joint ventures</h2><p class="arc-dd">We form joint ventures, mainly in agriculture, infrastructure and technology.</p><p class="arc-ctx">We take equity stakes, form joint ventures and arrange project finance, mainly in agriculture, infrastructure and technology, and work with management after we invest.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Growing companies, project developers, co-investors and lenders.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../investment/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore investment</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Investment%20enquiry%3A%20Joint%20ventures" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="project-finance" data-field="investment">
+        <li class="arc-item cs-cell" id="project-finance" data-field="investment" style="--span:4;--ar:1/1">
           <a class="arc-link" href="#project-finance" data-open="project-finance" data-cursor="Open">
-            <span class="arc-n">01.3</span>
-            <span class="arc-plate"><img src="../assets/media/i/plans-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Project finance</span>
-            <span class="arc-f">Investment</span>
+            <span class="cs-no" aria-hidden="true">03A <i>▸</i> 01.3</span>
+            <span class="arc-plate"><img src="../assets/media/i/plans-1600.webp" srcset="../assets/media/i/plans-800.webp 800w, ../assets/media/i/plans-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="1196" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Project finance</span><span class="arc-f">Investment</span><span class="cs-d">We arrange project finance, mainly in agriculture, infrastructure and technology.</span></span>
           </a>
           <template><p class="kk">01 · Investment</p><h2 class="arc-dt">Project finance</h2><p class="arc-dd">We arrange project finance, mainly in agriculture, infrastructure and technology.</p><p class="arc-ctx">We take equity stakes, form joint ventures and arrange project finance, mainly in agriculture, infrastructure and technology, and work with management after we invest.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Growing companies, project developers, co-investors and lenders.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../investment/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore investment</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Investment%20enquiry%3A%20Project%20finance" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="asset-management" data-field="investment">
+        <li class="arc-item cs-cell" id="asset-management" data-field="investment" style="--span:7;--ar:16/9">
           <a class="arc-link" href="#asset-management" data-open="asset-management" data-cursor="Open">
-            <span class="arc-n">01.4</span>
-            <span class="arc-plate"><img src="../assets/media/i/towers-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Asset management</span>
-            <span class="arc-f">Investment</span>
+            <span class="cs-no" aria-hidden="true">04A <i>▸</i> 01.4</span>
+            <span class="arc-plate"><img src="../assets/media/i/towers-1600.webp" srcset="../assets/media/i/towers-800.webp 800w, ../assets/media/i/towers-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Asset management</span><span class="arc-f">Investment</span><span class="cs-d">One of our investment services. Ask us what it would cover for you.</span></span>
           </a>
           <template><p class="kk">01 · Investment</p><h2 class="arc-dt">Asset management</h2><p class="arc-dd">One of our investment services. Ask us what it would cover for you.</p><p class="arc-ctx">We take equity stakes, form joint ventures and arrange project finance, mainly in agriculture, infrastructure and technology, and work with management after we invest.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Growing companies, project developers, co-investors and lenders.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../investment/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore investment</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Investment%20enquiry%3A%20Asset%20management" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="seed-and-fertiliser" data-field="agricultural-supply">
+        <li class="arc-item cs-cell" id="seed-and-fertiliser" data-field="agricultural-supply" style="--span:5;--ar:4/5" data-preview="../assets/media/v/agr-maize">
           <a class="arc-link" href="#seed-and-fertiliser" data-open="seed-and-fertiliser" data-cursor="Open">
-            <span class="arc-n">02.1</span>
-            <span class="arc-plate"><img src="../assets/media/i/maize-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Seed and fertiliser</span>
-            <span class="arc-f">Agricultural supply</span>
+            <span class="cs-no" aria-hidden="true">05A <i>▸</i> 02.1</span>
+            <span class="arc-plate"><img src="../assets/media/v/agr-maize.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Seed and fertiliser</span><span class="arc-f">Agricultural supply</span><span class="cs-d">Supplied each season, with orders planned around planting.</span></span>
           </a>
           <template><p class="kk">02 · Agricultural supply</p><h2 class="arc-dt">Seed and fertiliser</h2><p class="arc-dd">Supplied each season, with orders planned around planting.</p><p class="arc-ctx">We supply seed, fertiliser, crop protection products and farm equipment, and buy and sell bulk produce, planning orders around the planting and harvest seasons.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Farmers and co-operatives, agribusinesses, institutional buyers.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../agricultural-supply/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore agricultural supply</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Supply%20quote%20request%3A%20Seed%20and%20fertiliser" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="crop-protection" data-field="agricultural-supply">
+        <li class="arc-item cs-cell" id="crop-protection" data-field="agricultural-supply" style="--span:4;--ar:3/4">
           <a class="arc-link" href="#crop-protection" data-open="crop-protection" data-cursor="Open">
-            <span class="arc-n">02.2</span>
-            <span class="arc-plate"><img src="../assets/media/i/rows-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Crop protection</span>
-            <span class="arc-f">Agricultural supply</span>
+            <span class="cs-no" aria-hidden="true">06A <i>▸</i> 02.2</span>
+            <span class="arc-plate"><img src="../assets/media/i/rows-1600.webp" srcset="../assets/media/i/rows-800.webp 800w, ../assets/media/i/rows-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="899" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Crop protection</span><span class="arc-f">Agricultural supply</span><span class="cs-d">Crop protection products, planned around the planting season.</span></span>
           </a>
           <template><p class="kk">02 · Agricultural supply</p><h2 class="arc-dt">Crop protection</h2><p class="arc-dd">Crop protection products, planned around the planting season.</p><p class="arc-ctx">We supply seed, fertiliser, crop protection products and farm equipment, and buy and sell bulk produce, planning orders around the planting and harvest seasons.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Farmers and co-operatives, agribusinesses, institutional buyers.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../agricultural-supply/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore agricultural supply</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Supply%20quote%20request%3A%20Crop%20protection" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="farm-equipment" data-field="agricultural-supply">
+        <li class="arc-item cs-cell" id="farm-equipment" data-field="agricultural-supply" style="--span:4;--ar:4/3" data-preview="../assets/media/v/agr-field">
           <a class="arc-link" href="#farm-equipment" data-open="farm-equipment" data-cursor="Open">
-            <span class="arc-n">02.3</span>
-            <span class="arc-plate"><img src="../assets/media/v/agr-field.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Farm equipment</span>
-            <span class="arc-f">Agricultural supply</span>
+            <span class="cs-no" aria-hidden="true">07A <i>▸</i> 02.3</span>
+            <span class="arc-plate"><img src="../assets/media/v/agr-field.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Farm equipment</span><span class="arc-f">Agricultural supply</span><span class="cs-d">Equipment for farms and co-operatives.</span></span>
           </a>
           <template><p class="kk">02 · Agricultural supply</p><h2 class="arc-dt">Farm equipment</h2><p class="arc-dd">Equipment for farms and co-operatives.</p><p class="arc-ctx">We supply seed, fertiliser, crop protection products and farm equipment, and buy and sell bulk produce, planning orders around the planting and harvest seasons.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Farmers and co-operatives, agribusinesses, institutional buyers.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../agricultural-supply/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore agricultural supply</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Supply%20quote%20request%3A%20Farm%20equipment" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="bulk-produce" data-field="agricultural-supply">
+        <li class="arc-item cs-cell" id="bulk-produce" data-field="agricultural-supply" style="--span:4;--ar:1/1">
           <a class="arc-link" href="#bulk-produce" data-open="bulk-produce" data-cursor="Open">
-            <span class="arc-n">02.4</span>
-            <span class="arc-plate"><img src="../assets/media/v/agr-maize.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Bulk produce</span>
-            <span class="arc-f">Agricultural supply</span>
+            <span class="cs-no" aria-hidden="true">08A <i>▸</i> 02.4</span>
+            <span class="arc-plate"><img src="../assets/media/i/maize-1600.webp" srcset="../assets/media/i/maize-800.webp 800w, ../assets/media/i/maize-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="1196" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Bulk produce</span><span class="arc-f">Agricultural supply</span><span class="cs-d">We buy and sell bulk produce, planned around the harvest.</span></span>
           </a>
           <template><p class="kk">02 · Agricultural supply</p><h2 class="arc-dt">Bulk produce</h2><p class="arc-dd">We buy and sell bulk produce, planned around the harvest.</p><p class="arc-ctx">We supply seed, fertiliser, crop protection products and farm equipment, and buy and sell bulk produce, planning orders around the planting and harvest seasons.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Farmers and co-operatives, agribusinesses, institutional buyers.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../agricultural-supply/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore agricultural supply</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Supply%20quote%20request%3A%20Bulk%20produce" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="civil-and-structural" data-field="engineering-contracting">
+        <li class="arc-item cs-cell" id="civil-and-structural" data-field="engineering-contracting" style="--span:6;--ar:16/10" data-preview="../assets/media/v/eng-frame">
           <a class="arc-link" href="#civil-and-structural" data-open="civil-and-structural" data-cursor="Open">
-            <span class="arc-n">03.1</span>
-            <span class="arc-plate"><img src="../assets/media/v/eng-frame.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Civil and structural</span>
-            <span class="arc-f">Engineering contracting</span>
+            <span class="cs-no" aria-hidden="true">09A <i>▸</i> 03.1</span>
+            <span class="arc-plate"><img src="../assets/media/v/eng-frame.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Civil and structural</span><span class="arc-f">Engineering contracting</span><span class="cs-d">Civil and structural works for commercial and public clients.</span></span>
           </a>
           <template><p class="kk">03 · Engineering contracting</p><h2 class="arc-dt">Civil and structural</h2><p class="arc-dd">Civil and structural works for commercial and public clients.</p><p class="arc-ctx">We carry out civil, structural, electrical and mechanical works for commercial and public clients, including standby power, lifts and escalators, and maintain what we install.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Developers and contractors, commercial buildings, public institutions.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../engineering-contracting/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore engineering contracting</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Engineering%20project%3A%20Civil%20and%20structural" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="electrical-and-mechanical" data-field="engineering-contracting">
+        <li class="arc-item cs-cell" id="electrical-and-mechanical" data-field="engineering-contracting" style="--span:6;--ar:4/3">
           <a class="arc-link" href="#electrical-and-mechanical" data-open="electrical-and-mechanical" data-cursor="Open">
-            <span class="arc-n">03.2</span>
-            <span class="arc-plate"><img src="../assets/media/i/panels-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Electrical and mechanical</span>
-            <span class="arc-f">Engineering contracting</span>
+            <span class="cs-no" aria-hidden="true">10A <i>▸</i> 03.2</span>
+            <span class="arc-plate"><img src="../assets/media/i/panels-1600.webp" srcset="../assets/media/i/panels-800.webp 800w, ../assets/media/i/panels-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="1196" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Electrical and mechanical</span><span class="arc-f">Engineering contracting</span><span class="cs-d">Electrical and mechanical works, maintained after we install them.</span></span>
           </a>
           <template><p class="kk">03 · Engineering contracting</p><h2 class="arc-dt">Electrical and mechanical</h2><p class="arc-dd">Electrical and mechanical works, maintained after we install them.</p><p class="arc-ctx">We carry out civil, structural, electrical and mechanical works for commercial and public clients, including standby power, lifts and escalators, and maintain what we install.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Developers and contractors, commercial buildings, public institutions.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../engineering-contracting/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore engineering contracting</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Engineering%20project%3A%20Electrical%20and%20mechanical" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="standby-power" data-field="engineering-contracting">
+        <li class="arc-item cs-cell" id="standby-power" data-field="engineering-contracting" style="--span:3;--ar:4/5" data-preview="../assets/media/v/eng-beam">
           <a class="arc-link" href="#standby-power" data-open="standby-power" data-cursor="Open">
-            <span class="arc-n">03.3</span>
-            <span class="arc-plate"><img src="../assets/media/v/eng-hall.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Standby power</span>
-            <span class="arc-f">Engineering contracting</span>
+            <span class="cs-no" aria-hidden="true">11A <i>▸</i> 03.3</span>
+            <span class="arc-plate"><img src="../assets/media/v/eng-beam.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Standby power</span><span class="arc-f">Engineering contracting</span><span class="cs-d">Generators for buildings that cannot lose power, with Cummins and Perkins.</span></span>
           </a>
           <template><p class="kk">03 · Engineering contracting</p><h2 class="arc-dt">Standby power</h2><p class="arc-dd">Generators for buildings that cannot lose power, with Cummins and Perkins.</p><p class="arc-ctx">We carry out civil, structural, electrical and mechanical works for commercial and public clients, including standby power, lifts and escalators, and maintain what we install.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Developers and contractors, commercial buildings, public institutions.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../engineering-contracting/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore engineering contracting</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Engineering%20project%3A%20Standby%20power" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="lifts-and-escalators" data-field="engineering-contracting">
+        <li class="arc-item cs-cell" id="lifts-and-escalators" data-field="engineering-contracting" style="--span:5;--ar:16/9">
           <a class="arc-link" href="#lifts-and-escalators" data-open="lifts-and-escalators" data-cursor="Open">
-            <span class="arc-n">03.4</span>
-            <span class="arc-plate"><img src="../assets/media/i/tower-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Lifts and escalators</span>
-            <span class="arc-f">Engineering contracting</span>
+            <span class="cs-no" aria-hidden="true">12A <i>▸</i> 03.4</span>
+            <span class="arc-plate"><img src="../assets/media/i/crane-1600.webp" srcset="../assets/media/i/crane-800.webp 800w, ../assets/media/i/crane-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Lifts and escalators</span><span class="arc-f">Engineering contracting</span><span class="cs-d">Lifts and escalators with KONE, installed and serviced by trained technicians.</span></span>
           </a>
           <template><p class="kk">03 · Engineering contracting</p><h2 class="arc-dt">Lifts and escalators</h2><p class="arc-dd">Lifts and escalators with KONE, installed and serviced by trained technicians.</p><p class="arc-ctx">We carry out civil, structural, electrical and mechanical works for commercial and public clients, including standby power, lifts and escalators, and maintain what we install.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Developers and contractors, commercial buildings, public institutions.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../engineering-contracting/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore engineering contracting</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=Engineering%20project%3A%20Lifts%20and%20escalators" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="hardware-supply" data-field="it-consultancy">
+        <li class="arc-item cs-cell" id="hardware-supply" data-field="it-consultancy" style="--span:4;--ar:1/1" data-preview="../assets/media/v/it-racks">
           <a class="arc-link" href="#hardware-supply" data-open="hardware-supply" data-cursor="Open">
-            <span class="arc-n">04.1</span>
-            <span class="arc-plate"><img src="../assets/media/i/technician-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Hardware supply</span>
-            <span class="arc-f">IT consultancy</span>
+            <span class="cs-no" aria-hidden="true">13A <i>▸</i> 04.1</span>
+            <span class="arc-plate"><img src="../assets/media/v/it-racks.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Hardware supply</span><span class="arc-f">IT consultancy</span><span class="cs-d">Computers, servers and storage, with HP and Lenovo.</span></span>
           </a>
           <template><p class="kk">04 · IT consultancy</p><h2 class="arc-dt">Hardware supply</h2><p class="arc-dd">Computers, servers and storage, with HP and Lenovo.</p><p class="arc-ctx">We supply and install computers, servers and networks, advise on software, cloud and cybersecurity, and support systems after installation.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Businesses, schools and hospitals, public bodies.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../it-consultancy/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore it consultancy</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=IT%20consultation%3A%20Hardware%20supply" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="networks-and-servers" data-field="it-consultancy">
+        <li class="arc-item cs-cell" id="networks-and-servers" data-field="it-consultancy" style="--span:4;--ar:4/3">
           <a class="arc-link" href="#networks-and-servers" data-open="networks-and-servers" data-cursor="Open">
-            <span class="arc-n">04.2</span>
-            <span class="arc-plate"><img src="../assets/media/i/corridor-1600.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Networks and servers</span>
-            <span class="arc-f">IT consultancy</span>
+            <span class="cs-no" aria-hidden="true">14A <i>▸</i> 04.2</span>
+            <span class="arc-plate"><img src="../assets/media/i/corridor-1600.webp" srcset="../assets/media/i/corridor-800.webp 800w, ../assets/media/i/corridor-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Networks and servers</span><span class="arc-f">IT consultancy</span><span class="cs-d">We supply and install servers and networks.</span></span>
           </a>
           <template><p class="kk">04 · IT consultancy</p><h2 class="arc-dt">Networks and servers</h2><p class="arc-dd">We supply and install servers and networks.</p><p class="arc-ctx">We supply and install computers, servers and networks, advise on software, cloud and cybersecurity, and support systems after installation.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Businesses, schools and hospitals, public bodies.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../it-consultancy/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore it consultancy</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=IT%20consultation%3A%20Networks%20and%20servers" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="software-and-cloud" data-field="it-consultancy">
+        <li class="arc-item cs-cell" id="software-and-cloud" data-field="it-consultancy" style="--span:4;--ar:3/4">
           <a class="arc-link" href="#software-and-cloud" data-open="software-and-cloud" data-cursor="Open">
-            <span class="arc-n">04.3</span>
-            <span class="arc-plate"><img src="../assets/media/v/it-racks.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Software and cloud</span>
-            <span class="arc-f">IT consultancy</span>
+            <span class="cs-no" aria-hidden="true">15A <i>▸</i> 04.3</span>
+            <span class="arc-plate"><img src="../assets/media/i/technician-1600.webp" srcset="../assets/media/i/technician-800.webp 800w, ../assets/media/i/technician-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="" width="1600" height="1196" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Software and cloud</span><span class="arc-f">IT consultancy</span><span class="cs-d">We advise on software and cloud.</span></span>
           </a>
           <template><p class="kk">04 · IT consultancy</p><h2 class="arc-dt">Software and cloud</h2><p class="arc-dd">We advise on software and cloud.</p><p class="arc-ctx">We supply and install computers, servers and networks, advise on software, cloud and cybersecurity, and support systems after installation.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Businesses, schools and hospitals, public bodies.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../it-consultancy/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore it consultancy</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=IT%20consultation%3A%20Software%20and%20cloud" data-roll>Ask about this</a></div></template>
         </li>
-        <li class="arc-item" id="cybersecurity" data-field="it-consultancy">
+        <li class="arc-item cs-cell" id="cybersecurity" data-field="it-consultancy" style="--span:4;--ar:16/10" data-preview="../assets/media/v/it-cables">
           <a class="arc-link" href="#cybersecurity" data-open="cybersecurity" data-cursor="Open">
-            <span class="arc-n">04.4</span>
-            <span class="arc-plate"><img src="../assets/media/v/it-cables.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="arc-t">Cybersecurity</span>
-            <span class="arc-f">IT consultancy</span>
+            <span class="cs-no" aria-hidden="true">16A <i>▸</i> 04.4</span>
+            <span class="arc-plate"><img src="../assets/media/v/it-cables.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="cs-info"><span class="arc-t">Cybersecurity</span><span class="arc-f">IT consultancy</span><span class="cs-d">We advise on cybersecurity, and support systems after installation.</span></span>
           </a>
           <template><p class="kk">04 · IT consultancy</p><h2 class="arc-dt">Cybersecurity</h2><p class="arc-dd">We advise on cybersecurity, and support systems after installation.</p><p class="arc-ctx">We supply and install computers, servers and networks, advise on software, cloud and cybersecurity, and support systems after installation.</p><dl class="arc-meta"><div><dt>Who we work with</dt><dd>Businesses, schools and hospitals, public bodies.</dd></div><div><dt>Case studies</dt><dd>None published yet. Projects will appear here once they can be shared and checked.</dd></div></dl><div class="arc-acts"><a class="btn" href="../it-consultancy/"><span class="btn__slab" aria-hidden="true"></span><span class="btn__label" data-roll>Explore it consultancy</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5 8 3.5 13 12.5"/></svg></span></a><a class="tlink" href="mailto:info@adelaholdings.co.ke?subject=IT%20consultation%3A%20Cybersecurity" data-roll>Ask about this</a></div></template>
         </li>
       </ol>
+    </div>
+  </section>
+  <section class="cv" data-conveyor aria-labelledby="cv-title">
+    <div class="cv__pin">
+      <div class="cv__head wrap"><p class="kk">The exhibition</p><h2 class="h2" id="cv-title">Four fields, <span class="mute">one walk through.</span></h2></div>
+      <div class="cv__track">
+        <div class="cv-group" data-cv-field="investment">
+          <p class="cv-num" aria-hidden="true">01</p>
+          <figure class="cv-item cv-wide" data-cv-film><div class="m" data-media><img src="../assets/media/v/inv-boardroom.webp" alt="Two people in an office above the city, one reading a printed plan" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/inv-boardroom" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>Investment · Illustrative film</figcaption></figure>
+          <div class="cv-say"><p class="kk">01 · Investment</p><p class="cv-st">Capital, set out with care.</p><a class="tlink" href="../investment/" data-roll>Explore investment</a></div>
+          <figure class="cv-item cv-tall"><img src="../assets/media/i/boardroom-1600.webp" srcset="../assets/media/i/boardroom-800.webp 800w, ../assets/media/i/boardroom-1600.webp 1600w" sizes="30vw" alt="Three people in a meeting room" width="1600" height="1196" loading="lazy" decoding="async"><figcaption>Equity and project finance</figcaption></figure>
+          <i class="cv-gap" aria-hidden="true"></i>
+        </div>
+        <div class="cv-group" data-cv-field="agricultural-supply">
+          <p class="cv-num" aria-hidden="true">02</p>
+          <figure class="cv-item cv-wide" data-cv-film><div class="m" data-media><img src="../assets/media/v/agr-maize.webp" alt="Maize grain poured into an open hand" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/agr-maize" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>Agricultural supply · Illustrative film</figcaption></figure>
+          <div class="cv-say"><p class="kk">02 · Agricultural supply</p><p class="cv-st">Orders planned around the seasons.</p><a class="tlink" href="../agricultural-supply/" data-roll>Explore agricultural supply</a></div>
+          <figure class="cv-item cv-tall"><img src="../assets/media/i/rows-1600.webp" srcset="../assets/media/i/rows-800.webp 800w, ../assets/media/i/rows-1600.webp 1600w" sizes="30vw" alt="Aerial view of crop rows and a red earth road" width="1600" height="899" loading="lazy" decoding="async"><figcaption>Inputs, equipment and produce</figcaption></figure>
+          <i class="cv-gap" aria-hidden="true"></i>
+        </div>
+        <div class="cv-group" data-cv-field="engineering-contracting">
+          <p class="cv-num" aria-hidden="true">03</p>
+          <figure class="cv-item cv-wide" data-cv-film><div class="m" data-media><img src="../assets/media/v/eng-frame.webp" alt="Workers inspecting a steel-framed building under construction" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/eng-frame" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>Engineering contracting · Illustrative film</figcaption></figure>
+          <div class="cv-say"><p class="kk">03 · Engineering contracting</p><p class="cv-st">Works carried out on site, to programme and budget.</p><a class="tlink" href="../engineering-contracting/" data-roll>Explore engineering contracting</a></div>
+          <figure class="cv-item cv-tall"><img src="../assets/media/i/panels-1600.webp" srcset="../assets/media/i/panels-800.webp 800w, ../assets/media/i/panels-1600.webp 1600w" sizes="30vw" alt="An engineer in a hard hat at electrical panels" width="1600" height="1196" loading="lazy" decoding="async"><figcaption>Building, power and lifts</figcaption></figure>
+          <i class="cv-gap" aria-hidden="true"></i>
+        </div>
+        <div class="cv-group" data-cv-field="it-consultancy">
+          <p class="cv-num" aria-hidden="true">04</p>
+          <figure class="cv-item cv-wide" data-cv-film><div class="m" data-media><img src="../assets/media/v/it-racks.webp" alt="Server racks with network cabling" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/it-racks" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>IT consultancy · Illustrative film</figcaption></figure>
+          <div class="cv-say"><p class="kk">04 · IT consultancy</p><p class="cv-st">Systems installed, then looked after.</p><a class="tlink" href="../it-consultancy/" data-roll>Explore it consultancy</a></div>
+          <figure class="cv-item cv-tall"><img src="../assets/media/i/corridor-1600.webp" srcset="../assets/media/i/corridor-800.webp 800w, ../assets/media/i/corridor-1600.webp 1600w" sizes="30vw" alt="A server room corridor" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Hardware, systems and support</figcaption></figure>
+          <i class="cv-gap" aria-hidden="true"></i>
+        </div>
+        <div class="cv-end"><p class="cv-st">Capital. Land. Structure. Intelligence.</p><a class="tlink" href="../anatomy-of-progress/" data-roll>Enter The Anatomy of Progress</a></div>
+      </div>
+      <ol class="cv__rail" aria-hidden="true"><li data-cv-to="investment"><span>01</span>Investment</li><li data-cv-to="agricultural-supply"><span>02</span>Agricultural supply</li><li data-cv-to="engineering-contracting"><span>03</span>Engineering contracting</li><li data-cv-to="it-consultancy"><span>04</span>IT consultancy</li><li class="cv__bar"><i></i></li></ol>
     </div>
   </section>
   <section class="cases light" data-theme="light" aria-labelledby="cs-title">
@@ -234,7 +257,7 @@
   <div class="wrap">
     <div class="foot__top">
       <a class="foot__mark" href="../" aria-label="Adela Holdings Limited, home"><img src="../assets/logo-word.webp" alt="" width="810" height="180" loading="lazy"></a>
-      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../#contact">Contact</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../anatomy-of-progress/">The Anatomy of Progress</a><a href="../#contact">Contact</a></nav>
     </div>
     <div class="foot__row">
       <p>© <span data-year>2026</span> Adela Holdings Limited</p>

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <link rel="stylesheet" href="../assets/adela-pages.css">
 <link rel="stylesheet" href="../assets/adela-film.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-motion');</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))document.documentElement.classList.add('no-motion');</script>
 </head>
 <body data-field="it">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
       <a href="../engineering-contracting/" style="--i:3"><span>Engineering contracting</span></a>
       <a href="../it-consultancy/" style="--i:4" aria-current="page"><span>IT consultancy</span></a>
       <a href="../capabilities/" style="--i:5"><span>Capabilities</span></a>
+      <a href="../anatomy-of-progress/" style="--i:6"><span>The Anatomy of Progress</span></a>
     </nav>
     <div class="menu__foot">
       <div><button class="film-open" type="button" data-film><i aria-hidden="true"></i>Watch the film</button></div>
@@ -52,14 +53,16 @@
 </div>
 <main id="main">
 
-  <section class="portal" data-portal data-piece="BR" aria-labelledby="pg-title">
-    <div class="portal__pin">
-      <div class="portal__media"><div class="m portal__m" style="position:absolute;inset:0" data-media><img src="../assets/media/v/it-corridor.webp" alt="A corridor between racks of servers" width="1280" height="720" fetchpriority="high" decoding="async"><video data-v="../assets/media/v/it-corridor" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-      <div class="portal__shade" aria-hidden="true"></div>
-      <svg class="portal__mask" aria-hidden="true"></svg>
-      <div class="portal__top"><p class="portal__k">04 · What we do</p><p class="portal__name">IT consultancy</p></div>
-      <h1 class="portal__title" id="pg-title"><span class="sr-only">IT consultancy: </span><span><b>The unseen</b></span><span><b>network</b></span></h1>
-      <div class="portal__low"><p class="portal__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">Hardware, systems and support</p></div>
+  <section class="tun op" data-tunnel aria-labelledby="pg-title">
+    <div class="tun__pin op__pin">
+      <div class="tun__photo" aria-hidden="true"><div class="tun__l" data-z="0"><img src="../assets/media/i/corridor-1600.webp" srcset="../assets/media/i/corridor-800.webp 800w, ../assets/media/i/corridor-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div><div class="tun__l" data-z="1"><img src="../assets/media/i/corridor-1600.webp" srcset="../assets/media/i/corridor-800.webp 800w, ../assets/media/i/corridor-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tun__l" data-z="2"><img src="../assets/media/i/corridor-1600.webp" srcset="../assets/media/i/corridor-800.webp 800w, ../assets/media/i/corridor-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div></div>
+      <div class="scrub tun__film" data-scrub="../assets/media/v/tun-corridor"><img src="../assets/media/v/tun-corridor.webp" alt="Moving forward down a server corridor" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <i class="tun__iris" aria-hidden="true"></i>
+      <div class="tun__end"><div class="m" data-media><img src="../assets/media/v/it-cables.webp" alt="Network cables and a technician at a laptop beside server racks" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/it-cables" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+      <p class="sr-only">A server room corridor. Moving forward down a server corridor. Network cables and a technician at a laptop beside server racks.</p>
+      <div class="op__top"><p class="op__k">04 · What we do</p><p class="op__name">IT consultancy</p></div>
+      <h1 class="op__title" id="pg-title"><span class="sr-only">IT consultancy: </span><span><b>The unseen</b></span><span><b>network</b></span></h1>
+      <div class="op__low"><p class="op__hint" aria-hidden="true"><i></i>Scroll</p><p class="note">Hardware, systems and support</p></div><p class="tun__depth" aria-hidden="true"><span>Depth</span><b data-tun-m>0</b></p><p class="tun__line" aria-hidden="true">Built to keep running after handover.</p>
     </div>
   </section>
 
@@ -75,16 +78,6 @@
         <div class="fact"><dt>Our part in a joint job</dt><dd><b>Support.</b> We install the IT systems and support them after handover.</dd></div>
         <div class="fact"><dt>Part of the group</dt><dd>Adela Holdings Limited is the parent company. The group provides the capital and oversight behind each field.</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="inf" data-inf aria-label="Installed, then supported">
-    <div class="inf__pin">
-      <div class="inf__copy"><p class="kk">In motion</p><p class="h2">Support.</p><p class="lead" style="margin-top:18px">We install the IT systems and support them after handover.</p></div>
-      <i class="inf__plate" aria-hidden="true"></i>
-      <div class="inf__media"><div class="m" data-media><img src="../assets/media/v/it-cables.webp" alt="Network cables and a technician at a laptop beside server racks" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/it-cables" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-      <div class="inf__words" aria-hidden="true"><p>Built to keep running.</p></div>
-      <p class="inf__cap"><b>Installed, then supported</b><span>Illustrative film</span></p>
     </div>
   </section>
 
@@ -106,21 +99,11 @@
 
   <section class="macro light" data-theme="light" aria-label="Detail">
     <div class="wrap macro__grid">
-      <figure class="macro__fig" data-macro style="--mo:55% 45%"><div class="m"><img src="../assets/media/i/technician-1600.webp" srcset="../assets/media/i/technician-800.webp 800w, ../assets/media/i/technician-1600.webp 1600w" sizes="100vw" alt="A technician working at a laptop in a server room" loading="lazy" decoding="async"></div></figure>
+      <figure class="macro__fig" style="--mo:55% 45%"><div class="m"><img src="../assets/media/i/technician-1600.webp" srcset="../assets/media/i/technician-800.webp 800w, ../assets/media/i/technician-1600.webp 1600w" sizes="100vw" alt="A technician working at a laptop in a server room" loading="lazy" decoding="async"></div></figure>
       <div class="macro__side">
         <p class="macro__q">We install the systems and support them after handover.</p>
         <figure class="macro__small"><div class="m" data-media><img src="../assets/media/v/it-racks.webp" alt="Server racks with network cabling" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/it-racks" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
       </div>
-    </div>
-  </section>
-
-  <section class="shut" data-shut data-mode="depth" aria-label="Gallery">
-    <div class="shut__pin">
-      <figure class="shut__layer" data-cap="Servers and networks" style="z-index:1"><div class="m"><img src="../assets/media/i/corridor-1600.webp" srcset="../assets/media/i/corridor-800.webp 800w, ../assets/media/i/corridor-1600.webp 1600w" sizes="100vw" alt="A server room corridor" loading="lazy" decoding="async"></div></figure>
-      <figure class="shut__layer" data-cap="Installed with care" style="z-index:2"><div class="m" data-media><img src="../assets/media/v/it-racks.webp" alt="Server racks with network cabling" width="1280" height="720" loading="lazy" decoding="async"><video data-v="../assets/media/v/it-racks" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></figure>
-      <figure class="shut__layer" data-cap="Supported after handover" style="z-index:3"><div class="m"><img src="../assets/media/i/technician-1600.webp" srcset="../assets/media/i/technician-800.webp 800w, ../assets/media/i/technician-1600.webp 1600w" sizes="100vw" alt="A technician working at a laptop in a server room" loading="lazy" decoding="async"></div></figure>
-      <div class="shut__top" aria-hidden="true"><p class="shut__k">04 · Gallery</p><p class="note">Illustrative</p></div>
-      <div class="shut__hud" aria-hidden="true"><p class="shut__t" data-shut-cap>Servers and networks</p><p class="shut__count"><b data-shut-n>1</b><span>/ 3</span></p></div>
     </div>
   </section>
 
@@ -161,7 +144,7 @@
   <div class="wrap">
     <div class="foot__top">
       <a class="foot__mark" href="../" aria-label="Adela Holdings Limited, home"><img src="../assets/logo-word.webp" alt="" width="810" height="180" loading="lazy"></a>
-      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../#contact">Contact</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="../investment/">Investment</a><a href="../agricultural-supply/">Agricultural supply</a><a href="../engineering-contracting/">Engineering contracting</a><a href="../it-consultancy/">IT consultancy</a><a href="../capabilities/">Capabilities</a><a href="../anatomy-of-progress/">The Anatomy of Progress</a><a href="../#contact">Contact</a></nav>
     </div>
     <div class="foot__row">
       <p>© <span data-year>2026</span> Adela Holdings Limited</p>
