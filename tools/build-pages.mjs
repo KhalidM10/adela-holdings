@@ -430,6 +430,99 @@ for (const [i, f] of FIELDS.entries()) {
   console.log('wrote', f.slug);
 }
 
+
+// ---------- the Capabilities sequence: four fields told with the motion of the reference recording ----------
+// Every block is opaque and holds still once it reaches the screen; the next one slides up over it.
+const rxSrc = n => VIDEOS.has(n) ? `${M}/v/${n}.webp` : `${M}/i/${n}-1600.webp`;
+const rxPic = (n, cls = '', alt = true) => `<img${cls ? ` class="${cls}"` : ''} src="${rxSrc(n)}" alt="${alt ? esc(ALT[n] || '') : ''}" loading="lazy" decoding="async">`;
+const rxWord = w => `<p class="rx-word" aria-hidden="true">${[...w].map(c => `<span>${c}</span>`).join('')}</p>`;
+const rxFull = (n, cap) => `<figure class="rx-b rx-full" data-still>${rxPic(n)}${cap ? `<figcaption class="rx-cap">${cap}</figcaption>` : ''}</figure>`;
+function rxSeq() {
+  const [inv, agr, eng, it] = FIELDS;
+  const sv = (f, k) => f.services[k];
+  return `<section class="rx" data-rx aria-labelledby="ar-title">
+    <header class="rx-b rx-hero">
+      <p class="kk">Capabilities in focus</p>
+      <h1 class="rx-hero__h" id="ar-title">Sixteen things <span class="mute">we do, in four fields.</span></h1>
+      <div class="rx-cycle" aria-hidden="true">${['towers', 'maize', 'crane', 'technician'].map((n, i) => rxPic(n, i ? '' : 'is-on', false)).join('')}</div>
+      <p class="rx-hero__sub">Investment · Agricultural supply<br>Engineering contracting · IT consultancy</p>
+    </header>
+
+    ${rxFull('towers', `01 · ${esc(inv.name)}`)}
+    <div class="rx-b rx-dark rx-facade">
+      ${rxWord('CAPITAL')}
+      <div class="rx-thumbs">${['tower', 'boardroom', 'plans'].map(n => `<figure class="rx-thumb" data-drift>${rxPic(n)}</figure>`).join('')}</div>
+      <p class="rx-lead">${esc(inv.p)}</p>
+      <p class="rx-note">${esc(inv.label)}. Illustrative pictures.</p>
+    </div>
+    <div class="rx-b rx-cardblock">
+      <figure class="rx-stage" data-still>${rxPic('inv-elevation')}</figure>
+      <article class="rx-card">
+        <p class="rx-card__k">${inv.n} · ${esc(inv.name)}</p>
+        <ol class="rx-card__list">${inv.services.map((x, k) => `<li><span>${inv.n}.${k + 1}</span>${esc(x[0])}</li>`).join('')}</ol>
+        <p class="rx-card__p">${esc(sv(inv, 0)[1])} ${esc(sv(inv, 2)[1])}</p>
+      </article>
+    </div>
+    <div class="rx-b rx-dusk" data-dusk>
+      <div class="rx-stage">${rxPic('inv-city', 'rx-dusk__a')}${rxPic('sky-night', 'rx-dusk__b', false)}
+        <p class="rx-dusk__t">${esc(inv.intro)} <span>From the first evening meeting to the last light in the office.</span></p>
+      </div>
+    </div>
+
+    <div class="rx-b rx-light rx-views">
+      ${rxWord('LAND')}
+      <figure class="rx-letter" data-letter>${rxPic('agr-rows')}</figure>
+      <p class="rx-centre">${esc(agr.p)}</p>
+    </div>
+    ${rxFull('rows', `02 · ${esc(agr.name)}`)}
+    <div class="rx-b rx-grey rx-walk">
+      <p class="rx-centre rx-centre--top">${esc(agr.intro)}</p>
+      <figure class="rx-float rx-float--a" data-speed="-0.18">${rxPic('maize')}</figure>
+      <p class="rx-centre rx-centre--mid">${esc(sv(agr, 0)[1])}</p>
+      <figure class="rx-float rx-float--b" data-speed="0.16">${rxPic('agr-maize')}</figure>
+      <figure class="rx-float rx-float--c" data-speed="-0.1">${rxPic('agr-field')}</figure>
+    </div>
+    <div class="rx-b rx-grey rx-list">
+      <p class="rx-small">${agr.n} · For the season ahead</p>
+      ${[0, 1].map(k => `<div class="rx-row"><div><p class="rx-row__t">${esc(sv(agr, k)[0])}</p><p class="rx-row__d">${esc(sv(agr, k)[1])}</p><p class="rx-row__n"><b>${agr.n}.${k + 1}</b></p></div><figure class="rx-row__f" data-drift>${rxPic(['maize', 'agr-field'][k])}</figure></div>`).join('')}
+    </div>
+    <div class="rx-b rx-dark rx-list">
+      <p class="rx-small">${agr.n} · For the harvest and after</p>
+      ${[2, 3].map(k => `<div class="rx-row"><div><p class="rx-row__t">${esc(sv(agr, k)[0])}</p><p class="rx-row__d">${esc(sv(agr, k)[1])}</p><p class="rx-row__n"><b>${agr.n}.${k + 1}</b></p></div><figure class="rx-row__f" data-drift>${rxPic(['mac-grain', 'agr-rows'][k - 2])}</figure></div>`).join('')}
+    </div>
+
+    <figure class="rx-b rx-full rx-court" data-still>${rxPic('eng-frame')}${rxWord('STRUCTURE')}</figure>
+    <div class="rx-b rx-light rx-garden">
+      <p class="rx-lead rx-lead--dark">${esc(eng.p)}</p>
+      <figure class="rx-float rx-float--d" data-speed="-0.14">${rxPic('crane')}</figure>
+      <p class="rx-centre">${esc(eng.intro)}</p>
+      <figure class="rx-float rx-float--e" data-speed="0.12">${rxPic('panels')}</figure>
+    </div>
+    <div class="rx-b rx-stack" data-stack>
+      <div class="rx-stack__hud" aria-hidden="true"><p class="rx-stack__top"><span>${eng.n}</span><b data-k>${eng.n}.1</b></p><i class="rx-stack__line"></i><p class="rx-stack__bot"><span>Capability</span><b data-t>${esc(sv(eng, 0)[0])}</b></p></div>
+      ${['colonnade', 'eng-hall', 'eng-beam'].map((n, k) => `<figure class="rx-stage rx-stack__s" data-still data-k="${eng.n}.${k + 1}" data-t="${esc(sv(eng, k)[0])}">${rxPic(n)}<figcaption class="rx-static">${eng.n}.${k + 1} · ${esc(sv(eng, k)[0])}</figcaption></figure>`).join('')}
+    </div>
+
+    <div class="rx-b rx-light rx-lobby" data-pan>
+      <div class="rx-lobby__pin">
+        ${rxWord('INTELLIGENCE')}
+        <div class="rx-lobby__track">${['corridor', 'technician', 'it-racks'].map(n => `<figure class="rx-lobby__f">${rxPic(n)}</figure>`).join('')}</div>
+        <p class="rx-centre">${esc(it.p)}</p>
+      </div>
+    </div>
+    <div class="rx-b rx-dark rx-quad" data-rxquad>
+      <div class="quad__stage">
+        ${rxPic('it-cables', 'quad__img')}
+        <i class="quad__v" aria-hidden="true"></i><i class="quad__h" aria-hidden="true"></i>
+        <ul class="quad__cells">${it.services.map((x, k) => `<li class="quad__c"><span class="quad__n">${it.n}.${k + 1}</span><span class="quad__t">${esc(x[0])}</span></li>`).join('')}</ul>
+      </div>
+    </div>
+    <figure class="rx-b rx-full rx-end" data-still>${rxPic('it-corridor', '', false)}
+      <figcaption class="rx-end__c"><p class="rx-end__t">Capital. Land. Structure. Intelligence.</p><a class="tlink" href="../anatomy-of-progress/" data-roll>Enter The Anatomy of Progress</a></figcaption>
+    </figure>
+  </section>`;
+}
+
 // ---------- the Capabilities archive: a contact sheet, then an exhibition that walks sideways ----------
 const CAP_MEDIA = {
   inv: ['boardroom', 'inv-boardroom', 'plans', 'towers'],
@@ -459,10 +552,11 @@ function archive() {
 <body data-page="archive">
 ${nav('cap')}
 <main id="main">
-  <section class="arc-head" aria-labelledby="ar-title">
+  ${rxSeq()}
+  <section class="arc-head arc-head--sheet" aria-labelledby="sh-title">
     <div class="wrap">
-      <p class="kk">Capabilities in focus</p>
-      <h1 class="arc-h" id="ar-title">Sixteen things <span class="mute">we do, in four fields.</span></h1>
+      <p class="kk">The contact sheet</p>
+      <h2 class="arc-h arc-h--sm" id="sh-title">Every service, <span class="mute">frame by frame.</span></h2>
       <div class="arc-sub">
         <p class="lead">Every frame on this sheet is a service listed by our teams. Point at one to see it in colour; open it to read where it fits.</p>
         <div class="arc-filter" role="group" aria-label="Filter by field">
@@ -486,16 +580,6 @@ ${items.map((it, n) => `        <li class="arc-item cs-cell" id="${it.id}" data-
       </ol>
     </div>
   </section>
-  <section class="cv" data-conveyor aria-labelledby="cv-title">
-    <div class="cv__pin">
-      <div class="cv__head wrap"><p class="kk">The exhibition</p><h2 class="h2" id="cv-title">Four fields, <span class="mute">one walk through.</span></h2></div>
-      <div class="cv__track">
-        ${conveyor}
-        <div class="cv-end"><p class="cv-st">Capital. Land. Structure. Intelligence.</p><a class="tlink" href="../anatomy-of-progress/" data-roll>Enter The Anatomy of Progress</a></div>
-      </div>
-      <ol class="cv__rail" aria-hidden="true">${FIELDS.map(f => `<li data-cv-to="${f.slug}"><span>${f.n}</span>${esc(f.name)}</li>`).join('')}<li class="cv__bar"><i></i></li></ol>
-    </div>
-  </section>
   <section class="cases light" data-theme="light" aria-labelledby="cs-title">
     <div class="wrap">
       <p class="kk">Case studies</p>
@@ -510,7 +594,7 @@ ${items.map((it, n) => `        <li class="arc-item cs-cell" id="${it.id}" data-
   <div class="arc-detail__body" data-lenis-prevent><button class="arc-detail__x" type="button"><span>Close</span><span class="burger" aria-hidden="true"><span></span><span></span></span></button><div class="arc-detail__in"></div></div>
 </div>
 ${foot()}
-${scripts('\n<script type="module" src="../assets/adela-archive.js"></script>')}
+${scripts('\n<script type="module" src="../assets/adela-archive.js"></script>\n<script type="module" src="../assets/adela-capseq.js"></script>')}
 </body>
 </html>
 `;

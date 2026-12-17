@@ -689,3 +689,121 @@ section.light{overflow:hidden}
 .mo [data-opener] .shut__hud{opacity:0}
 /* the anatomy opening: the floors of words fill the screen, so the hint gives way to the rail */
 .ap-open__hint{display:none}
+
+/* ===== Capabilities sequence (rx): the reference's image motion, in black and white ===== */
+.rx{position:relative;background:#000}
+.rx-b{position:relative;margin:0;overflow:clip;background:#000;color:#fff}
+.rx-live .rx-b{position:sticky;top:var(--stick,0)}
+.rx-light{background:#fff;color:#000}.rx-grey{background:#e9e9e9;color:#000}.rx-dark{background:#0b0b0b}
+.rx img{display:block;width:100%;height:100%;object-fit:cover}
+.rx-word{display:flex;justify-content:space-between;margin:0;padding:0 var(--g);font-size:clamp(1.1rem,2.4vw,2.2rem);font-weight:400;line-height:1}
+.rx-small,.rx-note,.rx-cap{font-size:.625rem;letter-spacing:.32em;text-transform:uppercase}
+.rx-lead{max-width:30ch;margin:0;font-size:clamp(1.25rem,2.1vw,2rem);font-weight:500;letter-spacing:-.035em;line-height:1.12}
+.rx-centre{max-width:40ch;margin:0 auto;text-align:center;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.4}
+/* hero: a small frame whose picture is replaced from below */
+.rx-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px);padding:calc(var(--nav-h) + 4vh) var(--g) 8vh;text-align:center}
+.rx-hero__h{margin:0;font-size:clamp(2.4rem,6.4vw,7rem);font-weight:500;letter-spacing:-.06em;line-height:.92;max-width:14ch}
+.rx-hero__sub{margin:0;font-size:.625rem;letter-spacing:.32em;text-transform:uppercase;line-height:2.2;color:#bdbdbd}
+.rx-cycle{position:relative;width:clamp(120px,13vw,210px);aspect-ratio:3/4;overflow:hidden;background:#111}
+.rx-cycle img{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),scale 2.6s cubic-bezier(.2,.7,.2,1);scale:1.18}
+.rx-cycle img.is-on{clip-path:inset(0);scale:1}
+.rx-cycle img.is-off{clip-path:inset(0);scale:1;z-index:0}.rx-cycle img.is-on{z-index:1}
+/* full pictures that the page slides over: the frame rises, the picture holds still */
+.rx-full{height:100vh}
+.rx-full > img,.rx-stage > img{will-change:transform}
+.rx-cap{position:absolute;left:var(--g);bottom:clamp(20px,4vh,40px);z-index:2;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+/* three windows with the picture drifting inside them */
+.rx-facade{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,64px);padding:clamp(70px,12vh,120px) 0}
+.rx-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.4vw,40px);padding:0 var(--g)}
+.rx-thumb{margin:0;aspect-ratio:3/4;overflow:hidden;background:#151515}
+.rx-thumb img,.rx-row__f img{scale:1.28;will-change:translate}
+.rx-facade .rx-lead,.rx-facade .rx-note{padding:0 var(--g)}
+.rx-note{margin:0;color:#8a8a8a}
+/* a card slides over a picture that holds still */
+.rx-cardblock{height:200vh;background:#000}
+.rx-stage{position:relative;margin:0;height:100vh;overflow:hidden}
+.rx-live .rx-cardblock > .rx-stage,.rx-live .rx-dusk > .rx-stage{position:sticky;top:0}
+.rx-card{position:relative;z-index:2;width:min(620px,84vw);margin:-30vh 0 0 var(--g);padding:clamp(24px,3vw,44px);background:#fff;color:#000;min-height:70vh;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.rx-card__k{margin:0;font-size:.625rem;letter-spacing:.32em;text-transform:uppercase;color:#6a6a6a}
+.rx-card__list{list-style:none;margin:0;padding:0;font-size:clamp(1.4rem,2.6vw,2.4rem);font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.rx-card__list li{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-top:1px solid #e3e3e3}
+.rx-card__list span{font-size:.6875rem;letter-spacing:.14em;color:#9a9a9a;min-width:3.2em}
+.rx-card__p{margin:0;max-width:44ch;font-size:1rem;line-height:1.45}
+/* evening to night while the picture holds still */
+.rx-dusk{height:220vh}
+.rx-dusk__a,.rx-dusk__b{position:absolute;inset:0}
+.rx-dusk__b{opacity:0}
+.rx-dusk__t{position:absolute;left:50%;top:calc(var(--nav-h) + 6vh);z-index:2;translate:-50% 0;width:min(560px,86vw);margin:0;text-align:center;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.35;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.rx-dusk__t span{display:block;color:rgba(255,255,255,.75)}
+/* a letterbox that opens under the word */
+.rx-views{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,60px);padding:clamp(80px,14vh,140px) 0}
+.rx-letter{margin:0 var(--g);height:min(56vh,40vw);overflow:hidden;background:#eee}
+.rx-letter img{scale:1.12}
+/* pictures passing at their own speeds */
+.rx-walk{min-height:210vh;padding:clamp(80px,14vh,140px) var(--g)}
+.rx-centre--top{margin-bottom:10vh}
+.rx-float{margin:0;overflow:hidden;will-change:transform}
+.rx-float--a{width:min(46vw,640px);aspect-ratio:4/3}
+.rx-float--b{width:min(30vw,420px);aspect-ratio:3/4;margin-left:auto;margin-top:-6vh}
+.rx-float--c{width:min(34vw,480px);aspect-ratio:16/10;margin-left:8vw;margin-top:-4vh}
+.rx-float--d{width:min(40vw,560px);aspect-ratio:4/3;margin:10vh 0 8vh}
+.rx-float--e{width:min(32vw,440px);aspect-ratio:3/4;margin:8vh 0 0 auto}
+.rx-centre--mid{margin:12vh auto}
+/* a list, each line with its picture, and a darker list that slides over it */
+.rx-list{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px);padding:calc(var(--nav-h) + 4vh) var(--g) 6vh}
+.rx-row{display:grid;grid-template-columns:1fr minmax(0,40%);gap:clamp(18px,3vw,48px);align-items:start;padding-top:clamp(18px,3vh,28px);border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.35)}
+.rx-row__t{margin:0 0 10px;font-size:clamp(1.2rem,2vw,1.9rem);font-weight:500;letter-spacing:-.035em}
+.rx-row__d{margin:0;max-width:40ch;font-size:.95rem;line-height:1.45;opacity:.75}
+.rx-row__n{margin:18px 0 0;font-size:.6875rem;letter-spacing:.2em}
+.rx-row__n b{display:inline-grid;place-items:center;min-width:42px;height:22px;border-radius:11px;background:currentColor}
+.rx-row__n b{color:inherit}.rx-grey .rx-row__n b{background:#000;color:#fff}.rx-dark .rx-row__n b{background:#fff;color:#000}
+.rx-row__f{margin:0;aspect-ratio:16/10;overflow:hidden}
+/* a full picture rises with its word across it */
+.rx-court .rx-word{position:absolute;left:0;right:0;top:56%;z-index:2;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.4);will-change:transform}
+.rx-garden{min-height:180vh;padding:calc(var(--nav-h) + 8vh) var(--g) 10vh}
+.rx-lead--dark{color:#000}
+/* full pictures stacked: each new one rises over the last while the line and labels hold */
+.rx-stack{background:#000}
+.rx-stack__hud{display:none}
+.rx-live .rx-stack__hud{position:sticky;top:0;height:100vh;margin-bottom:-100vh;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--nav-h) + 3vh) var(--g) 6vh;pointer-events:none;color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.45)}
+.rx-stack__top,.rx-stack__bot{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.rx-stack__top span,.rx-stack__bot span{font-size:.5625rem;letter-spacing:.32em;text-transform:uppercase}
+.rx-stack__top b{font-size:clamp(2rem,3.4vw,3.2rem);font-weight:400;letter-spacing:-.04em;line-height:1}
+.rx-stack__bot b{font-size:clamp(1rem,1.5vw,1.35rem);font-weight:500;letter-spacing:-.02em}
+.rx-stack__top b,.rx-stack__bot b{display:block;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rx-stack__hud.is-swap b{opacity:0;transform:translateY(-10px)}
+.rx-stack__line{flex:1;width:1px;margin:18px 0;background:rgba(255,255,255,.6)}
+.rx-live .rx-stack__s{position:sticky;top:0}
+.rx-stack__s{z-index:1}
+.rx-static{position:absolute;left:var(--g);bottom:24px;z-index:2;font-size:.625rem;letter-spacing:.32em;text-transform:uppercase}
+.rx-live .rx-static{display:none}
+/* pictures side by side, carried sideways */
+.rx-lobby{height:260vh}
+.rx-lobby__pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,48px);padding:calc(var(--nav-h) + 3vh) 0 6vh}
+.rx-live .rx-lobby__pin{position:sticky;top:0}
+.rx-lobby__track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--g);will-change:transform}
+.rx-lobby__f{flex:none;width:min(62vw,880px);height:min(52vh,40vw);margin:0;overflow:hidden}
+/* the quartered picture */
+.rx-quad{height:100vh}
+.rx-quad .quad__stage{height:100vh}
+/* the end: a dark picture and the four words */
+.rx-end > img{filter:brightness(.42)}
+.rx-end__c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 var(--g);text-align:center}
+.rx-end__t{margin:0;font-size:clamp(1.8rem,4.4vw,4.4rem);font-weight:500;letter-spacing:-.05em;line-height:1}
+.arc-head--sheet{padding-top:clamp(90px,14vh,170px)}
+.arc-h--sm{font-size:clamp(2.2rem,5vw,5rem)}
+/* without motion: everything in order, nothing held */
+.no-motion .rx-cycle img:first-child{clip-path:none;scale:1}
+.no-motion .rx-cardblock{height:auto}.no-motion .rx-card{margin:0 auto;min-height:0}
+.no-motion .rx-dusk,.no-motion .rx-lobby{height:auto}
+.no-motion .rx-lobby__track{flex-wrap:wrap}.no-motion .rx-lobby__f{width:100%}
+.no-motion .rx-quad .quad__c{opacity:1}
+@media (max-width:719px){
+  .rx-thumbs{gap:8px}
+  .rx-row{grid-template-columns:1fr}
+  .rx-float--a{width:78vw}.rx-float--b{width:56vw}.rx-float--c{width:66vw;margin-left:0}.rx-float--d{width:80vw}.rx-float--e{width:60vw}
+  .rx-lobby__f{width:78vw;height:44vh}
+  .rx-letter{height:44vh}
+  .rx-card{margin-left:auto;margin-right:auto}
+}
+.rx-quad .quad__c{padding-top:calc(var(--nav-h) + 3vh)}.rx-quad .quad__c:nth-child(n+3){padding-bottom:5vh}

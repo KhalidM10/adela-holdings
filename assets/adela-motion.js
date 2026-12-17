@@ -108,7 +108,7 @@ if (live) {
 
   /* apertures: an ordinary section opens like a frame being drawn wide as it comes up the screen.
      It only clips itself, so it never covers its neighbours. */
-  const PINNED = '[data-portal],[data-inf],[data-awake],[data-shut],[data-tunnel],[data-journey],[data-fold],[data-conveyor],[data-ap-open],[data-ap-cut],[data-tri],[data-quad],.intro';
+  const PINNED = '[data-rx],[data-portal],[data-inf],[data-awake],[data-shut],[data-tunnel],[data-journey],[data-fold],[data-conveyor],[data-ap-open],[data-ap-cut],[data-tri],[data-quad],.intro';
   $$('main > section').forEach(sec => {
     if (sec.matches(PINNED)) return;
     scrub(sec, 'top bottom', 'top 35%', p => {
