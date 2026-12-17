@@ -629,3 +629,61 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 .cv-num{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,0) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position 1.4s cubic-bezier(.16,.84,.2,1)}
 .cv-group.is-on .cv-num{background-position:0 0}
 .no-motion .cv-num{background-position:0 0}
+
+
+/* ===== reference direction: stacked panels, windows, spread titles, triptych, quad, louvre light ===== */
+/* stacked panels */
+.mo .stk{position:sticky;z-index:0;background:#000}
+.mo .stk.light{background:var(--ivory)}
+.mo .stk::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--cover,0) * .55);pointer-events:none;z-index:40}
+.mo main > section{isolation:isolate}
+/* full-width spaced titles */
+.spread{position:relative;margin:0;display:none;justify-content:space-between;padding:0 var(--g);font-size:clamp(.95rem,1.6vw,1.5rem);font-weight:500;line-height:1;pointer-events:none;z-index:30}
+.mo .spread{display:flex;position:sticky;top:calc(var(--nav-h) + 10px);height:0;overflow:visible}
+.mo .spread span{display:block;will-change:transform}
+.light .spread{color:#000}
+.mo section.light > .spread{color:#000}
+.mo .caps > .spread,.mo .who > .spread,.mo .ask > .spread,.mo .macro > .spread{margin-top:-1px}
+/* sections that open with a spread title get a little room under it */
+.mo [data-spread]:not([data-tri]):not([data-quad]):not(.cv):not(.plates){padding-top:calc(clamp(100px,16vh,200px) + 2.4rem)}
+.mo .plates[data-spread]{padding-top:calc(clamp(90px,14vh,170px) + 2.4rem)}
+.mo .cv .spread{top:calc(var(--nav-h) + 10px);position:absolute;left:0;right:0;z-index:30}
+/* windows */
+.mo .rv--win{will-change:clip-path}
+/* triptych */
+.tri{position:relative;background:#000;padding:clamp(90px,14vh,160px) 0 clamp(60px,10vh,110px)}
+.tri__stage{position:relative;height:min(78vh,56vw);margin:calc(2.4rem + 24px) 0 0}
+.tri__w{position:absolute;top:0;bottom:0;overflow:hidden;background:#0b0b0b}
+.tri__w img{position:absolute;top:0;height:100%;max-width:none;object-fit:cover;transform-origin:50% 50%}
+.no-motion .tri__w{position:relative;display:none}.no-motion .tri__w[data-k="0"]{display:block;height:100%}
+.no-motion .tri__w img{position:absolute;inset:0;width:100%;left:0}
+.tri__cap{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:22px}
+.tri__line{font-size:clamp(1.1rem,1.6vw,1.5rem);font-weight:500;letter-spacing:-.03em;max-width:36ch;margin:0}
+@media (max-width:719px){.tri__stage{height:62vh}}
+/* quad */
+.quad{position:relative;background:#000;padding:clamp(90px,14vh,160px) 0 0}
+.quad__stage{position:relative;height:min(100vh,64vw);overflow:hidden;margin-top:calc(2.4rem + 24px)}
+.quad__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
+.quad__stage::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.45));pointer-events:none}
+.quad__v,.quad__h{position:absolute;z-index:2;background:rgba(255,255,255,.7);pointer-events:none}
+.quad__v{left:50%;top:0;bottom:0;width:1px;transform-origin:50% 0;transform:scaleY(0)}
+.quad__h{top:50%;left:0;right:0;height:1px;transform-origin:0 50%;transform:scaleX(0)}
+.quad__cells{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;list-style:none;margin:0;padding:0}
+.quad__c{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:clamp(18px,4vh,40px) 12px;text-align:center;text-transform:uppercase;font-size:clamp(.625rem,.85vw,.75rem);letter-spacing:.32em;color:#fff;opacity:0;transition:background-color .5s}
+.quad__c:nth-child(n+3){justify-content:flex-end}
+.quad__n{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6);letter-spacing:.2em}
+.quad__t{max-width:22ch;line-height:1.6}
+.quad.is-pick .quad__c{background:rgba(0,0,0,.45)}
+.quad.is-pick .quad__c:hover{background:transparent}
+.no-motion .quad__v,.no-motion .quad__h{transform:none}.no-motion .quad__c{opacity:1}
+@media (max-width:719px){.quad__stage{height:88vh}.quad__c{letter-spacing:.22em}}
+/* light through louvres: soft bars of shade drifting across white panels */
+.louvre{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.07;overflow:hidden;
+  background:repeating-linear-gradient(104deg,#000 0 46px,transparent 46px 118px);filter:blur(16px);mix-blend-mode:multiply}
+.light > .wrap,.light > div{position:relative;z-index:1}
+section.light{overflow:hidden}
+.mo .stk.light{overflow:visible}
+/* anatomy closing: dusk over night */
+.ap-vision__dusk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
+.ap-vision__film .m{z-index:0}
+.no-motion .ap-vision__dusk{display:none}

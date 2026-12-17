@@ -296,7 +296,7 @@ const fold = f => `<section class="fold" data-fold aria-labelledby="fd-title">
   </section>`;
 
 /* ---- a quiet composition: the detail, read slowly, nothing moving ---- */
-const quiet = f => `<section class="macro light" data-theme="light" aria-label="Detail">
+const quiet = f => `<section class="macro light" data-theme="light" data-spread="Detail" aria-label="Detail">
     <div class="wrap macro__grid">
       <figure class="macro__fig" style="--mo:${f.macro.origin}">${media(f.macro.img, ALT[f.macro.img])}</figure>
       <div class="macro__side">
@@ -305,7 +305,7 @@ const quiet = f => `<section class="macro light" data-theme="light" aria-label="
       </div>
     </div>
   </section>`;
-const plates = f => `<section class="plates" aria-label="Gallery">
+const plates = f => `<section class="plates" data-spread="Gallery" aria-label="Gallery">
     <div class="wrap">
       <div class="plates__head"><p class="kk">${f.n} · Gallery</p><p class="note">Illustrative</p></div>
       <div class="plates__grid">
@@ -315,14 +315,36 @@ ${f.shut.map(([m, t], k) => `        <figure class="plate plate--${k}">${media(m
   </section>`;
 
 const LAYOUT = {
-  inv: f => [infSection(f), caps(f), quiet(f), plates(f)],
-  agr: f => [caps(f), journey(f), plates(f)],
-  eng: f => [caps(f), fold(f), quiet(f)],
-  it: f => [caps(f), quiet(f)]
+  inv: f => [infSection(f), caps(f), triptych(f, 'towers', 'Architecture', 'Capital, set out with care: three views of one skyline.'), quiet(f), plates(f)],
+  agr: f => [caps(f), quad(f, 'maize', 'Supply'), journey(f), plates(f)],
+  eng: f => [caps(f), triptych(f, 'crane', 'Structure', 'Frame, power and plant: one site, seen three ways.'), fold(f), quiet(f)],
+  it: f => [caps(f), quad(f, 'technician', 'Systems'), quiet(f)]
 };
 
+// one photograph seen through three windows that widen until they meet
+function triptych(f, name, word, line) {
+  return `<section class="tri" data-tri data-spread="${esc(word)}" aria-label="${esc(ALT[name] || word)}">
+    <div class="tri__stage">
+${[0, 1, 2].map(k => `      <div class="tri__w" data-k="${k}">${imgTag(name, k ? '' : (ALT[name] || ''), { sizes: '100vw' })}</div>`).join('\n')}
+    </div>
+    <div class="wrap tri__cap"><p class="tri__line">${esc(line)}</p><p class="note">Illustrative</p></div>
+  </section>`;
+}
+// one photograph quartered by hairlines, a capability in each quarter
+function quad(f, name, word) {
+  return `<section class="quad" data-quad data-spread="${esc(word)}" aria-label="${esc(f.name)} capabilities">
+    <div class="quad__stage">
+      ${imgTag(name, ALT[name] || '', { sizes: '100vw', cls: 'quad__img' })}
+      <i class="quad__v" aria-hidden="true"></i><i class="quad__h" aria-hidden="true"></i>
+      <ul class="quad__cells">
+${f.services.slice(0, 4).map((s2, k) => `        <li class="quad__c" style="--k:${k}"><span class="quad__n">${f.n}.${k + 1}</span><span class="quad__t">${esc(s2[0])}</span></li>`).join('\n')}
+      </ul>
+    </div>
+  </section>`;
+}
+
 function caps(f) {
-  return `<section class="caps light" data-theme="light" aria-labelledby="cp-title">
+  return `<section class="caps light" data-theme="light" data-spread="Capabilities" aria-labelledby="cp-title">
     <div class="wrap">
       <div class="caps__head">
         <div><p class="kk">Capabilities</p><h2 class="h2" id="cp-title">What we do <span class="mute">in ${esc(f.name.toLowerCase())}.</span></h2></div>
@@ -366,7 +388,7 @@ ${nav(f)}
 
   ${LAYOUT[f.key](f).join('\n\n  ')}
 
-  <section class="who" aria-labelledby="wh-title">
+  <section class="who" data-spread="Sectors" aria-labelledby="wh-title">
     <div class="wrap who__grid">
       <div><p class="kk">Who we work for</p><h2 class="h2" id="wh-title">Where ${esc(f.name.toLowerCase())} <span class="mute">usually comes in.</span></h2>${brands}</div>
       <ol class="who__list">
@@ -375,7 +397,7 @@ ${rows.map((r, k) => `        <li><em>${String(k + 1).padStart(2, '0')}</em><b>$
     </div>
   </section>
 
-  <section class="ask light" data-theme="light" aria-labelledby="ak-title">
+  <section class="ask light" data-theme="light" data-spread="Enquire" aria-labelledby="ak-title">
     <div class="wrap ask__grid">
       <div>
         <p class="kk">Enquiry</p>
@@ -449,7 +471,7 @@ ${filters.map(([k, n, c], i) => `          <button type="button" data-filter="${
       </div>
     </div>
   </section>
-  <section class="arc" aria-label="Contact sheet of capabilities">
+  <section class="arc" data-spread="Archive" aria-label="Contact sheet of capabilities">
     <div class="wrap">
       <p class="cs-edge" aria-hidden="true"><span>Adela Holdings · Capabilities in focus</span><span>Illustrative frames</span></p>
       <ol class="arc-list cs">
@@ -464,7 +486,7 @@ ${items.map((it, n) => `        <li class="arc-item cs-cell" id="${it.id}" data-
       </ol>
     </div>
   </section>
-  <section class="cv" data-conveyor aria-labelledby="cv-title">
+  <section class="cv" data-conveyor data-spread="Exhibition" aria-labelledby="cv-title">
     <div class="cv__pin">
       <div class="cv__head wrap"><p class="kk">The exhibition</p><h2 class="h2" id="cv-title">Four fields, <span class="mute">one walk through.</span></h2></div>
       <div class="cv__track">
@@ -543,7 +565,7 @@ ${nav('ap')}
   </section>
 ${ch}
   <section class="ap-vision" id="vision" aria-labelledby="vs-title">
-    <div class="ap-vision__film">${media('sky-night', ALT['sky-night'])}</div>
+    <div class="ap-vision__film"><img class="ap-vision__dusk" src="${M}/v/inv-city.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">${media('sky-night', ALT['sky-night'])}</div>
     <div class="wrap ap-vision__in">
       <img class="ap-vision__word" src="../assets/logo-word.webp" alt="Adela Holdings Limited" width="810" height="180" loading="lazy">
       <h2 class="ap-vision__h" id="vs-title">Progress is never built alone.</h2>
