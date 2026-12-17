@@ -91,10 +91,17 @@ if (fine && !reduce && $('.cursor')) {
 
 /* ---------- media: a film loads only when it comes near the screen, and plays only while it is seen ---------- */
 const small = () => innerWidth < 720 || (navigator.connection && navigator.connection.saveData);
+/* which encoding suits the frame the film fills: a portrait cut for tall frames (full-screen scenes on phones),
+   a 960 px one for small landscape frames, the full 1280 px one otherwise */
+const cut = el => {
+  const r = el.getBoundingClientRect(), w = r.width || innerWidth, h = r.height || innerHeight;
+  if (h > w * 1.05) return '-p';
+  return (w * Math.min(devicePixelRatio || 1, 2) <= 1000 || (navigator.connection && navigator.connection.saveData)) ? '-m' : '';
+};
 const want = new Set();
 export function bindMedia(box) {
   const v = $('video', box); if (!v || v._bound) return; v._bound = true;
-  const load = () => { if (v.src) return; v.src = v.dataset.v + (small() ? '-m' : '') + '.mp4'; v.load(); };
+  const load = () => { if (v.src) return; v.src = v.dataset.v + cut(box) + '.mp4'; v.load(); };
   const play = () => { if (reduce) return; load(); const p = v.play(); if (p) p.then(() => box.classList.add('is-playing')).catch(() => {}); };
   const stop = () => { if (!v.paused) v.pause(); };
   box._play = play; box._stop = stop; box._load = load;
@@ -279,7 +286,7 @@ function shutters(sec) {
 export function scrubber(box) {
   const v = $('video', box), base = box.dataset.scrub;
   let target = 0, cur = 0, raf = 0, ready = false, asked = false;
-  const load = () => { if (asked || reduce) return; asked = true; v.preload = 'auto'; v.src = base + (small() ? '-m' : '') + '.mp4'; v.load(); };
+  const load = () => { if (asked || reduce) return; asked = true; v.preload = 'auto'; v.src = base + cut(box) + '.mp4'; v.load(); };
   const tick = () => {
     raf = 0; if (!ready || !v.duration) return;
     cur += (target - cur) * 0.2; if (Math.abs(target - cur) < 0.0006) cur = target;

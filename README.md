@@ -23,7 +23,7 @@ The homepage design is unchanged. Additions:
 - `assets/adela-film.*`: the optional brand film. Use any `[data-film]` button. It opens through a slit, starts muted with sound on request, and Esc returns you to where you were.
 - `assets/adela-home.js` / `adela-home.css`: each sheet's plate on the homepage plays its field's footage (also printed live onto the 3D desk) and opens its field page. The turning "Play film" seal opens that field's short film (`media/v/film-<field>.mp4`). These files also hold the one-sentence enquiry, the contact block above the footer, the curved page edge, and `#section` links arriving from other pages.
 - `assets/capabilities.js`: case-study schema, deliberately empty. Add only completed work the client has approved for publication.
-- `assets/media/`: compressed colour media. `v/` holds trimmed H.264 clips (`-m` versions are 720p for phones) with WebP stills; `i/` holds WebP images at 800 and 1600 px. Video loads only near the screen and plays only while visible.
+- `assets/media/`: compressed colour media. `v/` holds trimmed H.264 clips in three cuts: full 1280 px, `-m` 960 px for small landscape frames, and `-p` a 9:16 portrait cut at full source height for full-screen scenes on phones; each frame picks the one that matches its shape with WebP stills; `i/` holds WebP images at 800 and 1600 px. Video loads only near the screen and plays only while visible.
 
 All imagery and film are illustrative, and the pages say so.
 
