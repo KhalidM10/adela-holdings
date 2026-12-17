@@ -632,27 +632,21 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 
 
 /* ===== reference direction: stacked panels, windows, spread titles, triptych, quad, louvre light ===== */
-/* stacked panels */
-.mo .stk{position:sticky;z-index:0;background:#000}
-.mo .stk.light{background:var(--ivory)}
-.mo .stk::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--cover,0) * .55);pointer-events:none;z-index:40}
-.mo main > section{isolation:isolate}
-/* full-width spaced titles */
-.spread{position:relative;margin:0;display:none;justify-content:space-between;padding:0 var(--g);font-size:clamp(.95rem,1.6vw,1.5rem);font-weight:500;line-height:1;pointer-events:none;z-index:30}
-.mo .spread{display:flex;position:sticky;top:calc(var(--nav-h) + 10px);height:0;overflow:visible}
-.mo .spread span{display:block;will-change:transform}
-.light .spread{color:#000}
-.mo section.light > .spread{color:#000}
-.mo .caps > .spread,.mo .who > .spread,.mo .ask > .spread,.mo .macro > .spread{margin-top:-1px}
-/* sections that open with a spread title get a little room under it */
-.mo [data-spread]:not([data-tri]):not([data-quad]):not(.cv):not(.plates){padding-top:calc(clamp(100px,16vh,200px) + 2.4rem)}
-.mo .plates[data-spread]{padding-top:calc(clamp(90px,14vh,170px) + 2.4rem)}
-.mo .cv .spread{top:calc(var(--nav-h) + 10px);position:absolute;left:0;right:0;z-index:30}
+/* chapter bands: in the flow, never on top of anything */
+.spread{display:none}
+.mo .spread{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(16px,3vw,48px);
+  padding:0 var(--g) 18px;margin:0 0 clamp(48px,8vh,96px);pointer-events:none;color:inherit}
+.spread__w{display:flex;justify-content:space-between;margin:0;font-size:clamp(.9rem,1.5vw,1.4rem);font-weight:500;line-height:1}
+.spread__w span{display:block;will-change:transform}
+.spread__n{font-size:.6875rem;letter-spacing:.18em;font-variant-numeric:tabular-nums;color:var(--mist);line-height:1}
+.spread__rule{position:absolute;left:var(--g);right:var(--g);bottom:0;height:1px;background:currentColor;opacity:.25;transform-origin:0 50%;transform:scaleX(0)}
+.mo .tri > .spread,.mo .quad > .spread{margin-bottom:clamp(28px,5vh,56px)}
+@media (max-width:719px){.mo .spread{gap:12px}.spread__w{font-size:.8rem}.spread__n{font-size:.625rem;letter-spacing:.1em}}
 /* windows */
 .mo .rv--win{will-change:clip-path}
 /* triptych */
 .tri{position:relative;background:#000;padding:clamp(90px,14vh,160px) 0 clamp(60px,10vh,110px)}
-.tri__stage{position:relative;height:min(78vh,56vw);margin:calc(2.4rem + 24px) 0 0}
+.tri__stage{position:relative;height:min(78vh,56vw)}
 .tri__w{position:absolute;top:0;bottom:0;overflow:hidden;background:#0b0b0b}
 .tri__w img{position:absolute;top:0;height:100%;max-width:none;object-fit:cover;transform-origin:50% 50%}
 .no-motion .tri__w{position:relative;display:none}.no-motion .tri__w[data-k="0"]{display:block;height:100%}
@@ -662,7 +656,7 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 @media (max-width:719px){.tri__stage{height:62vh}}
 /* quad */
 .quad{position:relative;background:#000;padding:clamp(90px,14vh,160px) 0 0}
-.quad__stage{position:relative;height:min(100vh,64vw);overflow:hidden;margin-top:calc(2.4rem + 24px)}
+.quad__stage{position:relative;height:min(100vh,64vw);overflow:hidden}
 .quad__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
 .quad__stage::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.45));pointer-events:none}
 .quad__v,.quad__h{position:absolute;z-index:2;background:rgba(255,255,255,.7);pointer-events:none}
@@ -682,8 +676,16 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
   background:repeating-linear-gradient(104deg,#000 0 46px,transparent 46px 118px);filter:blur(16px);mix-blend-mode:multiply}
 .light > .wrap,.light > div{position:relative;z-index:1}
 section.light{overflow:hidden}
-.mo .stk.light{overflow:visible}
 /* anatomy closing: dusk over night */
 .ap-vision__dusk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
 .ap-vision__film .m{z-index:0}
 .no-motion .ap-vision__dusk{display:none}
+
+/* ===== no overlaps: every caption gets its own place ===== */
+/* the exhibition numeral is its own column now, not a ghost drifting over the pictures */
+.cv-num{position:relative;left:auto;top:auto;flex:none;align-self:center;transform:none!important;font-size:clamp(6rem,18vh,14rem)}
+.cv-wide{transform:scale(calc(1 + var(--dom,0) * .05))}
+/* the engineering opener: its scroll hint and the shutter caption share a corner, so only one shows at a time */
+.mo [data-opener] .shut__hud{opacity:0}
+/* the anatomy opening: the floors of words fill the screen, so the hint gives way to the rail */
+.ap-open__hint{display:none}

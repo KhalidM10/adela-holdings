@@ -486,7 +486,7 @@ ${items.map((it, n) => `        <li class="arc-item cs-cell" id="${it.id}" data-
       </ol>
     </div>
   </section>
-  <section class="cv" data-conveyor data-spread="Exhibition" aria-labelledby="cv-title">
+  <section class="cv" data-conveyor aria-labelledby="cv-title">
     <div class="cv__pin">
       <div class="cv__head wrap"><p class="kk">The exhibition</p><h2 class="h2" id="cv-title">Four fields, <span class="mute">one walk through.</span></h2></div>
       <div class="cv__track">

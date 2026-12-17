@@ -57,24 +57,22 @@ if (live) {
   // the smaller anatomy picture sits nearer: it travels faster than the page
   $$('.ap-read__b').forEach(b => G.fromTo(b, { y: 110 }, { y: -110, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
 
-  /* full-width titles: the letters stand spread across the page and hold at the top while the section passes beneath.
-     They gather from the centre as the section arrives. */
-  $$('[data-spread]').forEach(sec => {
+  /* chapter bands: each section opens on its own row — a number, the word spread across the page, a count —
+     and nothing ever sits on top of anything else. The letters gather from the centre and a hairline draws
+     under them as the band comes up the screen. */
+  const bandSecs = $$('[data-spread]');
+  bandSecs.forEach((sec, i) => {
     const word = sec.dataset.spread.toUpperCase();
-    const t = document.createElement('p'); t.className = 'spread'; t.setAttribute('aria-hidden', 'true');
-    t.innerHTML = [...word].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-    sec.prepend(t);
-    const ls = $$('span', t);
-    scrub(sec, 'top bottom', 'top 25%', p => {
-      const e = eo(p), mid = t.clientWidth / 2;
-      ls.forEach(l => { const c = l.offsetLeft + l.offsetWidth / 2; l.style.transform = `translate3d(${((mid - c) * (1 - e)).toFixed(1)}px,0,0)`; l.style.opacity = (0.15 + 0.85 * e).toFixed(3); });
+    const band = document.createElement('div'); band.className = 'spread'; band.setAttribute('aria-hidden', 'true');
+    band.innerHTML = `<span class="spread__n">${String(i + 1).padStart(2, '0')}</span><p class="spread__w">${[...word].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</p><span class="spread__n">/ ${String(bandSecs.length).padStart(2, '0')}</span><i class="spread__rule"></i>`;
+    sec.prepend(band);
+    const w = $('.spread__w', band), ls = $$('span', w), rule = $('.spread__rule', band), ns = $$('.spread__n', band);
+    scrub(band, 'top bottom', 'top 45%', p => {
+      const e = eo(p), mid = w.clientWidth / 2;
+      ls.forEach(l => { const c = l.offsetLeft + l.offsetWidth / 2; l.style.transform = `translate3d(${((mid - c) * (1 - e)).toFixed(1)}px,0,0)`; l.style.opacity = (0.1 + 0.9 * e).toFixed(3); });
+      rule.style.transform = `scaleX(${e.toFixed(4)})`;
+      ns.forEach(n => n.style.opacity = e.toFixed(3));
     });
-    // hand over: the title fades as the section's end passes under it
-    // the title gives way when the section's own heading (or its first text) climbs up to it, and at the section's end
-    let a = 1, b = 1; const fade = () => { t.style.opacity = Math.min(a, b).toFixed(3); };
-    const head = sec.querySelector('.h2, h2, .lead, .tri__line, p:not(.spread)');
-    if (head && !sec.matches('[data-tri],[data-quad],.cv')) scrub(head, 'top 34%', 'top 18%', p => { a = 1 - p; fade(); });
-    scrub(sec, 'bottom 70%', 'bottom 35%', p => { b = 1 - p; fade(); });
   });
 
   /* one picture, three windows: narrow and apart at first, they widen until they close into the whole picture */
@@ -108,17 +106,15 @@ if (live) {
     if (fine) cells.forEach(c => { c.addEventListener('pointerenter', () => sec.style.setProperty('--on', c.style.getPropertyValue('--k'))); c.addEventListener('pointerenter', () => sec.classList.add('is-pick')); c.addEventListener('pointerleave', () => sec.classList.remove('is-pick')); });
   });
 
-  /* stacked panels: an ordinary section holds still when its end reaches the bottom of the screen,
-     and the next one slides up over it while it darkens. Sections with their own pinned scenes are left alone. */
-  const PINNED = '[data-portal],[data-inf],[data-awake],[data-shut],[data-tunnel],[data-journey],[data-fold],[data-conveyor],[data-ap-open],[data-ap-cut],[data-tri],[data-quad]';
-  const secs = $$('main > section');
-  secs.forEach((sec, i) => {
-    const nx = secs[i + 1];
-    if (sec.matches(PINNED) || !nx || sec.closest('.no-stack')) return;
-    sec.classList.add('stk');
-    const place = () => { sec.style.top = Math.min(0, innerHeight - sec.offsetHeight) + 'px'; };
-    place(); ST.addEventListener('refreshInit', place);
-    scrub(nx, 'top bottom', 'top top', p => sec.style.setProperty('--cover', p.toFixed(3)));
+  /* apertures: an ordinary section opens like a frame being drawn wide as it comes up the screen.
+     It only clips itself, so it never covers its neighbours. */
+  const PINNED = '[data-portal],[data-inf],[data-awake],[data-shut],[data-tunnel],[data-journey],[data-fold],[data-conveyor],[data-ap-open],[data-ap-cut],[data-tri],[data-quad],.intro';
+  $$('main > section').forEach(sec => {
+    if (sec.matches(PINNED)) return;
+    scrub(sec, 'top bottom', 'top 35%', p => {
+      const e = eo(p), x = 5 * (1 - e), r = 28 * (1 - e);
+      sec.style.clipPath = e >= 0.999 ? '' : `inset(0 ${x.toFixed(2)}% 0 ${x.toFixed(2)}% round ${r.toFixed(1)}px ${r.toFixed(1)}px 0 0)`;
+    });
   });
 
   /* light through louvres: a soft shadow drifts across the white panels as you pass */

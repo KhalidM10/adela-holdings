@@ -264,7 +264,7 @@ function shutters(sec) {
     }
     if (sec.dataset.opener) {
       opBars(sec, p, 0.02, 0.1);
-      const hud = $('.shut__hud', sec); if (hud) hud.style.opacity = smooth(0.08, 0.14, p).toFixed(3);
+      const hud = $('.shut__hud', sec); if (hud) hud.style.opacity = smooth(0.12, 0.18, p).toFixed(3);
       for (let k = 1; k < layers.length; k++) { const q = clamp((u - (k - 1)) / 0.82); layers[k].style.transform = `scale(${(1.08 - 0.08 * eio(q)).toFixed(4)})`; }
     }
     seams.forEach((s, i) => { const f = u % 1, a = Math.sin(Math.PI * clamp(f / 0.82)); s.style.opacity = (a * 0.9).toFixed(3); s.style.transform = `scaleY(${a.toFixed(3)})`; });

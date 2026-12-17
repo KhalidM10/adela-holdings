@@ -25,7 +25,7 @@ const live = !root.classList.contains('no-motion') && !!(G && ST);
       w.style.transform = `translate3d(0,${(dir * s * 118).toFixed(2)}vh,0)`;
       $('b', w).style.transform = `scale(${(1 - s * 0.12).toFixed(4)})`;
     });
-    k.style.opacity = (smooth(0.5, 0.75, p) * (1 - smooth(0.92, 1, p))).toFixed(3);
+    k.style.opacity = (smooth(0.72, 0.86, p) * (1 - smooth(0.92, 1, p))).toFixed(3);
     hint.style.opacity = (1 - smooth(0.02, 0.1, p)).toFixed(3);
   };
   draw(0);
