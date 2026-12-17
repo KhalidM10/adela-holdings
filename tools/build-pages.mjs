@@ -136,7 +136,7 @@ function nav(f) {
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
   <div class="menu__bg"></div>
-  <div class="menu__in">
+  <div class="menu__in" data-lenis-prevent>
     <div class="menu__top">
       <a class="brand" href="../" aria-label="Adela Holdings Limited, home"><i class="lgm brand__mark" aria-hidden="true"></i><i class="lgw brand__word" aria-hidden="true"></i></a>
       <button class="menu__close" type="button"><span>Close</span><span class="burger" aria-hidden="true"><span></span><span></span></span></button>
@@ -198,6 +198,7 @@ const scripts = (extra = '') => `<script src="https://cdn.jsdelivr.net/npm/gsap@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 <script type="module" src="../assets/adela-pages.js"></script>
+<script type="module" src="../assets/adela-motion.js"></script>
 <script type="module" src="../assets/adela-film.js"></script>${extra}`;
 
 const imgTag = (name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) => VIDEOS.has(name)

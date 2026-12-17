@@ -601,3 +601,33 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 .ap-open__w[data-k="0"]{padding-top:var(--nav-h)}
 @media (min-width:900px){.ap-read,.ap-vision__in{padding-left:calc(var(--g) + 150px)}.ap-cut__say{left:calc(var(--g) + 150px)}}
 .cv--stack .cv-item figcaption{margin:12px 0 8px}
+.menu__in{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+
+/* ===== motion layer (adela-motion.js); states apply only when .mo is set, so nothing hides without it ===== */
+.mo .rv{clip-path:polygon(0 0,calc(var(--w,128) * 1% + 14%) 0,calc(var(--w,128) * 1%) 100%,0 100%)}
+.mo .rv.is-done{clip-path:none}
+.mo .rv img,.mo .rv video{scale:var(--rvs,1);translate:calc(var(--hx,0) * -14px) calc(var(--py,0%) + var(--hy,0) * -10px)}
+.mo .rv.is-done img,.mo .rv.is-done video{transition:translate .9s cubic-bezier(.2,.75,.15,1),scale 1.2s cubic-bezier(.2,.75,.15,1)}
+.mo .rv.is-near img,.mo .rv.is-near video{scale:calc(var(--rvs,1) * 1.035)}
+.rv__edge{position:absolute;inset:0;z-index:4;pointer-events:none;background:#fff;
+  clip-path:polygon(calc(var(--w) * 1% + 14% - 2px) 0,calc(var(--w) * 1% + 14%) 0,calc(var(--w) * 1%) 100%,calc(var(--w) * 1% - 2px) 100%)}
+/* captions follow their picture, led by a short rule */
+.mo .rv-cap{opacity:0;transform:translateY(12px);transition:opacity .8s,transform 1s cubic-bezier(.2,.75,.15,1)}
+.mo .rv-cap.is-in{opacity:1;transform:none}
+.mo .plate figcaption::before{content:"";align-self:center;width:22px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.75,.15,1) .2s}
+.mo .plate figcaption.is-in::before{transform:none}
+/* headings rise word by word */
+.rw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em}
+.mo .rw-host .rw__i{display:inline-block;transform:translateY(108%);transition:transform 1.15s cubic-bezier(.16,.84,.2,1)}
+.mo .rw-host.is-in .rw__i{transform:none}
+/* labels settle their spacing */
+.mo .kk,.mo .fold__step,.mo main .note{opacity:0;letter-spacing:.7em;transition:opacity 1s,letter-spacing 1.6s cubic-bezier(.16,.84,.2,1)}
+.mo .kk.is-in{opacity:1;letter-spacing:.42em}.mo .fold__step.is-in{opacity:1;letter-spacing:.32em}.mo main .note.is-in{opacity:1;letter-spacing:.22em}
+.mo .cs-edge{opacity:0;transition:opacity 1.2s}.mo .cs-edge.is-in{opacity:1}
+/* capability rows: the rule draws itself under each one */
+.mo .cap{border-bottom-color:transparent;background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)) no-repeat 0 100%/0% 1px;transition:background-size 1.6s cubic-bezier(.16,.84,.2,1) .15s}
+.mo .cap.is-in{background-size:100% 1px}
+/* conveyor numerals: the outline fills as its field arrives */
+.cv-num{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,0) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position 1.4s cubic-bezier(.16,.84,.2,1)}
+.cv-group.is-on .cv-num{background-position:0 0}
+.no-motion .cv-num{background-position:0 0}

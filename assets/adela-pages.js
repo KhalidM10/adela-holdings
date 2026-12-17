@@ -443,6 +443,7 @@ function conveyor(sec) {
   if (stack()) { sec.classList.add('cv--stack'); return; }
   boxes.forEach(b => { b.dataset.hold = '1'; });
   let dist = 0, playing = null, idx = -1;
+  const tallImgs = $$('.cv-tall img', sec); tallImgs.forEach(im => { im.style.scale = '1.14'; });
   const size = () => { dist = Math.max(0, track.scrollWidth - innerWidth); sec.style.height = (dist * 0.9 + innerHeight) + 'px'; };
   size();
   const draw = p => {
@@ -458,7 +459,9 @@ function conveyor(sec) {
     const pick = bd < 0.3 ? boxes[best] : null;
     if (pick !== playing) { if (playing && playing._stop) playing._stop(); playing = pick; if (pick && pick._play) pick._play(); }
     let g = 0; groups.forEach((gr, k) => { if (gr.getBoundingClientRect().left < W * 0.5) g = k; });
-    if (g !== idx) { idx = g; rail.forEach((r, k) => r.classList.toggle('is-on', k === g)); }
+    if (g !== idx) { idx = g; rail.forEach((r, k) => r.classList.toggle('is-on', k === g)); groups.forEach((gr, k) => gr.classList.toggle('is-on', k <= g)); }
+    // the standing photographs drift sideways inside their frames as the line passes
+    tallImgs.forEach(im => { const r = im.parentElement.getBoundingClientRect(); im.style.translate = `${(-(r.left + r.width / 2 - W / 2) / W * 7).toFixed(2)}% 0`; });
   };
   ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress), onRefreshInit: size });
   rail.forEach((r, k) => r.addEventListener('click', () => {

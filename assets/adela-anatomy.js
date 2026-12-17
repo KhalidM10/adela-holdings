@@ -57,7 +57,7 @@ $$('[data-ap-ch]').forEach(ch => {
   const word = $('.ap-stage__word', ch);
   if (!live) return;
   G.fromTo(word, { yPercent: -30 }, { yPercent: 30, ease: 'none', scrollTrigger: { trigger: $('.ap-stage', ch), start: 'top bottom', end: 'bottom top', scrub: true } });
-  $$('.ap-read > *', ch).forEach((el, i) => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', delay: i * 0.08, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+  $$('.ap-read__txt > :not(.h2)', ch).forEach((el, i) => G.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', delay: i * 0.08, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
 });
 if (live) {
   const v = $('.ap-vision__in');
