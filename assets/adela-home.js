@@ -66,8 +66,8 @@ document.querySelectorAll('.biz .sheet a.sheet__frame[data-page]').forEach(a => 
   a.append(v, tc);
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'plate-play'; btn.dataset.film = slug; btn.dataset.filmLink = `${slug}/`;
-  btn.setAttribute('aria-label', `Play the ${NAMES[slug].toLowerCase()} film`); btn.dataset.cursor = 'Play';
-  btn.innerHTML = `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="pr-${slug}" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#pr-${slug}">Play film · Play film · Play film ·</textPath></text></svg><span class="tri" aria-hidden="true"></span>`;
+  btn.dataset.cursor = 'Play';   // named by the hidden text below, which starts with the words on the seal
+  btn.innerHTML = `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="pr-${slug}" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#pr-${slug}">Play film · Play film · Play film ·</textPath></text></svg><span class="sr">Play film: ${NAMES[slug].toLowerCase()}</span><span class="tri" aria-hidden="true"></span>`;
   fig.style.position = 'relative'; fig.appendChild(btn);
   const P = { slug, a, v, tc, bar: tc.querySelector('i'), time: tc.querySelector('em'), on: false };
   v.addEventListener('playing', () => a.classList.add('is-live'));
@@ -81,7 +81,8 @@ const playAll = on => plates.forEach(P => {
 const biz = document.querySelector('.biz');
 let bizOn = false;
 if (biz && plates.length && !reduce) new IntersectionObserver(es => { bizOn = es[0].isIntersecting; playAll(bizOn); if (bizOn) deskLoop(); }, { rootMargin: '20% 0px' }).observe(biz);
-addEventListener('visibilitychange', () => playAll(!document.hidden && bizOn));
+// back on the tab: play again only if the desk is on screen, and restart the paint loop (it stops itself while hidden)
+addEventListener('visibilitychange', () => { const on = !document.hidden && bizOn; playAll(on); if (on) deskLoop(); });
 
 /* the same footage, printed live onto the paper textures of the 3D desk, with a turning seal and a running bar */
 let desk = null, deskT = 0, deskRaf = 0;

@@ -7,11 +7,12 @@
 
 /* ---------- enquiry: white paper, one sentence to fill in ---------- */
 .enquiry.light{color:#000;padding:clamp(100px,15vh,190px) 0 clamp(90px,13vh,160px)}
-.note{display:grid;gap:clamp(36px,6vh,64px)}
+.note{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,6vh,64px)}
+.note > *{min-width:0}
 @media (min-width:1100px){.note{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(48px,6vw,120px);align-items:start}}
-.note__side .kk{color:#7a7a7a}
+.note__side .kk{color:#767676}
 .note__h{font-size:clamp(2.1rem,3.6vw,3.8rem);font-weight:500;letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
-.note__h .mute{color:#9b9b9b}
+.note__h .mute{color:#8a8a8a}
 .note__lead{margin-top:22px;max-width:32ch;color:#5c5c5c;font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.55}
 .note__lead b{font-weight:500;color:#000}
 /* the letter */
@@ -20,7 +21,7 @@
 .note__to{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.6875rem;letter-spacing:.3em;text-transform:uppercase;color:#8b8b8b;margin-bottom:clamp(22px,3.4vh,36px)}
 .note__to b{font-weight:500;color:#000;letter-spacing:.08em;text-transform:none;font-size:.8125rem}
 .note__line{font-size:clamp(1.5rem,3.05vw,3.1rem);font-weight:450;letter-spacing:-.045em;line-height:1.38;color:#000;text-wrap:pretty}
-.note__line .dim{color:#a6a6a6}
+.note__line .dim{color:#8a8a8a}
 .gap{position:relative;display:inline-block;vertical-align:baseline}
 .gap input{font:inherit;letter-spacing:inherit;color:#000;background:transparent;border:0;border-radius:0;padding:0 .08em;margin:0;min-width:3ch;max-width:min(14ch,70vw);width:var(--w,9ch);outline:none;transition:width .35s var(--ease)}
 .gap input::placeholder{color:#c2c2c2}
@@ -45,6 +46,8 @@
 .note__subj b{font-weight:500;color:#000;overflow-wrap:anywhere}
 .note__send .btn{color:#fff;--sl-base:linear-gradient(90deg,#000,#202020 28%,#3b3b3b 52%,#1b1b1b 78%,#000);--sl-hi:rgba(255,255,255,.18);--sl-sweep:rgba(255,255,255,.28)}
 .note__send .btn .btn__label{text-shadow:none}
+/* narrow phones (320-419px): the send slab fits the letter instead of running past the screen edge */
+@media (max-width:419px){.note__paper{padding-left:20px;padding-right:20px}.note__send .btn{width:100%;max-width:100%;justify-content:center;padding:0 calc(var(--cut) + 4px);font-size:.6875rem;letter-spacing:.08em}.note__send .btn .btn__label{white-space:normal;text-align:center;line-height:1.2}}
 .note__send .btn.is-ready{animation:askReady 1.6s var(--ease) 1}
 @keyframes askReady{30%{transform:translateY(-4px)}60%{transform:none}}
 

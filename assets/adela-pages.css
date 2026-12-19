@@ -36,7 +36,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:110;pointer-events:none
 .lead{font-size:clamp(1.02rem,1.25vw,1.2rem);line-height:1.55;letter-spacing:-.01em;max-width:40ch;text-wrap:pretty}
 .ix{font-size:.8em;font-variant-numeric:tabular-nums;color:var(--mist);min-width:1.6em}
 .light{background:var(--ivory);color:var(--navy);--copper:#000;--copper-hi:#2b2b2b;--mist:#6a6a6a}
-.light .mute{color:#9b9b9b}
+.light .mute{color:#8a8a8a}
 
 /* char roll */
 .roll{display:inline-grid;overflow:hidden;vertical-align:top}
@@ -727,7 +727,7 @@ section.light{overflow:hidden}
 .rx-card__k{margin:0;font-size:.625rem;letter-spacing:.32em;text-transform:uppercase;color:#6a6a6a}
 .rx-card__list{list-style:none;margin:0;padding:0;font-size:clamp(1.4rem,2.6vw,2.4rem);font-weight:500;letter-spacing:-.04em;line-height:1.1}
 .rx-card__list li{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-top:1px solid #e3e3e3}
-.rx-card__list span{font-size:.6875rem;letter-spacing:.14em;color:#9a9a9a;min-width:3.2em}
+.rx-card__list span{font-size:.6875rem;letter-spacing:.14em;color:#767676;min-width:3.2em}
 .rx-card__p{margin:0;max-width:44ch;font-size:1rem;line-height:1.45}
 /* evening to night while the picture holds still */
 .rx-dusk{height:220vh}
