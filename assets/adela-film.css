@@ -1,0 +1,34 @@
+/* Adela Holdings: the brand film. Optional, never forced; opens through a slit cut along the A's crossbar. */
+.film-open{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:inherit;font-size:.9375rem;font-weight:500;letter-spacing:-.005em;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+.film-open i{position:relative;width:34px;height:34px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;transition:transform .6s cubic-bezier(.2,.75,.15,1),background-color .3s,color .3s}
+.film-open i::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.film-open:hover i{transform:scale(1.12)}
+.film{position:fixed;inset:0;z-index:140;display:none;color:#fff;font-family:"Host Grotesk Variable","Host Grotesk","Helvetica Neue",Arial,sans-serif;--g:clamp(20px,4vw,64px)}
+.film.is-on{display:block}
+.film__veil{position:absolute;inset:0;background:rgba(0,0,0,.0)}
+.film__line{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:#fff;transform:scaleX(0);transform-origin:50% 50%}
+.film__stage{position:absolute;inset:0;background:#000;clip-path:inset(50% 0 50% 0)}
+.film__stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.film__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.0}
+.film__top,.film__bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:18px;padding:0 var(--g);opacity:0;transition:opacity .45s}
+.film__top{top:0;height:76px;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,0))}
+.film__bar{bottom:0;padding-top:22px;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.film.is-ready .film__top,.film.is-ready .film__bar{opacity:1}
+.film.is-ready.is-idle .film__top,.film.is-ready.is-idle .film__bar{opacity:0}
+.film.is-idle{cursor:none}
+.film__k{font-size:.6875rem;letter-spacing:.42em;text-transform:uppercase;color:#9a9a9a}
+.film__btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 4px;font:inherit;font-size:.8125rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:none;border:0;cursor:pointer}
+.film__btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.film__btn:focus-visible,.film__track:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.film__track{position:relative;flex:1;height:44px;cursor:pointer;display:flex;align-items:center;touch-action:none}
+.film__track::before{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.3)}
+.film__fill{position:absolute;left:0;height:2px;width:100%;background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}
+.film__time{font-variant-numeric:tabular-nums;font-size:.8125rem;color:#9a9a9a;min-width:10ch;text-align:right}
+.film__note{font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:#9a9a9a}
+@media (max-width:719px){.film__note,.film__time{display:none}.film__bar{gap:8px}.film__btn span{display:none}}
+.film__top{gap:18px}.film__top .film__k{flex:1}.film__go{text-decoration:none}.film__go[hidden]{display:none}
+/* the aperture glimpse */
+.film-glimpse{position:fixed;z-index:120;width:150px;height:130px;margin-left:-75px;transform:translateY(-100%) scale(.2);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#000 center/cover no-repeat;clip-path:polygon(50% 0,100% 100%,0 100%);transition:transform .55s cubic-bezier(.2,.75,.15,1),opacity .3s}
+.film-glimpse.is-below{transform:scale(.2);transform-origin:50% 0}
+.film-glimpse.is-on{opacity:1;transform:translateY(-100%) scale(1)}
+.film-glimpse.is-below.is-on{transform:scale(1)}
