@@ -113,7 +113,15 @@ export function bindMedia(box) {
   }), { threshold: 0.15 }).observe(box);
 }
 $$('[data-media]').forEach(bindMedia);
-document.addEventListener('visibilitychange', () => { if (document.hidden) $$('video').forEach(v => v.pause()); });
+/* leaving the tab pauses every film; coming back resumes exactly the ones that were playing and are still on screen
+   (films a scene is scrubbing stay paused, as the scene left them, and a film someone paused stays paused) */
+let resumeSet = [];
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resumeSet = $$('video').filter(v => !v.paused); resumeSet.forEach(v => v.pause()); return; }
+  const seen = v => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  resumeSet.forEach(v => { if (v.paused && v.isConnected && seen(v)) { const p = v.play(); if (p) p.catch(() => {}); } });
+  resumeSet = [];
+});
 
 /* ---------- 1. portal: the field's own piece of the A is the window; scroll walks through it ---------- */
 function portal(sec) {

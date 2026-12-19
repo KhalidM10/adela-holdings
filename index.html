@@ -16,7 +16,11 @@
 <link rel="stylesheet" href="assets/adela-film.css">
 <link rel="stylesheet" href="assets/adela-home.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script>document.documentElement.classList.add('js','pre-land');if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+<script>document.documentElement.classList.add('js','pre-land');if('scrollRestoration' in history)history.scrollRestoration='manual';
+/* fail open: whatever fails (a CDN library, WebGL, a script error), the page, its navigation and its scroll are never left behind the loader */
+(function(){var t0=Date.now(),W=window;W.__adelaOpen=function(){if(W.__adelaBooted)return;W.__adelaBooted=1;var d=document,r=d.documentElement;r.classList.remove('pre-land');r.classList.add('boot-open');var l=d.querySelector('.loader');if(l)l.remove();var h=d.querySelector('.hero');if(h)h.classList.add('is-in');try{if(W.__adelaRelease)W.__adelaRelease();}catch(e){}};
+addEventListener('error',function(e){if(!W.__adelaBooted&&!(e&&e.target&&e.target!==W))W.__adelaErr=1;});
+(function check(){if(W.__adelaBooted)return;var t=Date.now()-t0;if((W.__adelaErr&&!W.__adelaAlive&&t>1500)||(!W.__adelaAlive&&t>8000)||t>20000){W.__adelaOpen();return;}setTimeout(check,500);})();})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Adela Holdings Limited","email":"info@adelaholdings.co.ke","telephone":["+254715111116","+254722470949"],"address":{"@type":"PostalAddress","streetAddress":"The Arch Place, Nyangumi Road","postOfficeBoxNumber":"6392","postalCode":"00100","addressLocality":"Nairobi","addressCountry":"KE"},"description":"Holding company working in four fields: investment, agricultural supply, engineering contracting and IT consultancy."}
 </script>
@@ -281,7 +285,7 @@ a:hover .roll>span+span i,button:hover .roll>span+span i{transform:none}
 .sheet__pic{display:flex;flex-direction:column;min-height:0;margin:calc(var(--u) * 16px) 0 calc(var(--u) * 14px)}
 .sheet__frame{display:block;position:relative;height:calc(var(--u) * 210px);overflow:hidden;background:#e4e4e1}
 .sheet__frame img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.04);transform:scale(var(--pz,1.1));transform-origin:50% 62%}
-.sheet__pic figcaption{display:flex;justify-content:space-between;margin-top:calc(var(--u) * 7px);font-size:calc(var(--u) * 7.5px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a}
+.sheet__pic figcaption{display:flex;justify-content:space-between;margin-top:calc(var(--u) * 7px);font-size:calc(var(--u) * 7.5px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#6b6b6b}
 .biz.is-desk .sheet__pic{flex:1}
 .biz.is-desk .sheet__frame{flex:1;height:auto;min-height:calc(var(--u) * 120px)}
 .biz.is-desk .sheet__frame img{will-change:transform}
@@ -703,9 +707,11 @@ html{scrollbar-width:thin;scrollbar-color:#8a8a8a #000}
 body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
 @media (min-width:900px){body{font-size:1.0625rem}}
 .kk{font-size:.6875rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--mist);margin:0 0 22px;line-height:1.4}
-.light .kk{color:#7a7a7a}
+.light .kk{color:#767676}
+.reviews.light .kk{color:#666666}
 .mute{color:var(--mist)}
-.light .mute{color:#9b9b9b}
+.light .mute{color:#8a8a8a}
+.reviews.light .mute{color:#808080}
 .h2{font-size:clamp(2.05rem,4.3vw,4.5rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
 .lead{font-family:var(--f);font-size:clamp(1.02rem,1.25vw,1.2rem);font-weight:400;line-height:1.55;letter-spacing:-.01em;max-width:40ch}
 .hero__title{font-weight:420;letter-spacing:-.06em}
@@ -830,7 +836,7 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
 .gl-live .op__in{position:absolute;left:var(--g);right:var(--g);top:calc(var(--nav-h) + 15vh);will-change:transform}
 .op__h{font-size:clamp(2.9rem,7.2vw,8.2rem);font-weight:450;letter-spacing:-.058em;line-height:.97;max-width:11ch;color:#000;text-shadow:calc(var(--ca,0) * -1px) 0 rgba(255,0,72,.42),calc(var(--ca,0) * 1px) 0 rgba(0,150,255,.42)}
 .op__l{display:block}
-.op__l--m{color:#a6a6a6}
+.op__l--m{color:#8a8a8a}
 .op__p{margin:clamp(30px,5.5vh,64px) 0 0 auto;max-width:31ch;font-size:clamp(1.12rem,1.65vw,1.6rem);font-weight:450;line-height:1.36;letter-spacing:-.025em;color:#000}
 @media (max-width:719px){
   .gl-live .op__in{top:calc(var(--nav-h) + 7vh)}
@@ -1254,7 +1260,7 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
       <div class="reach__top"><h2 class="kk" id="ct-title">Contact</h2><p class="reach__clock"><i aria-hidden="true"></i><span>Nairobi</span> <b data-clock>EAT</b></p></div>
       <div class="reach__grid">
         <div class="reach__cell"><span class="reach__n" aria-hidden="true">01</span><p class="reach__k">Write</p><a class="reach__v" href="mailto:info@adelaholdings.co.ke" data-cursor="Write">info@adelaholdings.co.ke</a><div class="reach__acts"><a href="mailto:info@adelaholdings.co.ke">Email us</a><a href="#enquiry">Draft an enquiry</a></div></div>
-        <div class="reach__cell"><span class="reach__n" aria-hidden="true">02</span><p class="reach__k">Call or WhatsApp</p><a class="reach__v" href="tel:+254715111116">+254 715 111 116</a><a class="reach__v" href="tel:+254722470949">+254 722 470 949</a><div class="reach__acts"><a href="https://wa.me/254715111116" target="_blank" rel="noopener" aria-label="WhatsApp +254 715 111 116"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.4 6.4 0 0 0-5.5 9.7L1.6 14.4l3.2-.9A6.4 6.4 0 1 0 8 1.6Z"/></svg>WhatsApp 116</a><a href="https://wa.me/254722470949" target="_blank" rel="noopener" aria-label="WhatsApp +254 722 470 949"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.4 6.4 0 0 0-5.5 9.7L1.6 14.4l3.2-.9A6.4 6.4 0 1 0 8 1.6Z"/></svg>WhatsApp 949</a></div></div>
+        <div class="reach__cell"><span class="reach__n" aria-hidden="true">02</span><p class="reach__k">Call or WhatsApp</p><a class="reach__v" href="tel:+254715111116">+254 715 111 116</a><a class="reach__v" href="tel:+254722470949">+254 722 470 949</a><div class="reach__acts"><a href="https://wa.me/254715111116" target="_blank" rel="noopener" aria-label="WhatsApp 116, +254 715 111 116"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.4 6.4 0 0 0-5.5 9.7L1.6 14.4l3.2-.9A6.4 6.4 0 1 0 8 1.6Z"/></svg>WhatsApp 116</a><a href="https://wa.me/254722470949" target="_blank" rel="noopener" aria-label="WhatsApp 949, +254 722 470 949"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.4 6.4 0 0 0-5.5 9.7L1.6 14.4l3.2-.9A6.4 6.4 0 1 0 8 1.6Z"/></svg>WhatsApp 949</a></div></div>
         <div class="reach__cell"><span class="reach__n" aria-hidden="true">03</span><p class="reach__k">Visit</p><a class="reach__v" href="#nairobi">The Arch Place, Kilimani</a><p class="reach__s">Corner of Nyangumi Road and Turbo Road, Nairobi</p><div class="reach__acts"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Arch%20Place%2C%20Nyangumi%20Road%2C%20Nairobi" target="_blank" rel="noopener">Directions</a><a href="#nairobi">See the map</a></div></div>
       </div>
     </div>
@@ -1301,6 +1307,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const G = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
 const live = !reduce && !!(G && ST);
+const safe = (name, f) => { try { return f(); } catch (e) { console.warn('adela: ' + name, e); } };
 const isMobile = () => innerWidth < 720;
 const C = { navy: '#000000', copper: '#FFFFFF', hi: '#D2D2D2', ivory: '#FFFFFF' };
 const CU = a => `rgba(255,255,255,${a})`, IV = a => `rgba(255,255,255,${a})`;
@@ -1359,6 +1366,7 @@ if (!reduce && window.Lenis) {
   else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
   lenis.stop();
 }
+window.__adelaRelease = () => { if (lenis) lenis.start(); };
 const scrollToY = (y, d) => { if (lenis) lenis.scrollTo(y, { duration: d || 1.8, force: true }); else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); };
 const anchorTargets = {};
 function resolveY(hash) {
@@ -1372,6 +1380,7 @@ function jumpTo(hash) { const y = resolveY(hash); if (y == null) return; if (len
 const LABELS = { top: 'Adela Holdings', businesses: 'What we do', approach: 'How we work', partners: 'Partners', nairobi: 'Find us', contact: 'Contact', investment: 'Investment', agriculture: 'Agricultural supply', engineering: 'Engineering', technology: 'IT consultancy' };
 let curtainBusy = false;
 async function curtainTo(hash) {
+  if (!G) { closeMenu(false); jumpTo(hash); return; }
   if (curtainBusy) return; curtainBusy = true;
   const el = $('.curtain'), cols = $$('.curtain i'), lab = $('.curtain__label span'), mk = $('.curtain__label .lgm');
   lab.textContent = LABELS[hash.slice(1)] || '';
@@ -2731,20 +2740,29 @@ void main(){
 function opening(S) {
   const pin = $('.frame__pin'), cv = $('.op__gl'), rev = $('.frame__reveal'), inn = $('.op__in');
   if (!cv || !rev || !inn) return;
-  let g = null; const U = {};
-  try {
-    g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
-    if (g) {
-      const sh = (t, src) => { const o = g.createShader(t); g.shaderSource(o, src); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; };
-      const pr = g.createProgram();
-      g.attachShader(pr, sh(g.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }'));
-      g.attachShader(pr, sh(g.FRAGMENT_SHADER, OP_FRAG));
-      g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error('link'); g.useProgram(pr);
-      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
-      const loc = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
-      ['uRes', 'uR', 'uPre', 'uDk', 'uT', 'uCell', 'uK', 'uCA', 'uZ'].forEach(n => { U[n] = g.getUniformLocation(pr, n); });
-    }
-  } catch (e) { console.warn('opening', e); g = null; }
+  let g = null, gc = null; const U = {};
+  // the program is built on the context, and rebuilt on it if the GPU drops it and gives it back
+  const setup = () => {
+    g = null;
+    try {
+      if (!gc || gc.isContextLost()) return;
+      const g0 = gc;
+      const sh = (t, src) => { const o = g0.createShader(t); g0.shaderSource(o, src); g0.compileShader(o); if (!g0.getShaderParameter(o, g0.COMPILE_STATUS)) throw new Error(g0.getShaderInfoLog(o)); return o; };
+      const pr = g0.createProgram();
+      g0.attachShader(pr, sh(g0.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }'));
+      g0.attachShader(pr, sh(g0.FRAGMENT_SHADER, OP_FRAG));
+      g0.linkProgram(pr); if (!g0.getProgramParameter(pr, g0.LINK_STATUS)) throw new Error('link'); g0.useProgram(pr);
+      g0.bindBuffer(g0.ARRAY_BUFFER, g0.createBuffer()); g0.bufferData(g0.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g0.STATIC_DRAW);
+      const loc = g0.getAttribLocation(pr, 'p'); g0.enableVertexAttribArray(loc); g0.vertexAttribPointer(loc, 2, g0.FLOAT, false, 0, 0);
+      ['uRes', 'uR', 'uPre', 'uDk', 'uT', 'uCell', 'uK', 'uCA', 'uZ'].forEach(n => { U[n] = g0.getUniformLocation(pr, n); });
+      g = g0; if (cv.width) g.viewport(0, 0, cv.width, cv.height);
+    } catch (e) { console.warn('opening', e); g = null; }
+  };
+  try { gc = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); } catch (e) { gc = null; }
+  setup();
+  // context loss: keep the DOM reveal on screen (the same picture the aperture opens onto) until the program is back
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); g = null; state = ''; }, false);
+  cv.addEventListener('webglcontextrestored', () => { setup(); state = ''; }, false);
   const K = 0.42, BAND = 0.34, J = 0.16, ZM = 0.35;
   let W = 1, H = 1, cell = 0.06, Rmax = 1, diag = 1, mob = false, state = '';
   const size = () => {
@@ -2769,7 +2787,8 @@ function opening(S) {
     }
     state = 'mid';
     const P = clamp((o - 0.08) / 0.92), e = P * P * (3 - 2 * P), Z = 1 + ZM * e, R = lerp(-0.3, Rmax, e);
-    if (!g) { rev.style.visibility = 'visible'; rev.dataset.full = '1'; rev.style.opacity = smooth(0.15, 0.75, o).toFixed(3); return; }
+    if (!g) { if (cv.style.visibility !== 'hidden') cv.style.visibility = 'hidden'; rev.style.visibility = 'visible'; rev.dataset.full = '1'; rev.style.opacity = smooth(0.15, 0.75, o).toFixed(3); return; }
+    if (rev.style.opacity) rev.style.opacity = '';
     if (cv.style.visibility !== 'visible') cv.style.visibility = 'visible';
     g.uniform2f(U.uRes, cv.width, cv.height); g.uniform1f(U.uR, R); g.uniform1f(U.uPre, smooth(0, 0.2, o)); g.uniform1f(U.uDk, smooth(0.2, 0.3, o)); g.uniform1f(U.uT, (now - t0) / 1000);
     g.uniform1f(U.uCell, cell); g.uniform1f(U.uK, K); g.uniform1f(U.uCA, (mob ? 0.022 : 0.03) * Math.sin(Math.PI * e)); g.uniform1f(U.uZ, Z);
@@ -2823,6 +2842,7 @@ const counter = () => { shown = lerp(shown, target, 0.12); if (lgFill) lgFill.st
 if (loader && !reduce) requestAnimationFrame(counter);
 const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
 const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 900));
+window.__adelaAlive = 1;   // every top-level part of this script ran: from here the boot below owns the loader exit
 
 (async () => {
   await fontsReady; target = 70;
@@ -2834,41 +2854,45 @@ const minWait = new Promise(r => setTimeout(r, reduce ? 0 : 900));
   target = 100;
   await minWait;
   window.scrollTo(0, 0);
-  if (gl) buildFrame(gl);
-  splitReveals();
-  stories();
-  bizSection();
-  clients(); leader(); reviews();
-  if (live) { stack(); }
-  partners();
-  ask(); faq(); lines();
-  chapters();
-  findUs();
-  footer();
-  proximity(heroChars, { w0: 420, w1: 700, radius: 240, active: () => window.scrollY < innerHeight * 0.5 });
-  wayfinder();
-  footSheen();
-  if (live) ST.refresh();
-  if (gl) gl.measure();
-  navTheme();
+  if (gl) safe('frame', () => buildFrame(gl));
+  safe('reveals', splitReveals);
+  safe('stories', stories);
+  safe('businesses', bizSection);
+  safe('clients', clients); safe('leader', leader); safe('reviews', reviews);
+  if (live) safe('stack', stack);
+  safe('partners', partners);
+  safe('ask', ask); safe('faq', faq); safe('lines', lines);
+  safe('chapters', chapters);
+  safe('find us', findUs);
+  safe('footer', footer);
+  safe('proximity', () => proximity(heroChars, { w0: 420, w1: 700, radius: 240, active: () => window.scrollY < innerHeight * 0.5 }));
+  safe('wayfinder', wayfinder);
+  safe('sheen', footSheen);
+  if (live) safe('refresh', () => ST.refresh());
+  if (gl) safe('measure', () => gl.measure());
+  safe('nav', navTheme);
   const hero = $('.hero');
   const go = () => {
+    window.__adelaBooted = 1;
     hero.classList.add('is-in');
-    if (gl && live) G.to(gl.S, { intro: 0, duration: 2.4, ease: 'expo.out' });
+    if (gl && live) safe('intro', () => G.to(gl.S, { intro: 0, duration: 2.4, ease: 'expo.out' }));
     else if (gl) gl.S.intro = 0;
     if (lenis) lenis.start();
   };
+  if (window.__adelaBooted) { go(); return; }          // the watchdog already opened the page
   if (!loader || reduce) { if (loader) loader.remove(); root.classList.remove('pre-land'); go(); return; }
   await new Promise(r => setTimeout(r, 220));
   // the mark leaves the loader and settles exactly where the corner logo sits
   const fly = $('.loader__logo'), dock = $('.nav .brand__mark'), a = fly.getBoundingClientRect(), d = dock.getBoundingClientRect();
+  const dx = d.left + d.width / 2 - (a.left + a.width / 2), dy = d.top + d.height / 2 - (a.top + a.height / 2), k = d.width / a.width;
   fly.style.animation = 'none';
-  G.to(fly, { x: d.left + d.width / 2 - (a.left + a.width / 2), y: d.top + d.height / 2 - (a.top + a.height / 2), scale: d.width / a.width, duration: 1.15, ease: 'expo.inOut' });
+  if (G) G.to(fly, { x: dx, y: dy, scale: k, duration: 1.15, ease: 'expo.inOut' });
+  else if (fly.animate) fly.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 1150, easing: 'cubic-bezier(.87,0,.13,1)', fill: 'forwards' });
   loader.classList.add('is-out');
   setTimeout(go, 380);
   setTimeout(() => { root.classList.remove('pre-land'); }, 1150);
   setTimeout(() => loader.remove(), 1300);
-})();
+})().catch(e => { console.warn('adela: boot', e); if (window.__adelaOpen) window.__adelaOpen(); });
 </script>
 <script type="module" src="assets/adela-film.js"></script>
 <script type="module" src="assets/adela-home.js"></script>

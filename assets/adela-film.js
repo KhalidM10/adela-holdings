@@ -68,8 +68,11 @@ function build() {
   el.addEventListener('keydown', e => {
     if (e.key === ' ' && e.target === el) { e.preventDefault(); v.paused ? v.play() : v.pause(); }
     if (e.key === 'Tab') {
-      const f = [...el.querySelectorAll('button,[tabindex="0"]')], a = f[0], z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      // every focusable control in the dialog, the Explore link included; focus never leaves it
+      const f = [...el.querySelectorAll('a[href]:not([hidden]),button:not([hidden]),[tabindex="0"]')].filter(x => x.getClientRects().length), a = f[0], z = f[f.length - 1];
+      if (!f.length) return;
+      if (!el.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+      else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   });
@@ -122,6 +125,15 @@ function close() {
     window.scrollTo(0, scrollY0);
     if (lenis) lenis.scrollTo(scrollY0, { immediate: true, force: true });
     if (opener && opener.focus) opener.focus({ preventScroll: true });
+    // if the button that opened the film is no longer focusable (the menu closed behind it, a desk seal hid again),
+    // land on the control that leads back to it: the menu button, or the nearest link beside the seal
+    if (opener && document.activeElement !== opener) {
+      const near = opener.closest('figure,section');
+      const shown = x => x !== opener && x.getClientRects().length && (x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : getComputedStyle(x).visibility !== 'hidden');
+      const pool = near ? [...near.querySelectorAll((opener.dataset.film ? `a[href*="${opener.dataset.film}"],` : '') + 'a[href],button')] : [];
+      const alt = (opener.closest('.menu') && document.querySelector('.nav__menu')) || pool.find(shown);
+      if (alt) alt.focus({ preventScroll: true });
+    }
     busy = false;
   };
   if (!G || reduce) { done(); return; }
