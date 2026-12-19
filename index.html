@@ -1296,6 +1296,15 @@ body{font-size:1rem;line-height:1.55;letter-spacing:-.006em;font-feature-setting
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 <script type="module">
+/* one coordinated frame (assets/adela-frame.js); if that file cannot load, a plain stand-in keeps every loop running */
+let AF;
+try { AF = (await import('./assets/adela-frame.js')).default; }
+catch (e) {
+  console.warn('adela: frame scheduler unavailable', e);
+  const T = []; const f = t => { T.forEach(k => { if (!k.asleep && k.read) k.read(t); }); T.forEach(k => { if (!k.asleep && k.write) k.write(t, 16); }); requestAnimationFrame(f); }; requestAnimationFrame(f);
+  AF = { tier: 0, reduce: false, pick: a => a[0], onTier() {}, renderer() {}, video() {}, poke() {},
+    add(n, sp) { const k = { read: sp.read, write: sp.write || sp.run, asleep: !!sp.asleep }; T.push(k); return { wake() { k.asleep = false; }, sleep() { k.asleep = true; }, remove() {}, get awake() { return !k.asleep; } }; } };
+}
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -1344,15 +1353,21 @@ $$('.btn').forEach(b => b.addEventListener('pointermove', e => { const r = b.get
 /* letters that lean towards the cursor */
 function proximity(els, o) {
   if (!fine || reduce || !els.length) return;
-  let mx = -9999, my = -9999; addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  const st = els.map(() => 0);
-  const loop = () => {
-    requestAnimationFrame(loop); if (!o.active()) return;
-    const rs = els.map(e => e.getBoundingClientRect());
-    rs.forEach((r, i) => { const d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my); st[i] += (Math.max(0, 1 - d / o.radius) - st[i]) * 0.14; });
-    els.forEach((e, i) => { const v = st[i]; e.style.fontWeight = Math.round(o.w0 + (o.w1 - o.w0) * v); e.style.color = v > 0.02 ? `color-mix(in srgb, var(--copper-hi) ${Math.round(v * 100)}%, var(--ivory))` : ''; });
-  };
-  loop();
+  let mx = -9999, my = -9999;
+  const st = els.map(() => 0), memo = els.map(() => ['', '']); let rs = null, fresh = true;
+  // a secondary effect: full rate on tier 0, every other frame on tier 1, ~20 fps on tier 2; sleeps when the letters have settled
+  const h = AF.add('hero-letters', { priority: 'normal', every: [0, 30, 50],
+    read() { rs = o.active() ? els.map(e => e.getBoundingClientRect()) : null; },
+    write() {
+      if (!rs) { h.sleep(); return; }
+      let moving = false;
+      rs.forEach((r, i) => { const d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my), to = Math.max(0, 1 - d / o.radius), nv = st[i] + (to - st[i]) * 0.14; if (Math.abs(nv - st[i]) > 0.0015) moving = true; st[i] = nv; });
+      els.forEach((e, i) => { const v = st[i], w = String(Math.round(o.w0 + (o.w1 - o.w0) * v)), c = v > 0.02 ? `color-mix(in srgb, var(--copper-hi) ${Math.round(v * 100)}%, var(--ivory))` : ''; if (w !== memo[i][0]) { e.style.fontWeight = w; memo[i][0] = w; } if (c !== memo[i][1]) { e.style.color = c; memo[i][1] = c; } });
+      if (!moving && !fresh) h.sleep(); fresh = false;
+    } });
+  const wake = () => { fresh = true; h.wake(); };
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; wake(); }, { passive: true });
+  addEventListener('scroll', wake, { passive: true });
 }
 const heroChars = [];
 $$('.hero__w > span').forEach(sp => { const t = sp.textContent; sp.textContent = ''; [...t].forEach(c => { const e = document.createElement('span'); e.className = 'pc'; e.textContent = c === ' ' ? '\u00a0' : c; sp.appendChild(e); heroChars.push(e); }); });
@@ -1484,8 +1499,11 @@ if (fine && !reduce) {
   let x = -100, y = -100, rx = -100, ry = -100;
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.classList.remove('is-hidden'); });
   document.addEventListener('pointerleave', () => cur.classList.add('is-hidden'));
-  const loop = () => { rx = lerp(rx, x, 0.16); ry = lerp(ry, y, 0.16); dot.style.transform = `translate(${x}px,${y}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
-  loop();
+  const cursorTask = AF.add('cursor', { priority: 'critical', write() {
+    rx = lerp(rx, x, 0.16); ry = lerp(ry, y, 0.16); dot.style.transform = `translate(${x}px,${y}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
+    if (Math.abs(rx - x) < 0.1 && Math.abs(ry - y) < 0.1) cursorTask.sleep();
+  } });
+  addEventListener('pointermove', () => cursorTask.wake(), { passive: true });
   let overL = null, ext = null;
   document.addEventListener('pointerover', e => {
     const l = e.target.closest('[data-cursor]'), a = e.target.closest('a,button'); overL = l;
@@ -1595,7 +1613,6 @@ function bizSection() {
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) DK.dirty = true; }, { rootMargin: '25% 0px' }).observe(sec);
   let lastU = -1;
   const tick = () => {
-    requestAnimationFrame(tick);
     if (!vis || (DK.u === lastU && !DK.dirty)) return;
     if (DK.u !== lastU) { DK.moving = true; clearTimeout(DK.rest); DK.rest = setTimeout(() => { DK.moving = false; DK.dirty = true; }, 160); }
     lastU = DK.u; DK.dirty = false;
@@ -1620,9 +1637,10 @@ function bizSection() {
       const [x, y, k] = deskProj(s, g, DESK.P[i][0] - DESK.PW / 2, DESK.P[i][1] + DESK.PH / 2);
       sh.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(k / base.k).toFixed(4)})`;
     });
+    window.__adelaDeskField = s.field;
     if (DK.render) DK.render(s, g);
   };
-  requestAnimationFrame(tick);
+  AF.add('desk', { priority: 'high', write: tick });
   if (DK.three) { try { initDesk(DK.three); } catch (e) { console.warn('desk', e); } }
 }
 
@@ -1635,8 +1653,18 @@ function initDesk(THREE) {
   r.setClearColor(0x000000, 1);
   // one steady resolution: switching between a light and a sharp one as the camera moved and rested
   // resized the canvas at every start and stop, and the whole table visibly popped (a blink on the way in and out)
-  const fit = () => { const p = DK.pin; r.setPixelRatio(Math.min(devicePixelRatio || 1, mob ? 1 : 1.25)); r.setSize(p.clientWidth, p.clientHeight, false); };
+  const deskPR = () => Math.min(devicePixelRatio || 1, mob ? AF.pick([1, 0.9, 0.8]) : AF.pick([1.25, 1.1, 1]));
+  const fit = () => { const p = DK.pin; r.setPixelRatio(deskPR()); r.setSize(p.clientWidth, p.clientHeight, false); };
   fit(); addEventListener('resize', () => { fit(); DK.dirty = true; });
+  // a new tier changes the desk's resolution only while the desk is off screen, so the table never visibly pops
+  let deskPRWant = 0;
+  AF.onTier(() => { deskPRWant = deskPR(); });
+  let deskOff = false;
+  AF.add('desk-quality', { priority: 'low', every: 500,
+    read() { if (deskPRWant) { const b = sec.getBoundingClientRect(); deskOff = b.bottom < -innerHeight * 0.3 || b.top > innerHeight * 1.3; } },
+    write() { if (deskPRWant && deskOff) { fit(); DK.dirty = true; deskPRWant = 0; } } });
+  AF.renderer('desk', r);
+  r.domElement.addEventListener('webglcontextrestored', () => { const old = scene.environment; const pg = new THREE.PMREMGenerator(r); scene.environment = pg.fromScene(studioScene(THREE), 0.02).texture; pg.dispose(); if (old) old.dispose(); r.shadowMap.needsUpdate = true; DK.dirty = true; });
   r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
@@ -2019,8 +2047,7 @@ function findUs() {
   ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.7, onUpdate: s => { p = s.progress; }, onRefresh: s => { lay(); p = s.progress; } });
   anchorTargets.nairobi = () => sec.getBoundingClientRect().top + window.scrollY;
   G.from($$('.pl-panel > *'), { y: 34, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: sec, start: 'top 70%', once: true } });
-  const loop = () => { requestAnimationFrame(loop); if (vis && !document.hidden && p !== lastP) { lastP = p; draw(); } };
-  requestAnimationFrame(loop);
+  AF.add('map', { priority: 'normal', write() { if (vis && !document.hidden && p !== lastP) { lastP = p; draw(); } } });
   addEventListener('resize', lay);
 }
 
@@ -2102,8 +2129,7 @@ function clients() {
   if (live) { ST.addEventListener('refreshInit', layout); ST.addEventListener('refresh', place); }
   addEventListener('resize', () => { layout(); place(); });
   if (document.fonts) document.fonts.ready.then(() => { layout(); place(); });
-  const loop = () => { requestAnimationFrame(loop); upd(); };
-  requestAnimationFrame(loop);
+  AF.add('questions', { priority: 'normal', write: upd });
 }
 
 /* the portrait's lower edge breaks into triangles, like the opening */
@@ -2306,7 +2332,6 @@ function chapters() {
   const cachePos = () => { POS.clear(); [frameEl, ...LIGHT.flatMap(L => [L.s, L.to]), ...SHEETS.flatMap(sh => [sh.inn, sh.out])].forEach(el => { if (el && !POS.has(el)) POS.set(el, [docTop(el), el.offsetHeight]); }); last = -1; };
   cachePos(); ST.addEventListener('refresh', cachePos); addEventListener('load', cachePos);
   const tick = () => {
-    requestAnimationFrame(tick);
     const sy = window.scrollY, H = innerHeight;
     if (sy === last && !(window.__GLS && window.__GLS.zoom > 0.9 && window.__GLS.zoom < 1)) return;
     last = sy;
@@ -2356,7 +2381,7 @@ function chapters() {
       }
     } else if (card.style.visibility !== 'hidden') card.style.visibility = 'hidden';
   };
-  requestAnimationFrame(tick);
+  AF.add('sections', { priority: 'critical', write: tick });
   addEventListener('resize', () => { last = -1; WH = 0; });
 }
 
@@ -2559,17 +2584,16 @@ async function initGL() {
     let theme = 'dark'; for (const sct of $$('[data-theme]')) { const r = sct.getBoundingClientRect(); if (r.top <= H / 2 && r.bottom > H / 2) { theme = sct.dataset.theme; break; } }
     dimT = ov / area > 0.05 ? (theme === 'light' ? 0.5 : 0.36) : 1;
   }
-  setInterval(measureDim, 250);
+  AF.add('mark-dim', { priority: 'low', every: [250, 330, 500], read: measureDim });
 
   function render(now) {
-    requestAnimationFrame(render);
     if (document.hidden) return;
     const t = (now - t0) / 1000, dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000)); lastNow = now;
     mouse.x = lerp(mouse.x, mouse.tx, 0.05); mouse.y = lerp(mouse.y, mouse.ty, 0.05);
     const sy = window.scrollY; sVel = lerp(sVel, (sy - lastSY) / dt, 0.15); lastSY = sy;
     const bgHidden = S.open > 0.999 && api.frameEnd && sy < api.frameEnd() + H * 0.9 && !darkVisible.has(secEl) && !darkVisible.has(ldEl);
     // touch screens redraw the drifting dust less often
-    if ((darkVisible.size || edgeLive.size) && !bgHidden && now - lastBg > (fine ? 42 : 80)) {
+    if ((darkVisible.size || edgeLive.size) && !bgHidden && now - lastBg > (fine ? AF.pick([42, 56, 84]) : AF.pick([80, 100, 140]))) {
       lastBg = now;
       bgMat.uniforms.uTime.value = t; bgMat.uniforms.uMouse.value.set(mouse.x * 0.5 + 0.5, 1 - (mouse.y * 0.5 + 0.5)); bgMat.uniforms.uLift.value = S.axo;
       dustMat.uniforms.uTime.value = t; dustMat.uniforms.uScroll.value = sy; dustMat.uniforms.uH.value = H;
@@ -2610,7 +2634,8 @@ async function initGL() {
           if (k === 'A') { dx = 0.55; dy = -0.85; }
           const lx = a[0] + dx * L, ly = a[1] + dy * L * 0.8, right = dx < 0;
           li.classList.toggle('is-r', right);
-          const bw = li.offsetWidth, bh = li.offsetHeight;
+          if (!li._bw) { li._bw = li.offsetWidth; li._bh = li.offsetHeight; }
+          const bw = li._bw, bh = li._bh;
           let x = right ? lx - bw - 8 : lx + 8; x = clamp(x, 12, W - bw - 12);
           li.style.transform = `translate(${x}px,${ly - bh / 2}px)`; li.style.opacity = S.labels;
           lines[i].setAttribute('x1', a[0]); lines[i].setAttribute('y1', a[1]); lines[i].setAttribute('x2', lx); lines[i].setAttribute('y2', ly);
@@ -2670,8 +2695,23 @@ async function initGL() {
     if (visible) { group.updateMatrixWorld(true); renderer.render(scene, camera); fgDrawn = true; }
     else if (fgDrawn) { renderer.clear(); fgDrawn = false; }
   }
-  requestAnimationFrame(render);
-  addEventListener('resize', () => { forceFG = 6; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile() ? 1.35 : 1.5)); measure(); });
+  AF.add('mark', { priority: 'high', write: render });
+  const markPR = () => Math.min(devicePixelRatio || 1, isMobile() ? AF.pick([1.35, 1.2, 1]) : AF.pick([1.5, 1.3, 1.1]));
+  const bgPR = () => Math.min(devicePixelRatio || 1, isMobile() ? AF.pick([0.4, 0.34, 0.28]) : AF.pick([0.55, 0.46, 0.38]));
+  const dustN = () => Math.round(ND * AF.pick([1, 0.72, 0.45]));
+  const applyQuality = () => {
+    renderer.setPixelRatio(markPR()); bgR.setPixelRatio(bgPR()); dustMat.uniforms.uPR.value = bgR.getPixelRatio();
+    dG.setDrawRange(0, dustN()); measure(); forceFG = 6; lastBg = 0;
+    labels.forEach(li => { li._bw = 0; });
+  };
+  if (AF.tier) applyQuality();
+  AF.onTier(applyQuality);
+  AF.renderer('silk+dust', bgR); AF.renderer('mark', renderer);
+  // a lost GPU context comes back blank: three.js rebuilds its state, so redraw as soon as it does, even when nothing is moving
+  // the studio reflections live only on the GPU, so they are generated again for the new context
+  renderer.domElement.addEventListener('webglcontextrestored', () => { const old = scene.environment; const pg = new THREE.PMREMGenerator(renderer); scene.environment = pg.fromScene(studioScene(THREE), 0.012).texture; pg.dispose(); if (old) old.dispose(); forceFG = 6; });
+  bgR.domElement.addEventListener('webglcontextrestored', () => { lastBg = 0; });
+  addEventListener('resize', () => { forceFG = 6; renderer.setPixelRatio(markPR()); labels.forEach(li => { li._bw = 0; }); measure(); });
   const api = { S, measure, frameEnd: null };
   window.__GLS = S;
   DK.three = THREE;
@@ -2766,8 +2806,8 @@ function opening(S) {
   };
   const unwarp = w => { if (w <= 0) return 0; const d = 1 - 4 * K * w * w; return d <= 0 ? 9 : (1 - Math.sqrt(d)) / (2 * K * w); };
   const t0 = performance.now();
+  let apDraws = 0;
   const loop = now => {
-    requestAnimationFrame(loop);
     const o = S.open;
     if (o <= 0.0005) { if (state !== 'off') { state = 'off'; cv.style.visibility = 'hidden'; rev.style.visibility = 'hidden'; rev.dataset.full = '0'; } return; }
     if (o >= 0.9995) {
@@ -2781,7 +2821,7 @@ function opening(S) {
     if (cv.style.visibility !== 'visible') cv.style.visibility = 'visible';
     g.uniform2f(U.uRes, cv.width, cv.height); g.uniform1f(U.uR, R); g.uniform1f(U.uPre, smooth(0, 0.2, o)); g.uniform1f(U.uDk, smooth(0.2, 0.3, o)); g.uniform1f(U.uT, (now - t0) / 1000);
     g.uniform1f(U.uCell, cell); g.uniform1f(U.uK, K); g.uniform1f(U.uCA, (mob ? 0.022 : 0.03) * Math.sin(Math.PI * e)); g.uniform1f(U.uZ, Z);
-    g.drawArrays(g.TRIANGLES, 0, 3);
+    g.drawArrays(g.TRIANGLES, 0, 3); apDraws++;
     if (o < 0.3) { if (rev.style.visibility !== 'hidden') rev.style.visibility = 'hidden'; return; }
     rev.style.visibility = 'visible'; rev.dataset.full = '0';
     const k = 1 - smooth(0.3, 1, e);
@@ -2789,7 +2829,8 @@ function opening(S) {
     if (!mob) inn.style.setProperty('--ca', (6 * (1 - smooth(0.35, 0.95, e))).toFixed(1));
   };
   size(); addEventListener('resize', size); if (live) ST.addEventListener('refresh', size);
-  requestAnimationFrame(loop);
+  AF.add('aperture', { priority: 'critical', write: loop });
+  AF.renderer('aperture', { raw: true, get calls() { return apDraws; }, triangles: 1, textures: 0, get live() { return !!g && state === 'mid'; } });
 }
 
 function buildFrame(gl) {

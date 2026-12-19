@@ -1,5 +1,6 @@
 /* Adela Holdings: field pages and capabilities archive.
    Uses the libraries the homepage already loads (GSAP, ScrollTrigger, Lenis). No extra WebGL. */
+import AF from './adela-frame.js';
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -80,8 +81,11 @@ if (fine && !reduce && $('.cursor')) {
   let x = -100, y = -100, rx = -100, ry = -100;
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.classList.remove('is-hidden'); });
   document.addEventListener('pointerleave', () => cur.classList.add('is-hidden'));
-  const loop = () => { rx = lerp(rx, x, 0.16); ry = lerp(ry, y, 0.16); dot.style.transform = `translate(${x}px,${y}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
-  loop();
+  const cursorTask = AF.add('cursor', { priority: 'critical', write() {
+    rx = lerp(rx, x, 0.16); ry = lerp(ry, y, 0.16); dot.style.transform = `translate(${x}px,${y}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
+    if (Math.abs(rx - x) < 0.1 && Math.abs(ry - y) < 0.1) cursorTask.sleep();
+  } });
+  addEventListener('pointermove', () => cursorTask.wake(), { passive: true });
   document.addEventListener('pointerover', e => {
     const l = e.target.closest('[data-cursor]'), a = e.target.closest('a,button');
     cur.classList.toggle('is-label', !!l); cur.classList.toggle('is-link', !!a && !l);
@@ -99,11 +103,19 @@ const cut = el => {
   return (w * Math.min(devicePixelRatio || 1, 2) <= 1000 || (navigator.connection && navigator.connection.saveData)) ? '-m' : '';
 };
 const want = new Set();
+const ambient = new Set();          // ambient films currently allowed to decode
+const waiting = new Set();          // films in view but held back by the decoder budget
+const ambientMax = () => AF.pick([Infinity, 3, 2]);
+const admit = () => { for (const f of waiting) { if (ambient.size >= ambientMax()) break; waiting.delete(f); f(); } };
+AF.onTier(() => admit());
 export function bindMedia(box) {
   const v = $('video', box); if (!v || v._bound) return; v._bound = true;
+  AF.video(v);
   const load = () => { if (v.src) return; v.src = v.dataset.v + cut(box) + '.mp4'; v.load(); };
-  const play = () => { if (reduce) return; load(); const p = v.play(); if (p) p.then(() => box.classList.add('is-playing')).catch(() => {}); };
-  const stop = () => { if (!v.paused) v.pause(); };
+  const start = () => { ambient.add(start); load(); const p = v.play(); if (p) p.then(() => box.classList.add('is-playing')).catch(() => {}); };
+  // scenes that drive a film themselves (data-hold) are never held back
+  const play = () => { if (reduce) return; if (!box.dataset.hold && !ambient.has(start) && ambient.size >= ambientMax()) { waiting.add(start); load(); return; } start(); };
+  const stop = () => { waiting.delete(start); if (!v.paused) v.pause(); if (ambient.delete(start)) admit(); };
   box._play = play; box._stop = stop; box._load = load;
   if (reduce) return;
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(); }), { rootMargin: '60% 0px' }).observe(box);
@@ -293,16 +305,18 @@ function shutters(sec) {
    so nothing flashes when the film takes over. Loads only when the section is close. */
 export function scrubber(box) {
   const v = $('video', box), base = box.dataset.scrub;
-  let target = 0, cur = 0, raf = 0, ready = false, asked = false;
+  let target = 0, cur = 0, ready = false, asked = false;
   const load = () => { if (asked || reduce) return; asked = true; v.preload = 'auto'; v.src = base + cut(box) + '.mp4'; v.load(); };
-  const tick = () => {
-    raf = 0; if (!ready || !v.duration) return;
+  AF.video(v);
+  // a seek is only issued when the previous one has landed, so the decoder is never asked for frames it cannot show
+  const task = AF.add('scrub', { priority: 'high', asleep: true, write() {
+    if (!ready || !v.duration) { task.sleep(); return; }
     cur += (target - cur) * 0.2; if (Math.abs(target - cur) < 0.0006) cur = target;
     const t = cur * (v.duration - 0.05);
     if (!v.seeking && Math.abs(v.currentTime - t) > 0.015) v.currentTime = t;
-    if (cur !== target || v.seeking) raf = requestAnimationFrame(tick);
-  };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    if (cur === target && !v.seeking) task.sleep();
+  } });
+  const kick = () => task.wake();
   v.addEventListener('loadeddata', () => { ready = true; box.classList.add('is-ready'); kick(); });
   v.addEventListener('seeked', kick);
   if (!reduce) new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(box);
