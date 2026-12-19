@@ -1445,10 +1445,12 @@ addEventListener('scroll', () => {
 }, { passive: true });
 function navTheme() {
   const y = 40; let theme = 'dark';
-  for (const s of $$('[data-theme]')) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { theme = s.dataset.theme; break; } }
+  // with the section effect on, the colour comes from washV: skip measuring every section on each scroll event
+  const byWash = root.classList.contains('wash-on') || root.classList.contains('sheets-flow');
+  if (!byWash) for (const s of $$('[data-theme]')) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { theme = s.dataset.theme; break; } }
   const gl = root.classList.contains('gl-live'), rev = $('.frame__reveal');
 
-  if (root.classList.contains('wash-on') || root.classList.contains('sheets-flow')) theme = washV > 0.5 ? 'light' : 'dark';
+  if (byWash) theme = washV > 0.5 ? 'light' : 'dark';
   nav.classList.toggle('is-light', theme === 'light');
   const wy = $('.way'), rl = $('.rail'); if (wy) { wy.classList.toggle('is-light', theme === 'light'); rl.classList.toggle('is-light', theme === 'light'); }
 }
@@ -2246,6 +2248,11 @@ function chapters() {
   document.body.appendChild(cap);
   const capF = cap.querySelector('.sheet-cap__f'), capFR = cap.querySelector('.sheet-cap__fr'), capS = cap.querySelector('.sheet-cap__s'), capG = cap.querySelector('linearGradient');
   let capR = -1, capW = 0;
+  const card = document.createElementNS(NS, 'svg'); card.setAttribute('class', 'sheet-card'); card.setAttribute('aria-hidden', 'true');
+  card.innerHTML = '<path fill-rule="evenodd"/><path fill="none" stroke-width="1"/>'; document.body.appendChild(card);
+  const cardP = card.firstChild, cardS = card.lastChild; let cardKey = '', cardC = '', cardM = 12, cardR = 24;
+  const sizeCard = () => { cardM = Math.round(clamp(innerWidth * 0.03, 10, 28)); cardR = Math.round(clamp(innerWidth * 0.06, 20, 40)); cardKey = ''; };
+  sizeCard(); addEventListener('resize', sizeCard);
   const solid = el => { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); return !!m && (m.length < 4 || +m[3] > 0.6); };
   const drawCap = (r, W) => {
     if (Math.abs(r - capR) < 0.05 && W === capW) return; capR = r; capW = W;
@@ -2270,7 +2277,7 @@ function chapters() {
     ['.enquiry', () => $('.enquiry > .wrap'), '.questions', () => $('.questions > .wrap')],
     ['.questions', () => $('.questions > .wrap'), '.contact', () => $('.contact > .wrap')],
     ['.contact', () => $('.contact > .wrap'), '.foot', () => $('.foot > .wrap')]
-  ].map(([o, ob, i, ib, lt]) => { const light = lt || $(o).classList.contains('light'); return { out: $(o), ob, inn: $(i), ib, light, opaque: solid($(i)), base: o === '.reviews' ? [230, 230, 228] : light ? [255, 255, 255] : [9, 9, 9] }; });
+  ].map(([o, ob, i, ib, lt]) => { const light = lt || $(o).classList.contains('light'), inL = $(i).classList.contains('light'); return { out: $(o), ob, inn: $(i), ib, light, same: light === inL && i !== '.reviews' && o !== '.reviews', opaque: solid($(i)), base: o === '.reviews' ? [230, 230, 228] : light ? [255, 255, 255] : [9, 9, 9] }; });
   const touched = new Set(), clipped = new Set();
   const clearSheets = () => { touched.forEach(el => { el.style.transform = ''; el.style.willChange = ''; }); clipped.forEach(el => { el.style.clipPath = ''; el.style.boxShadow = ''; }); touched.clear(); clipped.clear(); cutKey = ''; };
   let cutKey = '';
@@ -2323,49 +2330,31 @@ function chapters() {
     if (washV < 0.5 && window.__GLS && window.__GLS.open > 0.7) { const pf = pos(frameEl); if (pf[0] + pf[1] - sy > 40) washV = 1; }
     if ((washV > 0.5) !== nav.classList.contains('is-light')) navTheme();
     if (!flow) wcols.style.transform = `translate3d(${(-(sy * 0.06) % 340).toFixed(1)}px,0,0)`;
-    /* the sheet transition: one boundary is ever in play at a time */
-    const tf = new Map(), clips = new Set(); let act = null;
-    for (const sh of SHEETS) {
-      const y = pos(sh.inn)[0] - sy;
-      if (y >= H || y <= 0) continue;
-      const p = 1 - y / H, e = p * p * (3 - 2 * p);
-      const o = sh.ob(), n = sh.ib();
-      if (o) tf.set(o, `translate3d(0,${(p * H * 0.42).toFixed(1)}px,0) scale(${(1 - 0.045 * e).toFixed(4)})`);
-      if (n && !tf.has(n)) tf.set(n, `translate3d(0,${((1 - e) * H * 0.14).toFixed(1)}px,0)`);
-      clips.add(sh.out);
-      clips.add(sh.inn);
-      act = { y, p, light: sh.light, base: sh.base, sh };
-      break;
-    }
-    touched.forEach(el => { if (!tf.has(el)) { el.style.transform = ''; el.style.willChange = ''; touched.delete(el); } });
-    tf.forEach((v, el) => { if (!touched.has(el)) { el.style.willChange = 'transform'; el.style.transformOrigin = '50% 100%'; touched.add(el); } el.style.transform = v; });
-    clipped.forEach(el => { if (!clips.has(el)) { el.style.clipPath = ''; el.style.boxShadow = ''; clipped.delete(el); cutKey = ''; } });
-    clips.forEach(el => { if (!clipped.has(el)) clipped.add(el); });
-    if (act && flow) {
-      const { p, light } = act, quiet = typeof edgeLive !== 'undefined' && edgeLive.size;
-      cutKey = cutKey.startsWith(act.sh.out.className) ? cutKey : '';
-      cutOut(act.sh, Math.round((quiet ? 0 : R0 * (1 - smooth(0.78, 0.99, p))) * 2) / 2);
-      SHEETS.forEach(o => { if (o !== act.sh && o.sd && o.sd[0].style.visibility === 'visible') o.sd.forEach(e => { e.style.visibility = 'hidden'; e.style.opacity = 0; }); });
-      const [d, b] = act.sh.sd;
-      if (d.style.visibility !== 'visible') { d.style.visibility = b.style.visibility = 'visible'; }
-      d.style.opacity = (p * (light ? 0.13 : 0.55)).toFixed(3);
-      b.style.opacity = ((light ? 0.12 : 0.4) * smooth(0, 0.06, p)).toFixed(3);
-    } else if (flow) { shadeOff(); }
-    else if (act) {
-      const { y, p, light, base } = act;
-      if (dim.style.visibility !== 'visible') { dim.style.visibility = band.style.visibility = cap.style.visibility = 'visible'; }
-      // the fillets carry the covered page's colour, dimmed exactly as the dim layer dims it; the curve eases flat as the page arrives
-      const shade = (1 - (1 - (light ? 0.13 : 0.55) * p) * (1 - (light ? 0.12 : 0.4) * smooth(0, 0.06, p))).toFixed(3);
-      if (shade !== lastC) { capF.setAttribute('fill-opacity', shade); capFR.setAttribute('fill-opacity', shade); lastC = shade; }
-      const quiet = typeof edgeLive !== 'undefined' && edgeLive.size, rr = quiet ? 0 : R0 * (1 - smooth(0.78, 0.99, p));
-      cutOut(act.sh, Math.round(rr * 2) / 2);
-      drawCap(rr, cW);
-      cap.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
-      capS.style.opacity = ((1 - smooth(0.7, 0.96, p)) * smooth(0.01, 0.12, p) * (light ? 0.22 : 0.3)).toFixed(3);
-      if (tone !== light) { tone = light; dim.classList.toggle('is-l', light); band.classList.toggle('is-l', light); }
-      dim.style.transform = `translate3d(0,${(y - WH).toFixed(1)}px,0)`; dim.style.opacity = (p * (light ? 0.13 : 0.55)).toFixed(3);
-      band.style.transform = `translate3d(0,${(y - bandH).toFixed(1)}px,0)`; band.style.opacity = ((light ? 0.12 : 0.4) * smooth(0, 0.06, p)).toFixed(3);
-    } else if (dim.style.visibility !== 'hidden') { dim.style.visibility = band.style.visibility = cap.style.visibility = 'hidden'; }
+    /* the arriving section is a card: it rides the scroll 1:1, starts inset with rounded top corners,
+       and widens to full bleed as it fills the screen. The page it covers just scrolls away.
+       One small fixed frame, painted in the covered page's colour, draws the margins and corners. */
+    let act = null;
+    for (const sh of SHEETS) { const y = pos(sh.inn)[0] - sy; if (y < H && y > 0) { act = { y, sh }; break; } }
+    const quiet = typeof edgeLive !== 'undefined' && edgeLive.size;
+    if (act && !quiet) {
+      const { y, sh } = act, p = 1 - y / H, k = 1 - smooth(0.5, 0.97, p);
+      const m = Math.round(cardM * k * 2) / 2, r = Math.round(cardR * k * 2) / 2;
+      if (m < 0.5 && r < 0.5) { if (card.style.visibility !== 'hidden') card.style.visibility = 'hidden'; }
+      else {
+        const W = cW, Hh = H + 2, key = m + '|' + r + '|' + W + '|' + Hh;
+        if (key !== cardKey) {
+          cardKey = key;
+          card.setAttribute('width', W); card.setAttribute('height', Hh); card.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+          cardP.setAttribute('d', `M0 0H${W}V${Hh}H0Z M${m} ${r}A${r} ${r} 0 0 1 ${m + r} 0H${W - m - r}A${r} ${r} 0 0 1 ${W - m} ${r}V${Hh}H${m}Z`);
+          cardS.setAttribute('d', `M${m + 0.5} ${Hh}V${r}A${r - 0.5} ${r - 0.5} 0 0 1 ${m + r} 0.5H${W - m - r}A${r - 0.5} ${r - 0.5} 0 0 1 ${W - m - 0.5} ${r}V${Hh}`);
+        }
+        const c = `rgb(${sh.base.join(',')})`; if (c !== cardC) { cardC = c; cardP.setAttribute('fill', c); card.classList.toggle('is-l', sh.light); }
+        // same colour on both sides: a hairline keeps the card's edge readable, fading as it widens
+        cardS.style.opacity = sh.same ? (k * (sh.light ? 0.14 : 0.22)).toFixed(3) : '0';
+        card.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+        if (card.style.visibility !== 'visible') card.style.visibility = 'visible';
+      }
+    } else if (card.style.visibility !== 'hidden') card.style.visibility = 'hidden';
   };
   requestAnimationFrame(tick);
   addEventListener('resize', () => { last = -1; WH = 0; });
