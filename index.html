@@ -630,6 +630,8 @@ html{scrollbar-width:thin;scrollbar-color:#8a8a8a #000}
 .sheet-corner{position:fixed;left:0;top:0;width:var(--R,48px);height:var(--R,48px);z-index:4;pointer-events:none;visibility:hidden;will-change:transform}
 .sheet-corner.is-l{transform-origin:0 0;background:radial-gradient(circle at 100% 100%,transparent calc(var(--R,48px) - .75px),var(--c,#000) var(--R,48px))}
 .sheet-corner.is-r{transform-origin:100% 0;background:radial-gradient(circle at 0 100%,transparent calc(var(--R,48px) - .75px),var(--c,#000) var(--R,48px))}
+.sheet-shade{position:absolute;left:0;right:0;z-index:60;pointer-events:none;background:#000;opacity:0;visibility:hidden;will-change:opacity}
+.sheet-shade.is-b{background:linear-gradient(rgba(0,0,0,0),#000 calc(100% - var(--R,48px) - 2px),#000)}
 .sheet-edge{height:1px;background:linear-gradient(90deg,rgba(150,150,150,0),rgba(150,150,150,.8) 30%,rgba(170,170,170,1) 50%,rgba(150,150,150,.8) 70%,rgba(150,150,150,0))}
 
 /* page curtain (in-page navigation) */
@@ -1437,7 +1439,7 @@ function navTheme() {
   for (const s of $$('[data-theme]')) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { theme = s.dataset.theme; break; } }
   const gl = root.classList.contains('gl-live'), rev = $('.frame__reveal');
 
-  if (root.classList.contains('wash-on')) theme = washV > 0.5 ? 'light' : 'dark';
+  if (root.classList.contains('wash-on') || root.classList.contains('sheets-flow')) theme = washV > 0.5 ? 'light' : 'dark';
   nav.classList.toggle('is-light', theme === 'light');
   const wy = $('.way'), rl = $('.rail'); if (wy) { wy.classList.toggle('is-light', theme === 'light'); rl.classList.toggle('is-light', theme === 'light'); }
 }
@@ -2221,7 +2223,8 @@ function lightLayer() {
 let washV = 0;
 function chapters() {
   if (!live) return;
-  root.classList.add('wash-on');
+  const flow = !fine;
+  root.classList.add(flow ? 'sheets-flow' : 'wash-on');
   const wash = $('.wash'), wcols = $('.wash .cols'), [wa, wb, wc, wd] = ['.wa', '.wb', '.wc', '.wd'].map(c => $(c, wash));
   const frameEl = $('.frame');
   const LIGHT = [{ s: $('.steps'), to: $('.partners') }, { s: $('.reviews') }, { s: $('.enquiry'), to: $('.questions') }];
@@ -2262,6 +2265,14 @@ function chapters() {
   const touched = new Set(), clipped = new Set();
   const clearSheets = () => { touched.forEach(el => { el.style.transform = ''; el.style.willChange = ''; }); clipped.forEach(el => { el.style.clipPath = ''; el.style.boxShadow = ''; }); touched.clear(); clipped.clear(); cutKey = ''; };
   let cutKey = '';
+  const shadeOf = sh => {
+    if (sh.sd) return sh.sd;
+    if (getComputedStyle(sh.out).position === 'static') sh.out.style.position = 'relative';
+    const d = document.createElement('i'), b = document.createElement('i');
+    d.className = 'sheet-shade'; b.className = 'sheet-shade is-b'; d.setAttribute('aria-hidden', 'true'); b.setAttribute('aria-hidden', 'true');
+    sh.out.appendChild(d); sh.out.appendChild(b); sh.sd = [d, b]; return sh.sd;
+  };
+  const shadeOff = () => { SHEETS.forEach(sh => { if (sh.sd && sh.sd[0].style.visibility === 'visible') sh.sd.forEach(e => { e.style.visibility = 'hidden'; e.style.opacity = 0; }); }); };
   /* the covered page keeps everything above the boundary plus the two corner pieces just below it */
   const cutOut = (sh, r) => {
     const el = sh.out, w = el.offsetWidth, h = pos(sh.inn)[0] - pos(el)[0], k = r.toFixed(1), key = (sh.out.className + w + h + k);
@@ -2269,6 +2280,8 @@ function chapters() {
     el.style.clipPath = r < 0.5 ? 'inset(-200vh 0 0 0)' : `path('M0 -99999H${w}V${(h + r).toFixed(1)}A${k} ${k} 0 0 0 ${(w - r).toFixed(1)} ${h}H${k}A${k} ${k} 0 0 0 0 ${(h + r).toFixed(1)}Z')`;
     el.style.boxShadow = r < 0.5 ? '' : `0 ${Math.ceil(r) + 1}px 0 0 rgb(${sh.base.join(',')})`;
     if (sh.opaque) sh.inn.style.clipPath = r < 0.5 ? '' : `inset(0 round ${k}px ${k}px 0 0)`;
+    if (flow) { const [d, b] = shadeOf(sh), Hh = WH || innerHeight, Bh = bandH || Hh * 0.3, ext = R0 + 2;
+      d.style.top = (h - Hh) + 'px'; d.style.height = (Hh + ext) + 'px'; b.style.top = (h - Bh) + 'px'; b.style.height = (Bh + ext) + 'px'; }
   };
   ST.addEventListener('refreshInit', () => { clearSheets(); last = -1; WH = 0; });
   let last = -1;
@@ -2289,7 +2302,8 @@ function chapters() {
       if (t - F < H && b + F > 0) { on = true; break; }
     }
     if (!WH) { WH = wash.offsetHeight || H; bandH = band.offsetHeight; }
-    if (on) {
+    if (flow) { washV = on && t <= 40 && b > 40 ? 1 : 0; }
+    else if (on) {
       /* the ivory is cut to the section with nested translated clips: compositor only, nothing repaints */
       if (wash.style.visibility !== 'visible') wash.style.visibility = 'visible';
       const T = clamp(t, 0, WH), Bb = clamp(b, 0, WH);
@@ -2299,7 +2313,7 @@ function chapters() {
     } else { washV = 0; if (wash.style.visibility !== 'hidden') wash.style.visibility = 'hidden'; }
     if (washV < 0.5 && window.__GLS && window.__GLS.open > 0.7) { const pf = pos(frameEl); if (pf[0] + pf[1] - sy > 40) washV = 1; }
     if ((washV > 0.5) !== nav.classList.contains('is-light')) navTheme();
-    wcols.style.transform = `translate3d(${(-(sy * 0.06) % 340).toFixed(1)}px,0,0)`;
+    if (!flow) wcols.style.transform = `translate3d(${(-(sy * 0.06) % 340).toFixed(1)}px,0,0)`;
     /* the sheet transition: one boundary is ever in play at a time */
     const tf = new Map(), clips = new Set(); let act = null;
     for (const sh of SHEETS) {
@@ -2318,7 +2332,17 @@ function chapters() {
     tf.forEach((v, el) => { if (!touched.has(el)) { el.style.willChange = 'transform'; el.style.transformOrigin = '50% 100%'; touched.add(el); } el.style.transform = v; });
     clipped.forEach(el => { if (!clips.has(el)) { el.style.clipPath = ''; el.style.boxShadow = ''; clipped.delete(el); cutKey = ''; } });
     clips.forEach(el => { if (!clipped.has(el)) clipped.add(el); });
-    if (act) {
+    if (act && flow) {
+      const { p, light } = act, quiet = typeof edgeLive !== 'undefined' && edgeLive.size;
+      cutKey = cutKey.startsWith(act.sh.out.className) ? cutKey : '';
+      cutOut(act.sh, Math.round((quiet ? 0 : R0 * (1 - smooth(0.78, 0.99, p))) * 2) / 2);
+      SHEETS.forEach(o => { if (o !== act.sh && o.sd && o.sd[0].style.visibility === 'visible') o.sd.forEach(e => { e.style.visibility = 'hidden'; e.style.opacity = 0; }); });
+      const [d, b] = act.sh.sd;
+      if (d.style.visibility !== 'visible') { d.style.visibility = b.style.visibility = 'visible'; }
+      d.style.opacity = (p * (light ? 0.13 : 0.55)).toFixed(3);
+      b.style.opacity = ((light ? 0.12 : 0.4) * smooth(0, 0.06, p)).toFixed(3);
+    } else if (flow) { shadeOff(); }
+    else if (act) {
       const { y, p, light, base } = act;
       if (dim.style.visibility !== 'visible') { dim.style.visibility = band.style.visibility = cap.style.visibility = 'visible'; }
       // the fillets carry the covered page's colour, dimmed exactly as the dim layer dims it; the curve eases flat as the page arrives
@@ -2546,7 +2570,8 @@ async function initGL() {
     mouse.x = lerp(mouse.x, mouse.tx, 0.05); mouse.y = lerp(mouse.y, mouse.ty, 0.05);
     const sy = window.scrollY; sVel = lerp(sVel, (sy - lastSY) / dt, 0.15); lastSY = sy;
     const bgHidden = S.open > 0.999 && api.frameEnd && sy < api.frameEnd() + H * 0.9 && !darkVisible.has(secEl) && !darkVisible.has(ldEl);
-    if ((darkVisible.size || edgeLive.size) && !bgHidden && now - lastBg > 42) {
+    // touch screens redraw the drifting dust less often
+    if ((darkVisible.size || edgeLive.size) && !bgHidden && now - lastBg > (fine ? 42 : 80)) {
       lastBg = now;
       bgMat.uniforms.uTime.value = t; bgMat.uniforms.uMouse.value.set(mouse.x * 0.5 + 0.5, 1 - (mouse.y * 0.5 + 0.5)); bgMat.uniforms.uLift.value = S.axo;
       dustMat.uniforms.uTime.value = t; dustMat.uniforms.uScroll.value = sy; dustMat.uniforms.uH.value = H;
