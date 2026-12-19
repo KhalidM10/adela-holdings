@@ -4,6 +4,10 @@
 .sheet-corner,.sheet-edge{display:none!important}
 .sheet-cap{position:fixed;left:0;top:0;width:100%;z-index:4;pointer-events:none;visibility:hidden;overflow:visible;will-change:transform}
 .sheet-cap__s{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+/* the arriving section's card frame: margins and rounded top corners in the covered page's colour */
+.sheet-card{position:fixed;left:0;top:0;z-index:4;pointer-events:none;visibility:hidden;overflow:visible;will-change:transform;display:block}
+.sheet-card path+path{stroke:#fff}
+.sheet-card.is-l path+path{stroke:#000}
 
 /* ---------- enquiry: white paper, one sentence to fill in ---------- */
 .enquiry.light{color:#000;padding:clamp(100px,15vh,190px) 0 clamp(90px,13vh,160px)}

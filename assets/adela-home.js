@@ -1,6 +1,7 @@
 /* Homepage addition, kept apart from the original script so nothing in it changes.
    Each sheet's plate opens its field page: the black-and-white plate lifts off the table,
    fills the screen and takes on the colour of the page it leads to. */
+import AF from './adela-frame.js';
 const G = window.gsap;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HERO = {
@@ -69,15 +70,29 @@ document.querySelectorAll('.biz .sheet a.sheet__frame[data-page]').forEach(a => 
   btn.dataset.cursor = 'Play';   // named by the hidden text below, which starts with the words on the seal
   btn.innerHTML = `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="pr-${slug}" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#pr-${slug}">Play film · Play film · Play film ·</textPath></text></svg><span class="sr">Play film: ${NAMES[slug].toLowerCase()}</span><span class="tri" aria-hidden="true"></span>`;
   fig.style.position = 'relative'; fig.appendChild(btn);
-  const P = { slug, a, v, tc, bar: tc.querySelector('i'), time: tc.querySelector('em'), on: false };
+  const P = { slug, a, v, tc, bar: tc.querySelector('i'), time: tc.querySelector('em'), on: false, fresh: false, lastT: -1 };
+  if ('requestVideoFrameCallback' in v) { const vf = () => { P.fresh = true; v.requestVideoFrameCallback(vf); }; v.requestVideoFrameCallback(vf); }
+  AF.video(v);
   v.addEventListener('playing', () => a.classList.add('is-live'));
   v.addEventListener('timeupdate', () => { P.bar.style.setProperty('--tp', (v.currentTime / (v.duration || 1)).toFixed(3)); P.time.textContent = fmt(v.currentTime); });
   plates.push(P);
 });
-const playAll = on => plates.forEach(P => {
+const setPlay = (P, on) => {
   if (on === P.on) return; P.on = on;
   if (on) { if (!P.v.src) P.v.src = clip(P.slug); P.v.play().catch(() => {}); } else P.v.pause();
-});
+};
+const decoders = () => AF.pick([4, 3, 2]);
+let wantOn = false;
+const playAll = on => {
+  wantOn = on;
+  if (!on) { plates.forEach(P => setPlay(P, false)); return; }
+  // the field the desk is showing first, then its neighbours; paused prints keep their last frame on the table
+  const f = (window.__adelaDeskField || 1) - 1, n = decoders();
+  plates.map((P, i) => [P, Math.abs(i - f) + (i < f ? 0.1 : 0)]).sort((a, b) => a[1] - b[1]).forEach(([P], k) => setPlay(P, k < n));
+};
+let lastField = 0;
+AF.add('desk-decoders', { priority: 'low', every: 400, write() { const f = window.__adelaDeskField || 1; if (wantOn && decoders() < plates.length && f !== lastField) { lastField = f; playAll(true); } } });
+AF.onTier(() => { if (wantOn) playAll(true); });
 const biz = document.querySelector('.biz');
 let bizOn = false;
 if (biz && plates.length && !reduce) new IntersectionObserver(es => { bizOn = es[0].isIntersecting; playAll(bizOn); if (bizOn) deskLoop(); }, { rootMargin: '20% 0px' }).observe(biz);
@@ -109,21 +124,26 @@ function paint(ctx, P, rect, t) {
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(cx - R * 0.22, cy - R * 0.32); ctx.lineTo(cx + R * 0.36, cy); ctx.lineTo(cx - R * 0.22, cy + R * 0.32); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
+let deskTask = null, deskUploads = 0;
+const hasVFC = typeof HTMLVideoElement !== 'undefined' && 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
 function deskLoop() {
-  if (deskRaf) return;
-  const step = now => {
-    deskRaf = 0; if (!bizOn || document.hidden) return;
-    deskRaf = requestAnimationFrame(step);
-    if (!desk || now - deskT < 80) return; deskT = now;
+  if (!deskTask) deskTask = AF.add('desk-films', { priority: 'normal', every: [80, 120, 200], write(now) {
+    if (!bizOn || document.hidden) { deskTask.sleep(); return; }
+    if (!desk) return;
     let any = false;
     desk.forEach(d => {
       const P = plates.find(q => q.a.closest('.sheet') === d.sh); if (!P || !d.sh._plate || P.v.readyState < 2) return;
-      paint(d.dc.getContext('2d'), P, d.sh._plate, now / 1000); d.dt.needsUpdate = true; any = true;
+      // a new film frame (or, without frame callbacks, a moved playhead); paused prints keep the frame they have
+      const changed = hasVFC ? P.fresh : P.v.currentTime !== P.lastT;
+      if (!changed) return;
+      P.fresh = false; P.lastT = P.v.currentTime;
+      paint(d.dc.getContext('2d'), P, d.sh._plate, now / 1000); d.dt.needsUpdate = true; any = true; deskUploads++;
     });
     if (any) desk[0].redraw();
-  };
-  deskRaf = requestAnimationFrame(step);
+  } });
+  deskTask.wake();
 }
+AF.renderer('desk-films', { raw: true, get calls() { return 0; }, triangles: 0, get textures() { return desk ? desk.length : 0; }, get uploads() { return deskUploads; }, get live() { return !!deskTask && deskTask.awake; } });
 
 /* ---------- enquiry: one sentence becomes the email ---------- */
 (function note() {
