@@ -1620,10 +1620,10 @@ function initDesk(THREE) {
   const mob = isMobile();
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' });
   r.setClearColor(0x000000, 1);
-  // sharp when the camera rests, lighter while it moves
-  let hi = null;
-  const fit = h => { const p = DK.pin; hi = h; r.setPixelRatio(Math.min(devicePixelRatio || 1, h ? 1.5 : 0.75)); r.setSize(p.clientWidth, p.clientHeight, false); };
-  fit(true); addEventListener('resize', () => { fit(hi); DK.dirty = true; });
+  // one steady resolution: switching between a light and a sharp one as the camera moved and rested
+  // resized the canvas at every start and stop, and the whole table visibly popped (a blink on the way in and out)
+  const fit = () => { const p = DK.pin; r.setPixelRatio(Math.min(devicePixelRatio || 1, mob ? 1 : 1.25)); r.setSize(p.clientWidth, p.clientHeight, false); };
+  fit(); addEventListener('resize', () => { fit(); DK.dirty = true; });
   r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
@@ -1838,7 +1838,6 @@ function initDesk(THREE) {
   scene.add(spot, spot.target, new THREE.HemisphereLight(0xffffff, 0x111111, 0.22));
   r.shadowMap.needsUpdate = true;
   DK.render = (s, g) => {
-    if (DK.moving === hi) fit(!DK.moving);
     const asp = g.W / g.H; if (Math.abs(cam.aspect - asp) > 1e-4) { cam.aspect = asp; cam.updateProjectionMatrix(); }
     cam.position.set(s.cx + s.tilt * s.dist * 0.06, s.cy - s.tilt * s.dist * 0.08, s.dist);
     cam.up.set(Math.sin(s.roll), Math.cos(s.roll), 0); cam.lookAt(s.cx, s.cy, 0);
