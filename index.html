@@ -1845,6 +1845,11 @@ function initDesk(THREE) {
     r.render(scene, cam);
   };
   sec.classList.remove('desk--flat'); sec.classList.add('desk--gl'); DK.dirty = true;
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
+  idle(() => {
+    const warm = () => { try { const g = deskGeom(); DK.render(deskState(DK.u, g), g); } catch (e) {} };
+    try { if (r.compileAsync) r.compileAsync(scene, cam).then(warm, warm); else { r.compile(scene, cam); warm(); } } catch (e) { warm(); }
+  }, { timeout: 3000 });
 }
 
 function splitReveals() {
@@ -1995,6 +2000,8 @@ function findUs() {
   lay();
   if (!live) { draw(); addEventListener('resize', () => { lay(); draw(); }); return; }
   sec.classList.add('is-live'); lay();
+  // paint every zoom stage once while idle, so no stage is drawn for the first time mid-scroll
+  (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => { const p0 = p; try { lay(); for (const q of [0, 0.45, 0.65, 0.8, 0.92, 1]) { p = q; draw(); } } catch (e) {} p = p0; lastP = -1; }, { timeout: 4000 });
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) lastP = -1; }, { rootMargin: '10% 0px' }).observe(sec);
   ST.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.7, onUpdate: s => { p = s.progress; }, onRefresh: s => { lay(); p = s.progress; } });
   anchorTargets.nairobi = () => sec.getBoundingClientRect().top + window.scrollY;
@@ -2223,16 +2230,18 @@ function chapters() {
   const sizeCorners = () => { cW = innerWidth; R0 = Math.round(clamp(cW * 0.04, 26, 68)); root.style.setProperty('--R', R0 + 'px'); lastC = ''; };
   sizeCorners(); addEventListener('resize', sizeCorners);
   const NS = 'http://www.w3.org/2000/svg', cap = document.createElementNS(NS, 'svg'); cap.setAttribute('class', 'sheet-cap'); cap.setAttribute('aria-hidden', 'true');
-  cap.innerHTML = '<defs><linearGradient id="capRim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#9a9a9a" stop-opacity="0"/><stop offset=".22" stop-color="#b4b4b4" stop-opacity=".85"/><stop offset=".5" stop-color="#d6d6d6"/><stop offset=".78" stop-color="#b4b4b4" stop-opacity=".85"/><stop offset="1" stop-color="#9a9a9a" stop-opacity="0"/></linearGradient></defs><path class="sheet-cap__f"/><path class="sheet-cap__s" stroke="url(#capRim)"/>';
+  cap.innerHTML = '<defs><linearGradient id="capRim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#9a9a9a" stop-opacity="0"/><stop offset=".22" stop-color="#b4b4b4" stop-opacity=".85"/><stop offset=".5" stop-color="#d6d6d6"/><stop offset=".78" stop-color="#b4b4b4" stop-opacity=".85"/><stop offset="1" stop-color="#9a9a9a" stop-opacity="0"/></linearGradient></defs><path class="sheet-cap__f" fill="#000"/><path class="sheet-cap__f sheet-cap__fr" fill="#000"/><path class="sheet-cap__s" stroke="url(#capRim)"/>';
   document.body.appendChild(cap);
-  const capF = cap.querySelector('.sheet-cap__f'), capS = cap.querySelector('.sheet-cap__s'), capG = cap.querySelector('linearGradient');
+  const capF = cap.querySelector('.sheet-cap__f'), capFR = cap.querySelector('.sheet-cap__fr'), capS = cap.querySelector('.sheet-cap__s'), capG = cap.querySelector('linearGradient');
   let capR = -1, capW = 0;
+  const solid = el => { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); return !!m && (m.length < 4 || +m[3] > 0.6); };
   const drawCap = (r, W) => {
     if (Math.abs(r - capR) < 0.05 && W === capW) return; capR = r; capW = W;
     cap.setAttribute('width', W); cap.setAttribute('height', Math.ceil(R0 + 4)); capG.setAttribute('x2', W);
     const k = r.toFixed(2), w = W.toFixed(1), wr = (W - r).toFixed(2);
     // two exact fillets (the covered page showing past the corners) and one rim along the arriving page's top
-    capF.setAttribute('d', r < 0.5 ? '' : `M0 -1H${k}V0A${k} ${k} 0 0 0 0 ${k}Z M${w} -1H${wr}V0A${k} ${k} 0 0 1 ${w} ${k}Z`);
+    capF.setAttribute('d', r < 0.5 ? '' : `M0 -1H${k}V0A${k} ${k} 0 0 0 0 ${k}Z`);
+    capFR.setAttribute('d', r < 0.5 ? '' : `M${w} -1H${wr}V0A${k} ${k} 0 0 1 ${w} ${k}Z`);
     capS.setAttribute('d', `M0 ${k}A${k} ${k} 0 0 1 ${k} 0H${wr}A${k} ${k} 0 0 1 ${w} ${k}`);
   };
   const bizBody = () => { const p = $('.biz__pin'); return p.parentElement.classList.contains('pin-spacer') ? p.parentElement : p; };
@@ -2249,14 +2258,23 @@ function chapters() {
     ['.enquiry', () => $('.enquiry > .wrap'), '.questions', () => $('.questions > .wrap')],
     ['.questions', () => $('.questions > .wrap'), '.contact', () => $('.contact > .wrap')],
     ['.contact', () => $('.contact > .wrap'), '.foot', () => $('.foot > .wrap')]
-  ].map(([o, ob, i, ib, lt]) => { const light = lt || $(o).classList.contains('light'); return { out: $(o), ob, inn: $(i), ib, light, base: o === '.reviews' ? [230, 230, 228] : light ? [255, 255, 255] : [9, 9, 9] }; });
+  ].map(([o, ob, i, ib, lt]) => { const light = lt || $(o).classList.contains('light'); return { out: $(o), ob, inn: $(i), ib, light, opaque: solid($(i)), base: o === '.reviews' ? [230, 230, 228] : light ? [255, 255, 255] : [9, 9, 9] }; });
   const touched = new Set(), clipped = new Set();
-  const clearSheets = () => { touched.forEach(el => { el.style.transform = ''; el.style.willChange = ''; }); clipped.forEach(el => { el.style.clipPath = ''; }); touched.clear(); clipped.clear(); };
+  const clearSheets = () => { touched.forEach(el => { el.style.transform = ''; el.style.willChange = ''; }); clipped.forEach(el => { el.style.clipPath = ''; el.style.boxShadow = ''; }); touched.clear(); clipped.clear(); cutKey = ''; };
+  let cutKey = '';
+  /* the covered page keeps everything above the boundary plus the two corner pieces just below it */
+  const cutOut = (sh, r) => {
+    const el = sh.out, w = el.offsetWidth, h = pos(sh.inn)[0] - pos(el)[0], k = r.toFixed(1), key = (sh.out.className + w + h + k);
+    if (key === cutKey) return; cutKey = key;
+    el.style.clipPath = r < 0.5 ? 'inset(-200vh 0 0 0)' : `path('M0 -99999H${w}V${(h + r).toFixed(1)}A${k} ${k} 0 0 0 ${(w - r).toFixed(1)} ${h}H${k}A${k} ${k} 0 0 0 0 ${(h + r).toFixed(1)}Z')`;
+    el.style.boxShadow = r < 0.5 ? '' : `0 ${Math.ceil(r) + 1}px 0 0 rgb(${sh.base.join(',')})`;
+    if (sh.opaque) sh.inn.style.clipPath = r < 0.5 ? '' : `inset(0 round ${k}px ${k}px 0 0)`;
+  };
   ST.addEventListener('refreshInit', () => { clearSheets(); last = -1; WH = 0; });
   let last = -1;
   const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
   const POS = new Map(), pos = el => POS.get(el) || [0, 0];
-  const cachePos = () => { POS.clear(); [frameEl, ...LIGHT.flatMap(L => [L.s, L.to]), ...SHEETS.map(sh => sh.inn)].forEach(el => { if (el && !POS.has(el)) POS.set(el, [docTop(el), el.offsetHeight]); }); last = -1; };
+  const cachePos = () => { POS.clear(); [frameEl, ...LIGHT.flatMap(L => [L.s, L.to]), ...SHEETS.flatMap(sh => [sh.inn, sh.out])].forEach(el => { if (el && !POS.has(el)) POS.set(el, [docTop(el), el.offsetHeight]); }); last = -1; };
   cachePos(); ST.addEventListener('refresh', cachePos); addEventListener('load', cachePos);
   const tick = () => {
     requestAnimationFrame(tick);
@@ -2292,23 +2310,25 @@ function chapters() {
       if (o) tf.set(o, `translate3d(0,${(p * H * 0.42).toFixed(1)}px,0) scale(${(1 - 0.045 * e).toFixed(4)})`);
       if (n && !tf.has(n)) tf.set(n, `translate3d(0,${((1 - e) * H * 0.14).toFixed(1)}px,0)`);
       clips.add(sh.out);
-      act = { y, p, light: sh.light, base: sh.base };
+      clips.add(sh.inn);
+      act = { y, p, light: sh.light, base: sh.base, sh };
       break;
     }
     touched.forEach(el => { if (!tf.has(el)) { el.style.transform = ''; el.style.willChange = ''; touched.delete(el); } });
     tf.forEach((v, el) => { if (!touched.has(el)) { el.style.willChange = 'transform'; el.style.transformOrigin = '50% 100%'; touched.add(el); } el.style.transform = v; });
-    clipped.forEach(el => { if (!clips.has(el)) { el.style.clipPath = ''; clipped.delete(el); } });
-    clips.forEach(el => { if (!clipped.has(el)) { el.style.clipPath = 'inset(-200vh 0 0 0)'; clipped.add(el); } });
+    clipped.forEach(el => { if (!clips.has(el)) { el.style.clipPath = ''; el.style.boxShadow = ''; clipped.delete(el); cutKey = ''; } });
+    clips.forEach(el => { if (!clipped.has(el)) clipped.add(el); });
     if (act) {
       const { y, p, light, base } = act;
       if (dim.style.visibility !== 'visible') { dim.style.visibility = band.style.visibility = cap.style.visibility = 'visible'; }
       // the fillets carry the covered page's colour, dimmed exactly as the dim layer dims it; the curve eases flat as the page arrives
-      const dk = 1 - (light ? 0.13 : 0.55) * p, cs = `rgb(${base.map(v => Math.round(v * dk)).join(',')})`;
-      if (cs !== lastC) { capF.setAttribute('fill', cs); lastC = cs; }
-      const quiet = typeof edgeLive !== 'undefined' && edgeLive.size;
-      drawCap(quiet ? 0 : R0 * (1 - smooth(0.78, 0.99, p)), cW);
+      const shade = (1 - (1 - (light ? 0.13 : 0.55) * p) * (1 - (light ? 0.12 : 0.4) * smooth(0, 0.06, p))).toFixed(3);
+      if (shade !== lastC) { capF.setAttribute('fill-opacity', shade); capFR.setAttribute('fill-opacity', shade); lastC = shade; }
+      const quiet = typeof edgeLive !== 'undefined' && edgeLive.size, rr = quiet ? 0 : R0 * (1 - smooth(0.78, 0.99, p));
+      cutOut(act.sh, Math.round(rr * 2) / 2);
+      drawCap(rr, cW);
       cap.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
-      capS.style.opacity = ((1 - smooth(0.7, 0.96, p)) * smooth(0.01, 0.12, p) * (light ? 0.5 : 0.8)).toFixed(3);
+      capS.style.opacity = ((1 - smooth(0.7, 0.96, p)) * smooth(0.01, 0.12, p) * (light ? 0.22 : 0.3)).toFixed(3);
       if (tone !== light) { tone = light; dim.classList.toggle('is-l', light); band.classList.toggle('is-l', light); }
       dim.style.transform = `translate3d(0,${(y - WH).toFixed(1)}px,0)`; dim.style.opacity = (p * (light ? 0.13 : 0.55)).toFixed(3);
       band.style.transform = `translate3d(0,${(y - bandH).toFixed(1)}px,0)`; band.style.opacity = ((light ? 0.12 : 0.4) * smooth(0, 0.06, p)).toFixed(3);
